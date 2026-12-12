@@ -1,173 +1,133 @@
-<!DOCTYPE html>
-<html lang='en'>
+<!DOCTYPE html><html lang='en'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>6. Counting Rules</title><link rel='stylesheet' href='assets/style.css'><link rel='stylesheet' href='assets/katex/katex.min.css'><style>input[type=range]{accent-color:#ff8c1a;padding:0}.cell{width:84px;display:inline-block;margin:0;padding:3px 6px;text-align:center;font-family:var(--mf);font-size:16px}.cell.wide{width:170px}.cell.ok{border-color:#4ade80;background:#0f2a18}.cell.bad{border-color:#f87171;background:#2a0f0f}
+.st{animation:pop .5s ease;padding:6px 0;border-bottom:1px dashed #3a1d00}.st:last-child{border:0}@keyframes pop{from{opacity:0;transform:perspective(600px) translateY(14px) rotateX(-14deg)}to{opacity:1;transform:none}}
+.ix .ctl{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:10px 0 0}.ix .bar{margin-top:10px}.ix .st p{font-family:inherit;font-size:16px}.ix .fb{color:var(--y);font-size:14px}.ix button.ch.ok{background:#14532d;border-color:#4ade80}.ix button.ch.bad{background:#7f1d1d;border-color:#f87171}.ix button:disabled{opacity:.4;cursor:default}.ix table{margin:6px 0}.ix td,.ix th{font-size:16px}
+.chips .chip{cursor:pointer;user-select:none}.chip.sel{background:var(--y);color:#000;border-color:var(--y);transform:translateY(-4px) scale(1.08);box-shadow:0 8px 18px rgba(255,140,26,.5)}.chip.sel2{background:#fff;color:#000;border-color:#fff}.chip.both{background:linear-gradient(135deg,var(--y),#fff);color:#000}
+.pbar{display:flex;height:64px;border-radius:12px;overflow:hidden;box-shadow:0 10px 24px rgba(0,0,0,.6),inset 0 2px 0 rgba(255,255,255,.2);margin:10px 0;transform:perspective(700px) rotateX(14deg)}.pbar i{display:flex;align-items:center;justify-content:center;font:600 13px var(--mf);font-style:normal;color:#000;transition:width .35s;overflow:hidden;white-space:nowrap;border-right:1px solid rgba(0,0,0,.4)}
+.pbar .a1{background:#ff8c1a}.pbar .ab{background:#fff}.pbar .b1{background:#ffc999}.pbar .no{background:#2a2a2a;color:#aaa}
+.hl td.hl{background:var(--y)!important;color:#000;font-weight:700}.hl td.hl2{background:#fff!important;color:#000;font-weight:700}
+.lab2 select{margin-bottom:8px}.rw{display:flex;gap:8px;flex-wrap:wrap}.rw>*{flex:1;min-width:120px}</style></head><body data-p='06'><canvas id='bg'></canvas><div id='sp'></div><header><b>📊 Stats Lab</b><nav><a href='index.html' class=''>Home</a><a href='01_Measures_of_Center.html' class=''>1</a><a href='02_Measures_of_Dispersion.html' class=''>2</a><a href='03_Probability_Concepts.html' class=''>3</a><a href='04_Probability_Rules.html' class=''>4</a><a href='05_Conditional_Probability_Independence.html' class=''>5</a><a href='06_Counting_Rules.html' class='on'>6</a><a href='07_Discrete_Random_Variables.html' class=''>7</a><a href='08_Binomial_Distribution.html' class=''>8</a><a href='09_Question_Bank.html' class=''>Bank</a></nav><button id='tr' class='y'>عربي — الشرح</button></header><main><section class='hero'><canvas id='h3' class='h3'></canvas><div class='txt'><div class='big'>06</div><h1>6. Counting Rules</h1><div class='ar'>قواعد العدّ</div></div></section><div class='toc'><a href='#s1'>Big idea</a><a href='#s2'>Product rule</a><a href='#s3'>Factorial</a><a href='#s4'>Permutation</a><a href='#s5'>Combination</a><a href='#s6'>Selection lab</a><a href='#s7'>Which rule?</a><a href='#s8'>And / Or</a><a href='#ex'>Examples</a><a href='#qz'>Quiz</a></div><p class='src'>File 6 · 6_Counting_Rules · <button id='openall'>Open / close all examples</button> · keys: ← → chapters, A = Arabic</p>
+<h2 id='s1'>What are counting rules?</h2>
+<p><b>Counting rules</b> are methods that describe the total number of ways (or choices) of a certain selection. In probability we use them to find the number of outcomes in a sample space, \(n(S)\), or in an event, \(n(A)\), so that \(P(A)=\dfrac{n(A)}{n(S)}\) without listing every outcome.</p>
+<div class='flips'><div class='flip'><div class='fi'><div class='fr'><h3>Product rule</h3><p>Stages that happen <b>one after another</b>: multiply the choices.</p><div class='ar'>قاعدة الضرب: اضرب عدد الخيارات في كل مرحلة.</div><span class='ic'>×</span><small>tap to flip ↻</small></div><div class='bk'><h3>Rule 1</h3>\[n_1\cdot n_2\cdots n_k\]<p>3 roads then 5 roads: \(3\times5=15\).</p><small>tap to flip back</small></div></div></div><div class='flip'><div class='fi'><div class='fr'><h3>Factorial</h3><p>Arrange <b>all</b> n different objects in a row.</p><div class='ar'>المضروب: ترتيب n شيئاً مختلفاً.</div><span class='ic'>n!</span><small>tap to flip ↻</small></div><div class='bk'><h3>Rule 2</h3>\[n!=n(n-1)\cdots 2\cdot 1\]<p>3 letters: \(3!=6\).</p><small>tap to flip back</small></div></div></div><div class='flip'><div class='fi'><div class='fr'><h3>Permutation</h3><p>Select m of n and <b>order matters</b>.</p><div class='ar'>التباديل: الترتيب مهم.</div><span class='ic'>P</span><small>tap to flip ↻</small></div><div class='bk'><h3>Rule 3</h3>\[P^{n}_{m}=\frac{n!}{(n-m)!}\]<p>Chair and assistant from 7: \(P^{7}_{2}=42\).</p><small>tap to flip back</small></div></div></div><div class='flip'><div class='fi'><div class='fr'><h3>Combination</h3><p>Select m of n and <b>order does not matter</b>.</p><div class='ar'>التوافيق: الترتيب غير مهم.</div><span class='ic'>C</span><small>tap to flip ↻</small></div><div class='bk'><h3>Rule 4</h3>\[C^{n}_{m}=\binom{n}{m}=\frac{n!}{m!\,(n-m)!}\]<p>Committee of 4 from 12: 495.</p><small>tap to flip back</small></div></div></div></div><div class='ar'>قواعد العدّ طرق لإيجاد عدد الطرق الكلي لاختيار معين، ونستخدمها لإيجاد n(A) و n(S).</div>
+<h2 id='s2'>Rule 1: the product (fundamental counting) rule</h2>
+<p>If we have events \(A_i\), each containing \(n_i\) outcomes for \(i=1,2,\dots,k\), the number of possible ways to choose <b>one outcome from each event</b> is the product</p>
+\[n_1\cdot n_2\cdots n_k\]
+<table class='cmp'><tr><th>Situation</th><th>Calculation</th><th>Ways</th></tr><tr><td>A die is rolled, then a coin is tossed</td><td>\(6\times2\)</td><td>12</td></tr><tr><td>3 roads A→B and 5 roads B→C</td><td>\(3\times5\)</td><td>15</td></tr><tr><td>6 shirts and 4 pants</td><td>\(6\times4\)</td><td>24</td></tr><tr><td>4-digit ID, repetition allowed</td><td>\(10\times10\times10\times10=10^4\)</td><td>10000</td></tr></table><div class='ar'>قاعدة الضرب: عدد الطرق = حاصل ضرب عدد الخيارات في كل مرحلة.</div>
+<div class='w lab2' id='prl'></div>
+<h2 id='s3'>Rule 2: n-factorial</h2>
+<p>Suppose \(n\) distinct objects are drawn sequentially, or ordered from left to right in a row (order is important, objects are drawn without replacement). The number of ways to arrange them is</p>
+\[n!=n(n-1)(n-2)\cdots 3\cdot2\cdot1\]
+<p>The first place has \(n\) choices, the second \(n-1\), and so on. <b>With repeated objects</b> (\(k_1\) identical of one kind, \(k_2\) of another, …) the arrangements that only swap identical objects are the same, so we divide:</p>
+\[\frac{n!}{k_1!\,k_2!\cdots k_r!}\]<div class='ar'>ترتيب n شيئاً مختلفاً في صف: n!. ومع وجود عناصر متكررة نقسم على مضروب عدد كل نوع متكرر.</div>
+<div class='w lab2' id='wdl'></div>
+<h2 id='s4'>Rule 3: permutations (order matters)</h2>
+<p>The number of ways of selecting \(m\) objects from \(n\) distinct objects where <b>order is important</b>:</p>
+\[P^{n}_{m}=\frac{n!}{(n-m)!}\ \ \text{(without replacement)}\qquad\qquad n^{m}\ \ \text{(with replacement)}\]
+<p>Note: \(P^{n}_{n}=n!\) and \(P^{n}_{1}=n\).</p><div class='ar'>التباديل (الترتيب مهم): بدون إرجاع n!/(n−m)! ومع الإرجاع nᵐ.</div>
+<h2 id='s5'>Rule 4: combinations (order does not matter)</h2>
+\[C^{n}_{m}=\binom{n}{m}=\frac{n!}{m!\,(n-m)!}\ \ \text{(without replacement)}\qquad C^{\,n+m-1}_{m}=\frac{(n+m-1)!}{m!\,(n-1)!}\ \ \text{(with replacement)}\]
+<div class='tip'><b>Link between them:</b> \(P^{n}_{m}=m!\cdot C^{n}_{m}\). Each group of \(m\) objects can be ordered in \(m!\) ways, so permutations are combinations times the orderings.</div><div class='ar'>التوافيق (الترتيب غير مهم). وبينهما علاقة: P = m! × C.</div>
+<h2 id='s6'>Lab: see every selection (3D chips)</h2>
+<p>Choose \(n\) letters and select \(m\). Switch <b>order</b> and <b>replacement</b> on and off, and watch the list (and the formula) change.</p>
+<div class='w lab2' id='sel'></div>
+<h2 id='s7'>Which rule should I use?</h2>
+<p>Answer the questions; the lab picks the rule and the formula.</p>
+<div class='w lab2' id='wr'></div>
+<h2 id='s8'>“And” means multiply, “or” means add</h2>
+<div class='props'><div class='p tilt'><b>AND</b><br>Choose 3 women <i>and</i> 2 men:\[C^{7}_{3}\cdot C^{5}_{2}=35\cdot10=350\]</div><div class='p tilt'><b>OR</b><br>At most one woman = zero <i>or</i> one:\[C^{7}_{0}C^{6}_{5}+C^{7}_{1}C^{6}_{4}=6+105=111\]</div></div><div class='ar'>كلمة (و) تعني ضرب، وكلمة (أو) تعني جمع. (على الأكثر واحد) = صفر أو واحد.</div><h2 id='ex'>Formula sheet and interactive solved examples</h2><div class='f'><code data-t='n_1\cdot n_2\cdots n_k'>\(n_1\cdot n_2\cdots n_k\)</code><code data-t='n!=n(n-1)\cdots2\cdot1'>\(n!=n(n-1)\cdots2\cdot1\)</code><code data-t='\frac{n!}{k_1!\,k_2!\cdots k_r!}'>\(\frac{n!}{k_1!\,k_2!\cdots k_r!}\)</code><code data-t='P^{n}_{m}=\frac{n!}{(n-m)!}\ \ |\ \ n^m'>\(P^{n}_{m}=\frac{n!}{(n-m)!}\ \ |\ \ n^m\)</code><code data-t='C^{n}_{m}=\frac{n!}{m!\,(n-m)!}\ \ |\ \ C^{n+m-1}_{m}'>\(C^{n}_{m}=\frac{n!}{m!\,(n-m)!}\ \ |\ \ C^{n+m-1}_{m}\)</code><code data-t='P^{n}_{m}=m!\,C^{n}_{m}'>\(P^{n}_{m}=m!\,C^{n}_{m}\)</code></div><p class='src'>Solve each example step by step: fill the cells, press <b>Check</b>, then <b>Next step</b>. Stuck? Press <b>Show answer</b>.</p><div id='exs'></div><h2 id='qz'>Check yourself</h2><div class='quiz' id='quiz'></div><div class='tip'><b>★ Key insight</b><br>Ask two questions: does ORDER matter? (yes → permutation, no → combination) and is REPETITION allowed? Then remember: “and” → multiply, “or” → add.<div class='ar'>اسأل: هل الترتيب مهم؟ (نعم: تباديل، لا: توافيق) وهل يوجد إرجاع؟ و(و) = ضرب، و(أو) = جمع.</div></div><div class='tip'><b>🔗 Connection to the next chapter</b><br>Counting gives us n(A) and n(S). Next we attach numbers to outcomes: random variables and their probability distributions.<div class='ar'>العدّ يعطينا n(A) و n(S). التالي: نربط أرقاماً بالنتائج: المتغيرات العشوائية وتوزيعاتها الاحتمالية.</div></div><p><label><input type='checkbox' id='done' data-k='6' style='width:auto'> Mark this chapter as completed</label></p><div class='pn'><a class='btn' href='05_Conditional_Probability_Independence.html'>← Conditional Probability & Independence</a><a class='btn y' href='07_Discrete_Random_Variables.html'>Discrete Random Variables →</a></div></main><script>window.__Q=[["Arrangements of the letters of MEMBER:", ["720", "360", "180", "90"], 2, "6!/(2!·2!) = 180"], ["Arrangements of MISSISSIPPI:", ["39916800", "34650", "3465", "11!"], 1, "11!/(4!·4!·2!)"], ["Ways to choose 4 students from 12 (order irrelevant):", ["495", "11880", "48", "990"], 0, "C(12,4) = 495"], ["Choose 3 of 5 letters in order, no repetition:", ["10", "60", "125", "15"], 1, "P(5,3) = 5·4·3"], ["4-digit IDs with repetition allowed:", ["5040", "10000", "9000", "40"], 1, "10⁴"], ["3 women of 7 AND 2 men of 5:", ["350", "45", "35", "120"], 0, "35 × 10"], ["6 men, 7 women, committee of 5 with at most one woman:", ["111", "6", "105", "126"], 0, "6 + 105"], ["Arrangements of STATISTICS:", ["50400", "3628800", "151200", "25200"], 0, "10!/(3!·3!·2!)"], ["P(5,3) equals:", ["m!·C(5,3) with m = 3", "C(5,3)/3!", "5³", "C(5,2)"], 0, "P = m!·C: 6 × 10 = 60"], ["Choose 3 of 5 letters, order irrelevant, repetition allowed:", ["10", "35", "60", "125"], 1, "C(5+3−1, 3) = C(7,3)"]];</script><script src='assets/app.js'></script><script src='assets/fx.js'></script><script src='assets/katex/katex.min.js'></script><script src='assets/katex/auto-render.min.js'></script><script>(()=>{const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)],RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const r2=x=>Math.round(x*100)/100,r4=x=>Math.round(x*1e4)/1e4,sm=a=>a.reduce((x,y)=>x+y,0),nums=s=>s.split(/[, ]+/).map(Number).filter(isFinite),gcd=(a,b)=>b?gcd(b,a%b):a,fr=(n,d)=>{const g=gcd(n,d)||1;return d/g==1?''+n/g:n/g+'/'+d/g};
+const out=d=>Object.entries(d).map(([k,v])=>`<div>${k}<br><b>${v}</b></div>`).join('');
+const R=String.raw,c=a=>`<input class="cell" data-a="${a}" inputmode="decimal" placeholder="?">`,cs=a=>`<input class="cell wide" data-s="${a}" placeholder="e.g. 1,2,3">`;
+const tb=(h,rows)=>`<div style="overflow-x:auto"><table><tr>${h.map(x=>`<th>${x}</th>`).join('')}</tr>${rows.map(r=>`<tr>${r.map(x=>`<td>${x}</td>`).join('')}</tr>`).join('')}</table></div>`;
+const hero=fn=>{const cv=$('#h3');if(!cv)return;const g=cv.getContext('2d');let W,H;const rz=()=>{const r=cv.getBoundingClientRect(),d=devicePixelRatio||1;W=r.width;H=r.height;cv.width=W*d;cv.height=H*d;g.setTransform(d,0,0,d,0,0)};rz();addEventListener('resize',rz);const L=t=>{g.clearRect(0,0,W,H);fn(g,W,H,RM?900:t);if(!RM)requestAnimationFrame(L)};requestAnimationFrame(L)};
+const num=s=>{s=String(s).replace(/[−–]/g,'-').replace(',','.').replace('%','').trim();if(/^-?\d+(\.\d+)?\s*\/\s*\d+(\.\d+)?$/.test(s)){const[a,b]=s.split('/');return a/b}return Number(s)};
+const dec=a=>(String(a).split('.')[1]||'').length,setOf=s=>String(s).split(/[, ]+/).map(x=>x.trim()).filter(x=>x!==''&&!['none','∅','empty','{}'].includes(x)).sort().join(',');
+const mountEx=EXI=>{const exs=$('#exs');if(!exs)return;const upd=d=>{const S=$$('.st',d),sh=S.filter(s=>!s.hidden).length;$('.bar i',d).style.width=sh/S.length*100+'%';$('.pg',d).textContent='Step '+sh+' / '+S.length;$('.nx',d).disabled=sh==S.length};
+EXI.forEach((e,n)=>{const d=document.createElement('details');d.className='ix';d.innerHTML=`<summary>Ex ${n+1}. ${e.q}</summary><div class="stg">${e.st.map((s,i)=>`<div class="st" ${i?'hidden':''}>${s}${/class="cell/.test(s)?'<p class="ck"><button class="chk">Check ✔</button> <button class="shw">Show answer</button> <span class="fb"></span></p>':''}</div>`).join('')}</div><div class="bar"><i></i></div><p class="ctl"><button class="nx y">Next step ▶</button> <button class="all">Show all steps</button> <button class="rs">Restart</button> <small class="pg"></small></p>`;exs.appendChild(d);upd(d)});
+exs.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;const d=b.closest('details'),st=b.closest('.st');
+if(b.classList.contains('nx')){const h=$$('.st',d).find(s=>s.hidden);if(h)h.hidden=false;upd(d)}
+else if(b.classList.contains('all')){$$('.st',d).forEach(s=>s.hidden=false);upd(d)}
+else if(b.classList.contains('rs')){$$('.st',d).forEach((s,i)=>s.hidden=i>0);$$('.cell',d).forEach(i=>{i.value='';i.className='cell'+(i.dataset.s?' wide':'')});$$('.fb',d).forEach(f=>f.textContent='');$$('.ch',d).forEach(x=>x.classList.remove('ok','bad'));upd(d)}
+else if(b.classList.contains('chk')){const cs=$$('.cell',st);let ok=0;cs.forEach(i=>{let good;if(i.dataset.s!==undefined)good=i.value.trim()!==''&&setOf(i.value)==setOf(i.dataset.s);else{const a=num(i.dataset.a),t=String(i.dataset.a).includes('/')?6e-4:(dec(i.dataset.a)?.5*Math.pow(10,-dec(i.dataset.a))+1e-9:1e-9);good=i.value.trim()!==''&&Math.abs(num(i.value)-a)<=t}i.classList.toggle('ok',good);i.classList.toggle('bad',!good);if(good)ok++});$('.fb',st).textContent=ok==cs.length?'✔ All correct! Press Next step.':ok+' / '+cs.length+' correct. Fix the red cells or press Show answer.'}
+else if(b.classList.contains('shw')){$$('.cell',st).forEach(i=>{i.value=i.dataset.s!==undefined?i.dataset.s:i.dataset.a;i.classList.remove('bad');i.classList.add('ok')});$('.fb',st).textContent='Answers revealed.'}
+else if(b.classList.contains('ch')){const ok=b.dataset.ok=='1';$$('.ch',st).forEach(x=>x.classList.remove('ok','bad'));b.classList.add(ok?'ok':'bad');$('.fb',st).textContent=ok?'✔ Correct!':'✘ Not quite, try again.'}})};
+const mountQuiz=Q=>{const qz=$('#quiz');if(!qz)return;let sc=0,dn=0;qz.innerHTML=Q.map((q,i)=>`<div class="q" data-i="${i}"><b>Q${i+1}.</b> ${q[0]}${q[1].map((t,j)=>`<button data-j="${j}">${t}</button>`).join('')}<div class="ex"></div></div>`).join('')+'<p class="sc" id="qs"></p>';
+$$('.q',qz).forEach(d=>$$('[data-j]',d).forEach(b=>b.onclick=()=>{if(d.dataset.d)return;d.dataset.d=1;const q=Q[+d.dataset.i],ok=+b.dataset.j==q[2];dn++;if(ok)sc++;b.classList.add(ok?'c':'x');if(!ok)$$('[data-j]',d)[q[2]].classList.add('c');$('.ex',d).textContent=(ok?'✔ ':'✘ ')+q[3];$('#qs').textContent='Score: '+sc+' / '+Q.length+(dn==Q.length?(sc>=Q.length*.8?'  🏆':'  👍'):'')}))};
+const sph=(g,x,y,r,col,al)=>{const k=g.createRadialGradient(x-r*.35,y-r*.35,r*.1,x,y,r);k.addColorStop(0,`rgba(255,${col},${col/3|0},${al+.35})`);k.addColorStop(1,`rgba(160,60,0,${al})`);g.fillStyle=k;g.beginPath();g.arc(x,y,r,0,7);g.fill();g.strokeStyle='rgba(255,200,150,.6)';g.stroke()};
 
-<head>
-    <meta charset='utf-8'>
-    <meta name='viewport' content='width=device-width,initial-scale=1'>
-    <title>6. Counting Rules</title>
-    <link rel='stylesheet' href='assets/style.css'>
-</head>
+const kx=(t,d)=>window.katex?katex.renderToString(t,{displayMode:!!d,throwOnError:false}):t;
+hero((g,W,H,t)=>{const L=['ABC','ACB','BAC','BCA','CAB','CBA'],T=1500,k=Math.floor(t/T)%6,pv=(k+5)%6,ph=Math.min(1,(t%T)/600),e=ph<.5?2*ph*ph:1-Math.pow(-2*ph+2,2)/2,s=Math.min(52,W/9),cx=W>700?W*.72:W*.5,cy=H*.52;
+'ABC'.split('').forEach(ch=>{const a=L[pv].indexOf(ch),b=L[k].indexOf(ch),pos=a+(b-a)*e,x=cx+(pos-1)*(s*1.45)-s/2,y=cy-Math.sin(ph*Math.PI)*(14+(a!=b?10:0))-s/2,d=s*.38;
+g.fillStyle='#ffb066';g.beginPath();g.moveTo(x,y);g.lineTo(x+d,y-d);g.lineTo(x+s+d,y-d);g.lineTo(x+s,y);g.closePath();g.fill();g.fillStyle='#a3470a';g.beginPath();g.moveTo(x+s,y);g.lineTo(x+s+d,y-d);g.lineTo(x+s+d,y+s-d);g.lineTo(x+s,y+s);g.closePath();g.fill();
+const f=g.createLinearGradient(x,y,x,y+s);f.addColorStop(0,'#ff9a3c');f.addColorStop(1,'#d9600b');g.fillStyle=f;g.fillRect(x,y,s,s);g.strokeStyle='#2a1000';g.strokeRect(x,y,s,s);g.fillStyle='#160800';g.font='bold '+Math.round(s*.62)+'px Cambria Math,Georgia,serif';g.textAlign='center';g.fillText(ch,x+s/2,y+s*.7)});
+g.fillStyle='rgba(0,0,0,.4)';g.beginPath();g.ellipse(cx,cy+s*.9,s*2.3,s*.22,0,0,7);g.fill();g.fillStyle='#fff';g.font='italic 15px Cambria Math,Georgia,serif';g.textAlign='center';g.fillText('3! = 3×2×1 = 6     arrangement '+(k+1)+' / 6',cx,H-12)});
+/* product lab */
+const pl=$('#prl');if(pl){pl.innerHTML=`<h4>⚡ Product rule builder</h4><label>Number of choices at each stage (comma separated)<input value="3,5"></label><div class="chips" id="pc"></div><div class="out"></div>`;const inp=$('input',pl);const u=()=>{const a=nums(inp.value).filter(x=>x>0&&x<=1e6);if(!a.length)return;const p=a.reduce((x,y)=>x*y,1);$('#pc').innerHTML=a.map((v,i)=>`<span class="chip ${i%2?'':'sel'}">${v} choices</span>`).join('<span class="chip">×</span>');$('.out',pl).innerHTML=out({Stages:a.length,'Total ways':p.toLocaleString(),Calculation:a.join(' × ')+' = '+p.toLocaleString()})};inp.oninput=u;u()}
+/* word / repeated objects lab */
+const wl=$('#wdl');if(wl){wl.innerHTML=`<h4>⚡ Arrangements of the letters of a word</h4><label>Word (up to 15 letters)<input value="MISSISSIPPI"></label><div class="chips" id="wc"></div><div class="out"></div><p><button data-w="MISSISSIPPI">MISSISSIPPI</button> <button data-w="STATISTICS">STATISTICS</button> <button data-w="MEMBER">MEMBER</button> <button data-w="ABBA">ABBA</button> <button data-w="ABCD">ABCD</button></p>`;const inp=$('input',wl),F=n=>n<2?1:n*F(n-1);
+const u=()=>{const w=inp.value.toUpperCase().replace(/[^A-Z]/g,'').slice(0,15),n=w.length;if(!n)return;const c={};w.split('').forEach(x=>c[x]=(c[x]||0)+1);const ks=Object.values(c),den=ks.reduce((p,k)=>p*F(k),1);$('#wc').innerHTML=Object.entries(c).map(([k,v])=>`<span class="chip ${v>1?'sel':''}">${k} × ${v}</span>`).join('');$('.out',wl).innerHTML=out({'n (letters)':n,Formula:n+'! / ('+ks.map(k=>k+'!').join('·')+')','Denominator':den.toLocaleString(),'Arrangements':(F(n)/den).toLocaleString()})};inp.oninput=u;$$('[data-w]',wl).forEach(b=>b.onclick=()=>{inp.value=b.dataset.w;u()});u()}
+/* selection explorer */
+const sl=$('#sel');if(sl){sl.innerHTML=`<h4>⚡ Selection explorer</h4><div class="rw"><label>n (letters) = <b id="nv">5</b><input type="range" min="2" max="6" value="5"></label><label>m (chosen) = <b id="mv">3</b><input type="range" min="1" max="4" value="3"></label></div><p><button id="bo" class="y">Order matters: ON</button> <button id="br">Replacement: OFF</button></p><div class="chips" id="sc"></div><div class="out"></div>`;let ord=true,rep=false;const [rn,rm]=$$('input',sl),F=n=>n<2?1:n*F(n-1),C=(n,k)=>F(n)/(F(k)*F(n-k));
+const gen=(L,m,o,r)=>{const res=[];const go=(cur,st)=>{if(cur.length==m){res.push(cur.join(''));return}for(let i=o?0:st;i<L.length;i++){if(!r&&o&&cur.includes(L[i]))continue;go([...cur,L[i]],r?i:(o?0:i+1))}};go([],0);return res};
+const u=()=>{const n=+rn.value;let m=+rm.value;if(!rep&&m>n){m=n;rm.value=n}$('#nv').textContent=n;$('#mv').textContent=m;const L='ABCDEF'.slice(0,n).split(''),list=gen(L,m,ord,rep),cnt=list.length;let nm,fm;
+if(ord&&!rep){nm='Permutation';fm=`P(${n},${m}) = ${n}!/(${n}−${m})!`}else if(ord&&rep){nm='Permutation with replacement';fm=`${n}^${m}`}else if(!ord&&!rep){nm='Combination';fm=`C(${n},${m}) = ${n}!/(${m}!·(${n}−${m})!)`}else{nm='Combination with replacement';fm=`C(${n+m-1},${m})`}
+$('#sc').innerHTML=list.slice(0,96).map(x=>`<span class="chip">${x}</span>`).join('')+(cnt>96?`<span class="chip sel">… +${cnt-96} more</span>`:'');$('.out',sl).innerHTML=out({Type:nm,Formula:fm,'Number of selections':cnt})};
+rn.oninput=rm.oninput=u;$('#bo').onclick=e=>{ord=!ord;e.target.textContent='Order matters: '+(ord?'ON':'OFF');e.target.classList.toggle('y',ord);u()};$('#br').onclick=e=>{rep=!rep;e.target.textContent='Replacement: '+(rep?'ON':'OFF');e.target.classList.toggle('y',rep);u()};u()}
+/* which rule */
+const wr=$('#wr');if(wr){const T={all:['Arrange all n distinct objects','n!','n!=n(n-1)\\cdots2\\cdot1','Example: 5 people in a line: 5! = 120'],rep:['Arrange n objects with identical ones','n!/(k₁!k₂!…)','\\frac{n!}{k_1!\\,k_2!\\cdots k_r!}','Example: MISSISSIPPI: 11!/(4!4!2!) = 34650'],po:['Permutation (order matters, no replacement)','P(n,m)','P^{n}_{m}=\\frac{n!}{(n-m)!}','Example: chair + assistant from 7: 42'],pr:['Permutation with replacement','nᵐ','n^{m}','Example: 4-letter codes from 6 letters, repetition allowed: 6⁴'],co:['Combination (order does not matter, no replacement)','C(n,m)','\\binom{n}{m}=\\frac{n!}{m!\\,(n-m)!}','Example: committee of 4 from 12: 495'],cr:['Combination with replacement','C(n+m−1,m)','C^{\\,n+m-1}_{m}=\\frac{(n+m-1)!}{m!\\,(n-1)!}','Example: 3 of 5 letters, repetition allowed: C(7,3) = 35'],st:['Product rule (independent stages)','n₁·n₂·…·nₖ','n_1\\cdot n_2\\cdots n_k','Example: 6 shirts and 4 pants: 24']};
+const Qs={0:['What are you doing?',[['Several stages one after another (choose one from each)','st'],['Arranging ALL n objects in a row',1],['Selecting m of the n objects',2]]],1:['Are some of the objects identical?',[['No, all different','all'],['Yes, some repeat','rep']]],2:['Does the order of selection matter?',[['Yes (positions, roles, codes)',3],['No (a group, a committee)',4]]],3:['Can an object be used again (replacement)?',[['No','po'],['Yes','pr']]],4:['Can an object be used again (replacement)?',[['No','co'],['Yes','cr']]]};let q=0;
+const u=()=>{if(typeof q=='string'){const r=T[q];wr.innerHTML=`<h4>⚡ Which rule?</h4><div class="vinfo"><b>${r[0]}</b>${kx(r[2],true)}<i>${r[3]}</i></div><p><button id="rs2">↺ Start again</button></p>`;$('#rs2').onclick=()=>{q=0;u()};return}
+wr.innerHTML=`<h4>⚡ Which rule?</h4><p><b>${Qs[q][0]}</b></p><p>${Qs[q][1].map((o,i)=>`<button data-i="${i}">${o[0]}</button>`).join(' ')}</p>`;$$('[data-i]',wr).forEach(b=>b.onclick=()=>{q=Qs[q][1][+b.dataset.i][1];u()})};u()}
+/* examples */
+const EXI=[
+{q:R`Product rule warm-up: (1) a die is rolled then a coin tossed; (2) 3 roads from A to B and 5 roads from B to C; (3) 6 shirts and 4 pants.`,st:[
+R`<p><b>Step 1.</b> Stage 1 has 6 outcomes, stage 2 has 2: \(6\times2=\)${c(12)}</p>`,R`<p><b>Step 2.</b> Ways to get from A to C: \(3\times5=\)${c(15)}</p>`,R`<p><b>Step 3.</b> Shirt and pants together: \(6\times4=\)${c(24)}</p>`]},
+{q:R`Employees get a 4-digit identification number. How many different numbers are available if repetition is (1) allowed, (2) not allowed?`,st:[
+R`<p><b>Step 1: repetition allowed.</b> Each of the 4 positions has 10 digits: \(10\times10\times10\times10=10^4=\)${c(10000)}</p>`,
+R`<p><b>Step 2: not allowed.</b> The choices shrink: \(10\times9\times8\times7=\)${c(5040)} <span class="src">(the file shows only part 1)</span></p>`]},
+{q:R`In how many ways can you arrange the letters A, B and C?`,st:[R`<p><b>Step 1.</b> 3 choices for the first place, 2 for the second, 1 for the last:</p>\[3\times2\times1=3!\]<p>\(3!=\)${c(6)} &nbsp; (ABC, ACB, BAC, BCA, CAB, CBA)</p>`]},
+{q:R`In how many ways can 3 boys and 2 girls form a line?`,st:[R`<p><b>Step 1.</b> All 5 children are different people, so we arrange 5 objects: \(5!=5\times4\times3\times2\times1=\)${c(120)}</p>`]},
+{q:R`In how many ways can you arrange the letters A, A, B, C?`,st:[
+R`<p><b>Step 1.</b> Pretend the two A’s are different: \(4!=\)${c(24)}</p>`,
+R`<p><b>Step 2.</b> Swapping the two A’s gives the same word, so divide by \(2!\):</p>\[\frac{4!}{2!}=\]<p>${c(12)}</p>`]},
+{q:R`In how many ways can we arrange the letters of the word MISSISSIPPI?`,st:[
+R`<p><b>Step 1: count the letters.</b> 1 M, 4 I, 4 S, 2 P. How many letters in total? \(n=\)${c(11)}</p>`,
+R`<p><b>Step 2: the denominator.</b> \(4!\cdot4!\cdot2!=24\cdot24\cdot2=\)${c(1152)} <span class="src">(1! = 1 for the M)</span></p>`,
+R`<p><b>Step 3.</b> \(\dfrac{11!}{4!\,4!\,2!}=\dfrac{39916800}{1152}=\)${c(34650)}</p>`]},
+{q:R`<span class="tag">HW</span> In how many ways can we arrange the letters of the word STATISTICS?`,st:[
+R`<p><b>Step 1: count.</b> S ×3, T ×3, A ×1, I ×2, C ×1. Total letters \(n=\)${c(10)}</p>`,
+R`<p><b>Step 2: denominator.</b> \(3!\cdot3!\cdot2!=6\cdot6\cdot2=\)${c(72)}</p>`,
+R`<p><b>Step 3.</b> \(\dfrac{10!}{3!\,3!\,2!}=\dfrac{3628800}{72}=\)${c(50400)}</p>`]},
+{q:R`In how many ways can you arrange the numbers 1, 5 and 7? What is the probability of getting a number greater than 400?`,st:[
+R`<p><b>Step 1.</b> \(n(S)=3!=\)${c(6)}</p>`,
+R`<p><b>Step 2: favorable.</b> The first digit must be 5 or 7 (2 choices), then 2 choices, then 1: \(2\times2\times1=\)${c(4)}</p>`,
+R`<p><b>Step 3.</b> \(P=\dfrac{4}{6}=\)${c('2/3')}</p>`]},
+{q:R`How many words or numbers can be formed by rearranging: (1) ABCD, (2) ABBA, (3) MEMBER, (4) 1112235?`,st:[
+R`<p><b>Step 1.</b> ABCD: \(4!=\)${c(24)}</p>`,R`<p><b>Step 2.</b> ABBA (2 A, 2 B): \(\dfrac{4!}{2!\,2!}=\)${c(6)}</p>`,
+R`<p><b>Step 3.</b> MEMBER (2 M, 2 E, 1 B, 1 R): \(\dfrac{6!}{2!\,2!}=\)${c(180)}</p>`,R`<p><b>Step 4.</b> 1112235 (three 1s, two 2s, one 3, one 5): \(\dfrac{7!}{3!\,2!}=\)${c(420)}</p>`]},
+{q:R`In how many ways can we choose 3 letters out of A, B, C, D, E if order is important and the selection is (1) without replacement, (2) with replacement?`,st:[
+R`<p><b>Step 1.</b> \(P^{5}_{3}=\dfrac{5!}{(5-3)!}=5\times4\times3=\)${c(60)}</p>`,R`<p><b>Step 2.</b> \(5^3=\)${c(125)}</p>`]},
+{q:R`A school musical director selects 2 musical plays to present next year: one in the fall and one in the spring. She has 9 to pick from. How many possibilities are there?`,st:[R`<p><b>Step 1.</b> Order matters (fall ≠ spring), no replacement: \(P^{9}_{2}=\dfrac{9!}{7!}=9\times8=\)${c(72)}</p>`]},
+{q:R`How many 4-letter codes can be made using the letters of the word PENCIL (6 letters) if repetition is (1) not allowed, (2) allowed?`,st:[R`<p><b>Step 1.</b> \(P^{6}_{4}=6\times5\times4\times3=\)${c(360)}</p>`,R`<p><b>Step 2.</b> \(6^4=\)${c(1296)}</p>`]},
+{q:R`How many ways can a chairperson and an assistant chairperson be selected for a research project if there are seven scientists available?`,st:[R`<p><b>Step 1.</b> Two different roles, so order matters: \(P^{7}_{2}=\dfrac{7!}{5!}=7\times6=\)${c(42)}</p>`]},
+{q:R`In how many ways can we choose 3 letters out of A, B, C, D, E if order is <u>not</u> important and the selection is (1) without replacement, (2) with replacement?`,st:[R`<p><b>Step 1.</b> \(C^{5}_{3}=\dfrac{5!}{3!\,2!}=\)${c(10)}</p>`,R`<p><b>Step 2.</b> With replacement: \(C^{5+3-1}_{3}=C^{7}_{3}=\dfrac{7!}{3!\,4!}=\)${c(35)}</p>`]},
+{q:R`In how many ways can an advisor choose 4 students from a class of 12 if they are all assigned the same task?`,st:[R`<p><b>Step 1.</b> Same task, so order does not matter: \(C^{12}_{4}=\dfrac{12\cdot11\cdot10\cdot9}{4\cdot3\cdot2\cdot1}=\)${c(495)}</p>`]},
+{q:R`In how many ways can we choose 3 books from a set of 7 distinct books, without replacement and order not important?`,st:[R`<p><b>Step 1.</b> \(C^{7}_{3}=\dfrac{7\cdot6\cdot5}{3\cdot2\cdot1}=\)${c(35)}</p>`]},
+{q:R`How many ways can a committee of 6 people be selected from a group of 10 people?`,st:[R`<p><b>Step 1.</b> \(C^{10}_{6}=\dfrac{10!}{6!\,4!}=\)${c(210)}</p>`]},
+{q:R`In a club there are 7 women and 5 men. A committee of 3 women <u>and</u> 2 men is to be chosen. How many different possibilities are there?`,st:[R`<p><b>Step 1.</b> Women: \(C^{7}_{3}=\)${c(35)} &nbsp; Men: \(C^{5}_{2}=\)${c(10)}</p>`,R`<p><b>Step 2: “and” means multiply.</b> \(35\times10=\)${c(350)}</p>`]},
+{q:R`There are 6 men and 7 women. How many ways can we choose a committee of 5 so that at most one woman is in it?`,st:[
+R`<p><b>Step 1: “at most one” = zero <u>or</u> one woman.</b> Zero women: \(C^{7}_{0}\cdot C^{6}_{5}=1\times6=\)${c(6)}</p>`,
+R`<p><b>Step 2.</b> One woman: \(C^{7}_{1}\cdot C^{6}_{4}=7\times15=\)${c(105)}</p>`,
+R`<p><b>Step 3: “or” means add.</b> \(6+105=\)${c(111)}</p>`]},
+{q:R`A parent-teacher committee of 4 people is formed from 20 parents and 5 teachers. Find the probability that the committee consists of (1) all teachers, (2) 2 teachers and 2 parents.`,st:[
+R`<p><b>Step 1: the sample space.</b> \(n(S)=C^{25}_{4}=\)${c(12650)}</p>`,
+R`<p><b>Step 2: all teachers.</b> \(C^{5}_{4}\cdot C^{20}_{0}=5\), so \(P=\dfrac{5}{12650}=\)${c('1/2530')}</p>`,
+R`<p><b>Step 3: 2 and 2.</b> \(C^{5}_{2}\cdot C^{20}_{2}=10\times190=\)${c(1900)}, so \(P=\dfrac{1900}{12650}=\dfrac{38}{253}\approx\)${c('38/253')}</p>`]},
+{q:R`Quick examples: (1) a die is rolled 3 times; (2) 3 parks, 4 restaurants and 6 movies; (3) 5 books on a shelf; (4) 3 of 5 books put in order; (5) 3 of 5 books chosen to read.`,st:[
+R`<p><b>Step 1.</b> \(6^3=\)${c(216)} outcomes &nbsp; <b>Step 2.</b> \(3\times4\times6=\)${c(72)}</p>`,
+R`<p><b>Step 3.</b> \(5!=\)${c(120)} &nbsp; <b>Step 4.</b> \(P^{5}_{3}=\)${c(60)} &nbsp; <b>Step 5.</b> \(C^{5}_{3}=\)${c(10)}</p>`]}];
+mountEx(EXI);
 
-<body data-p='06'><canvas id='bg'></canvas>
-    <div id='sp'></div>
-    <header><b>📊 Stats Lab</b>
-        <nav><a href='index.html' class=''>Home</a><a href='01_Measures_of_Center.html' class=''>1</a><a
-                href='02_Measures_of_Dispersion.html' class=''>2</a><a href='03_Probability_Concepts.html'
-                class=''>3</a><a href='04_Probability_Rules.html' class=''>4</a><a
-                href='05_Conditional_Probability_Independence.html' class=''>5</a><a href='06_Counting_Rules.html'
-                class='on'>6</a><a href='07_Discrete_Random_Variables.html' class=''>7</a><a
-                href='08_Binomial_Distribution.html' class=''>8</a><a href='09_Question_Bank.html' class=''>Bank</a>
-        </nav><button id='tr' class='y'>عربي — الشرح</button>
-    </header>
-    <main>
-        <section class='hero'><canvas id='hv'></canvas>
-            <div class='txt'>
-                <div class='big'>06</div>
-                <h1>6. Counting Rules</h1>
-                <div class='ar'>قواعد العدّ</div>
-            </div>
-        </section>
-        <div class='toc'><a href='#s0'>What are counting …</a><a href='#s1'>Rule 1 · Product r…</a><a href='#s2'>Rule 2
-                · n-Factorial</a><a href='#s3'>Rule 3 · Permutation</a><a href='#s4'>Rule 4 · Combination</a><a
-                href='#fm'>Formulas</a><a href='#ex'>Examples</a><a href='#tool'>Try it</a></div>
-        <p class='src'>File 6 · 6_Counting_Rules · <button id='openall'>Open / close all examples</button> · keys: ← →
-            chapters, A = Arabic</p>
-        <h2 id='s0'>What are counting rules?</h2>
-        <p>Methods that describe the total number of ways (or choices) of a certain selection. In probability we use
-            them to get the number of outcomes in a sample space or in an event. We use: the fundamental (product) rule,
-            the factorial, the permutation rule and the combination rule.</p>
-        <div class='ar'>قواعد العدّ طرق لإيجاد عدد الطرق الكلي لاختيار معين، ونستخدمها لإيجاد عدد عناصر فضاء العينة أو
-            الحدث.</div>
-        <h2 id='s1'>Rule 1 · Product rule (fundamental counting rule)</h2>
-        <p>If we have events Aᵢ each containing nᵢ outcomes (i = 1,…,k), the number of ways to choose one outcome from
-            each event is n₁·n₂·…·nₖ.<br>Examples: die then coin → 6×2 = 12 outcomes; 3 roads A→B and 5 roads B→C → 3×5
-            = 15 ways; 6 shirts and 4 pants → 6×4 = 24 ways.</p>
-        <div class='ar'>قاعدة الضرب: عدد الطرق = حاصل ضرب عدد الخيارات في كل مرحلة.</div>
-        <h2 id='s2'>Rule 2 · n-Factorial</h2>
-        <p>n distinct objects drawn sequentially / arranged in a row (order matters, without replacement) can be
-            arranged in n! = n(n−1)(n−2)…3·2·1 ways. With repeated objects (k₁ identical of one kind, k₂ of another, …):
-            n!/(k₁! k₂! … kᵣ!).</p>
-        <div class='ar'>ترتيب n شيئاً مختلفاً في صف: n! ، ومع وجود عناصر متكررة نقسم على مضروب عدد كل نوع متكرر.</div>
-        <h2 id='s3'>Rule 3 · Permutation (order matters)</h2>
-        <p>Number of ways of selecting m objects from n distinct objects where order is important:<br>Pⁿₘ = n!/(n−m)! if
-            selection is <b>without replacement</b>; nᵐ if <b>with replacement</b>. Note: Pⁿₙ = n! and Pⁿ₁ = n.</p>
-        <div class='ar'>التباديل (الترتيب مهم): بدون إرجاع n!/(n−m)! ومع الإرجاع nᵐ.</div>
-        <h2 id='s4'>Rule 4 · Combination (order does not matter)</h2>
-        <p>Cⁿₘ = n!/(m!(n−m)!) if selection is <b>without replacement</b>; C(n+m−1, m) = (n+m−1)!/(m!(n−1)!) if <b>with
-                replacement</b>.<br>Word rules: <b>and</b> = multiply, <b>or</b> = add. ‘At most one’ = zero or one.</p>
-        <div class='ar'>التوافيق (الترتيب غير مهم). كلمة (و) تعني ضرب، وكلمة (أو) تعني جمع. (على الأكثر واحد) = صفر أو
-            واحد.</div>
-        <h2 id='fm'>Formulas</h2>
-        <div class='f'>
-            <code>n₁·n₂·…·nₖ</code><code>n! = n(n−1)…2·1</code><code>n!/(k₁!k₂!…kᵣ!)</code><code>Pⁿₘ = n!/(n−m)!   |  nᵐ (with repl.)</code><code>Cⁿₘ = n!/(m!(n−m)!)  |  C(n+m−1,m) (with repl.)</code><code>P(event) = n(A)/n(S)</code>
-        </div>
-        <h2 id='ex'>Examples with full solutions (20)</h2>
-        <p class='src'>Tap each question to reveal the solution.</p>
-        <details>
-            <summary>Ex 1. Employee IDs have 4 digits. How many numbers if repetition is (1) allowed (2) not allowed?
-            </summary>
-            <p>(1) 10×10×10×10 = 10⁴ = 10000.<br>(2) 10×9×8×7 = 5040 (the file shows only part 1).</p>
-        </details>
-        <details>
-            <summary>Ex 2. In how many ways can you arrange the letters A, B, C?</summary>
-            <p>3! = 3×2×1 = 6: ABC, ACB, BAC, BCA, CAB, CBA.</p>
-        </details>
-        <details>
-            <summary>Ex 3. In how many ways can 3 boys and 2 girls form a line?</summary>
-            <p>5! = 5×4×3×2×1 = <b>120</b>.</p>
-        </details>
-        <details>
-            <summary>Ex 4. Arrange the letters A, A, B, C</summary>
-            <p>4!/2! = 12.</p>
-        </details>
-        <details>
-            <summary>Ex 5. Arrange the letters of MISSISSIPPI</summary>
-            <p>1 M, 4 I, 4 S, 2 P = 11 letters: 11!/(4!·4!·2!) = <b>34650</b>.</p>
-        </details>
-        <details>
-            <summary>Ex 6. <span class='tag'>HW</span> Arrange the letters of STATISTICS</summary>
-            <p>S×3, T×3, A×1, I×2, C×1 = 10 letters: 10!/(3!·3!·2!) = 3628800/72 = <b>50400</b>.</p>
-        </details>
-        <details>
-            <summary>Ex 7. Arrange 1, 5, 7 into 3-digit numbers. P(number &gt; 400)?</summary>
-            <p>3! = 6 numbers. Greater than 400: first digit 5 or 7 → 2×2×1 = 4. P = 4/6 = <b>2/3</b>.</p>
-        </details>
-        <details>
-            <summary>Ex 8. How many words/numbers by rearranging: (1) ABCD (2) ABBA (3) MEMBER (4) 1112235</summary>
-            <p>(1) 4! = 24.<br>(2) 4!/(2!2!) = 6.<br>(3) 2 M, 2 E, B, R: 6!/(2!2!) = 180.<br>(4) 7!/(3!·2!) = 420.</p>
-        </details>
-        <details>
-            <summary>Ex 9. Choose 3 of the letters A,B,C,D,E with order important, (1) without (2) with replacement
-            </summary>
-            <p>(1) P(5,3) = 5!/2! = 5×4×3 = 60.<br>(2) 5³ = 125.</p>
-        </details>
-        <details>
-            <summary>Ex 10. A school music director selects 2 of 9 plays: one for fall, one for spring. How many
-                possibilities?</summary>
-            <p>Order matters (fall vs spring): P(9,2) = 9×8 = <b>72</b>.</p>
-        </details>
-        <details>
-            <summary>Ex 11. 4-letter codes from the letters of PENCIL (6 letters): (1) no repetition (2) repetition
-                allowed</summary>
-            <p>(1) P(6,4) = 6×5×4×3 = 360.<br>(2) 6⁴ = 1296.</p>
-        </details>
-        <details>
-            <summary>Ex 12. Chairperson and assistant chairperson from seven scientists</summary>
-            <p>P(7,2) = 7×6 = <b>42</b>.</p>
-        </details>
-        <details>
-            <summary>Ex 13. Choose 3 of A,B,C,D,E, order not important, (1) without (2) with replacement</summary>
-            <p>(1) C(5,3) = 10.<br>(2) C(5+3−1, 3) = C(7,3) = 35.</p>
-        </details>
-        <details>
-            <summary>Ex 14. An advisor chooses 4 students from a class of 12 for the same task</summary>
-            <p>C(12,4) = 495.</p>
-        </details>
-        <details>
-            <summary>Ex 15. Choose 3 books from 7 distinct books, no replacement, order not important</summary>
-            <p>C(7,3) = 35.</p>
-        </details>
-        <details>
-            <summary>Ex 16. A committee of 6 people from 10</summary>
-            <p>C(10,6) = <b>210</b>.</p>
-        </details>
-        <details>
-            <summary>Ex 17. Club: 7 women, 5 men. Committee of 3 women AND 2 men</summary>
-            <p>C(7,3)·C(5,2) = 35×10 = <b>350</b>.</p>
-        </details>
-        <details>
-            <summary>Ex 18. 6 men and 7 women. Committee of 5 with at most one woman</summary>
-            <p>Zero OR one woman: C(7,0)C(6,5) + C(7,1)C(6,4) = 1×6 + 7×15 = <b>111</b>.</p>
-        </details>
-        <details>
-            <summary>Ex 19. Parent-teacher committee of 4 from 20 parents and 5 teachers. P(all teachers)? P(2 teachers
-                and 2 parents)?</summary>
-            <p>n(S) = C(25,4) = 12650.<br>All teachers: C(5,4)·C(20,0)/C(25,4) = 5/12650 = <b>1/2530</b>.<br>2 and 2:
-                C(5,2)·C(20,2)/C(25,4) = 10×190/12650 = <b>38/253</b>.</p>
-        </details>
-        <details>
-            <summary>Ex 20. Quick examples: 3 dice rolled; 3 parks, 4 restaurants, 6 movies; 5 books on a shelf; 3 of 5
-                books ordered; 3 of 5 books chosen</summary>
-            <p>3 dice: 6³ = 216. Park–restaurant–movie: 3×4×6 = 72. 5 books: 5! = 120. Ordered 3 of 5: P(5,3) = 60.
-                Chosen 3 of 5: C(5,3) = 10.</p>
-        </details>
-        <div class='w' id='tool' data-w='cnt'></div>
-        <div class='tip'><b>★ Key insight</b><br>Ask two questions: does ORDER matter? (yes → permutation, no →
-            combination) and is REPETITION allowed? ‘And’ → multiply, ‘or’ → add.<div class='ar'>اسأل: هل الترتيب مهم؟
-                (نعم: تباديل، لا: توافيق) وهل يوجد إرجاع؟ و(و) = ضرب، و(أو) = جمع.</div>
-        </div>
-        <div class='tip'><b>🔗 Connection to the next chapter</b><br>Counting gives us n(A) and n(S). Next we attach
-            NUMBERS to outcomes: random variables and their probability distributions.<div class='ar'>العدّ يعطينا n(A)
-                و n(S). التالي: نربط أرقاماً بالنتائج: المتغيرات العشوائية وتوزيعاتها الاحتمالية.</div>
-        </div>
-        <p><label><input type='checkbox' id='done' data-k='6' style='width:auto'> Mark this chapter as completed</label>
-        </p>
-        <div class='pn'><a class='btn' href='05_Conditional_Probability_Independence.html'>← Conditional Probability &
-                Independence</a><a class='btn y' href='07_Discrete_Random_Variables.html'>Discrete Random Variables
-                →</a></div>
-    </main>
-    <script src='assets/app.js'></script>
-    <script src='assets/fx.js'></script>
-</body>
-
-</html>
+mountQuiz(window.__Q);
+if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false});
+})();</script></body></html>

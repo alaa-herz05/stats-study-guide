@@ -1,154 +1,167 @@
-<!DOCTYPE html>
-<html lang='en'>
+<!DOCTYPE html><html lang='en'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>2. Measures of Dispersion</title><link rel='stylesheet' href='assets/style.css'><link rel='stylesheet' href='assets/katex/katex.min.css'><style>.cell{width:84px;display:inline-block;margin:0;padding:3px 6px;text-align:center;font-family:var(--mf);font-size:16px}.cell.ok{border-color:#4ade80;background:#0f2a18}.cell.bad{border-color:#f87171;background:#2a0f0f}
+.st{animation:pop .5s ease;padding:6px 0;border-bottom:1px dashed #3a1d00}.st:last-child{border:0}@keyframes pop{from{opacity:0;transform:perspective(600px) translateY(14px) rotateX(-14deg)}to{opacity:1;transform:none}}
+.ix .ctl{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:10px 0 0}.ix .bar{margin-top:10px}.ix .st p{font-family:inherit;font-size:16px}.ix .fb{color:var(--y);font-size:14px}.ix button.ch.ok{background:#14532d;border-color:#4ade80}.ix button.ch.bad{background:#7f1d1d;border-color:#f87171}.ix button:disabled{opacity:.4;cursor:default}.ix table{margin:6px 0}.ix td,.ix th{font-size:16px}</style></head><body data-p='02'><canvas id='bg'></canvas><div id='sp'></div><header><b>📊 Stats Lab</b><nav><a href='index.html' class=''>Home</a><a href='01_Measures_of_Center.html' class=''>1</a><a href='02_Measures_of_Dispersion.html' class='on'>2</a><a href='03_Probability_Concepts.html' class=''>3</a><a href='04_Probability_Rules.html' class=''>4</a><a href='05_Conditional_Probability_Independence.html' class=''>5</a><a href='06_Counting_Rules.html' class=''>6</a><a href='07_Discrete_Random_Variables.html' class=''>7</a><a href='08_Binomial_Distribution.html' class=''>8</a><a href='09_Question_Bank.html' class=''>Bank</a></nav><button id='tr' class='y'>عربي — الشرح</button></header><main>
+<section class='hero'><canvas id='h3' class='h3'></canvas><div class='txt'><div class='big'>02</div><h1>2. Measures of Dispersion</h1><div class='ar'>مقاييس التشتت: التباين والانحراف المعياري ومعامل الاختلاف</div></div></section>
+<div class='toc'><a href='#s1'>Why spread?</a><a href='#s2'>Deviations</a><a href='#s3'>Variance & SD</a><a href='#s4'>Squares lab</a><a href='#s5'>Shortcut</a><a href='#s6'>Step by step</a><a href='#s7'>Frequency table</a><a href='#s8'>C.V.</a><a href='#s9'>Properties</a><a href='#s10'>Examples</a><a href='#s11'>Quiz</a></div>
+<p class='src'>File 2 · 2_Measures_of_dispersion · <button id='openall'>Open / close all examples</button> · keys: ← → chapters, A = Arabic</p>
 
-<head>
-    <meta charset='utf-8'>
-    <meta name='viewport' content='width=device-width,initial-scale=1'>
-    <title>2. Measures of Dispersion</title>
-    <link rel='stylesheet' href='assets/style.css'>
-</head>
+<h2 id='s1'>Why the center is not enough</h2>
+<p>Two classes can have the <b>same mean</b> and still be very different. The mean tells you <i>where</i> the data sits; <b>dispersion</b> tells you <i>how spread out</i> it is.</p>
+<table class='cmp'><tr><th>Class</th><th>Marks</th><th>Mean</th><th>Spread</th></tr><tr><td>A</td><td>69, 70, 70, 71</td><td>70</td><td>tight: everyone is close to 70</td></tr><tr><td>B</td><td>40, 60, 80, 100</td><td>70</td><td>wide: marks are far from 70</td></tr></table><div class='ar'>نفس الوسط لا يعني نفس التشتت. الوسط يخبرنا أين تتركز البيانات، والتشتت يخبرنا كم تنتشر.</div>
+<p>This chapter gives three tools: the <b>variance</b> \(s^2\), the <b>standard deviation</b> \(s\) and the <b>coefficient of variation</b> C.V.</p>
+<div class='flips'><div class='flip'><div class='fi'><div class='fr'><h3>Variance</h3><p>The <b>average squared distance</b> from the mean.</p><div class='ar'>التباين: متوسط مربعات الانحرافات عن الوسط.</div><span class='ic'>s²</span><small>tap to flip ↻</small></div><div class='bk'><h3>Variance</h3>\[s^2=\frac{\sum(x-\bar{x})^2}{n-1}\]<p>Units are squared (kg²).</p><small>tap to flip back</small></div></div></div><div class='flip'><div class='fi'><div class='fr'><h3>Standard deviation</h3><p>The <b>typical distance</b> from the mean, in the original units.</p><div class='ar'>الانحراف المعياري: الجذر التربيعي للتباين وبنفس وحدات البيانات.</div><span class='ic'>s</span><small>tap to flip ↻</small></div><div class='bk'><h3>Standard deviation</h3>\[s=\sqrt{s^2}\]<p>Same units as the data (kg).</p><small>tap to flip back</small></div></div></div><div class='flip'><div class='fi'><div class='fr'><h3>Coefficient of variation</h3><p>Spread <b>relative to the mean</b>: unit-free, ideal for comparisons.</p><div class='ar'>معامل الاختلاف: يقارن التشتت بين مجموعات مختلفة.</div><span class='ic'>%</span><small>tap to flip ↻</small></div><div class='bk'><h3>C.V.</h3>\[\text{C.V.}=\frac{s}{\bar{x}}\times100\%\]<p>Larger C.V. = more variable.</p><small>tap to flip back</small></div></div></div></div>
 
-<body data-p='02'><canvas id='bg'></canvas>
-    <div id='sp'></div>
-    <header><b>📊 Stats Lab</b>
-        <nav><a href='index.html' class=''>Home</a><a href='01_Measures_of_Center.html' class=''>1</a><a
-                href='02_Measures_of_Dispersion.html' class='on'>2</a><a href='03_Probability_Concepts.html'
-                class=''>3</a><a href='04_Probability_Rules.html' class=''>4</a><a
-                href='05_Conditional_Probability_Independence.html' class=''>5</a><a href='06_Counting_Rules.html'
-                class=''>6</a><a href='07_Discrete_Random_Variables.html' class=''>7</a><a
-                href='08_Binomial_Distribution.html' class=''>8</a><a href='09_Question_Bank.html' class=''>Bank</a>
-        </nav><button id='tr' class='y'>عربي — الشرح</button>
-    </header>
-    <main>
-        <section class='hero'><canvas id='hv'></canvas>
-            <div class='txt'>
-                <div class='big'>02</div>
-                <h1>2. Measures of Dispersion</h1>
-                <div class='ar'>مقاييس التشتت</div>
-            </div>
-        </section>
-        <div class='toc'><a href='#s0'>Variance and Stand…</a><a href='#s1'>Variance of a Disc…</a><a
-                href='#s2'>Coefficient of Var…</a><a href='#s3'>Properties of x̄, …</a><a href='#fm'>Formulas</a><a
-                href='#ex'>Examples</a><a href='#tool'>Try it</a></div>
-        <p class='src'>File 2 · 2_Measures_of_dispersion · <button id='openall'>Open / close all examples</button> ·
-            keys: ← → chapters, A = Arabic</p>
-        <h2 id='s0'>Variance and Standard Deviation</h2>
-        <p>The variance uses the mean as a point of reference.
-        <ul>
-            <li>Small when all observations are close to the mean.</li>
-            <li>Large when observations are spread out from the mean.</li>
-            <li>Zero (no variation) when all observations have the same value.</li>
-        </ul>Sample variance: s² = Σ(xᵢ − x̄)²/(n−1) = [Σxᵢ² − (Σxᵢ)²/n]/(n−1).<br>The quantity xᵢ − x̄ is the
-        <b>deviation</b> of the x value from the mean; the sum of deviations is always zero: Σ(xᵢ − x̄) = 0.<br>Standard
-        deviation = √Variance = s. Both the variance and the SD cannot be negative.</p>
-        <div class='ar'>التباين يستخدم الوسط كمرجع: صغير إذا اقتربت القيم منه، كبير إذا تباعدت، وصفر إذا تساوت كلها.
-            الانحراف المعياري = الجذر التربيعي للتباين ولا يكونان سالبين أبداً، ومجموع الانحرافات عن الوسط = 0.</div>
-        <h2 id='s1'>Variance of a Discrete Frequency Distribution</h2>
-        <p>s² = Σ((xᵢ − x̄)²·F)/(ΣF − 1) = [Σ(xᵢ²·F) − (Σ(xᵢ·F))²/ΣF]/(ΣF − 1)</p>
-        <div class='ar'>تباين التوزيع التكراري: نضرب كل قيمة بتكرارها F ونقسم على (مجموع التكرارات − 1).</div>
-        <h2 id='s2'>Coefficient of Variation (C.V.)</h2>
-        <p>Variance and SD measure variation of a single variable for a single population/sample. To compare the
-            variation of two variables we cannot use them because: (1) the variables might have different units, (2) the
-            variables might have different means, (3) we need a measure that does not depend on units or on how large
-            the values are.<br>This measure is C.V. = (s / x̄) × 100%.<br>The 1st data set is more variable than the 2nd
-            if C.V.₁ &gt; C.V.₂, and vice versa.</p>
-        <div class='ar'>معامل الاختلاف يقارن تشتت متغيرين مختلفين بالوحدات أو الأوساط. C.V.=(s/x̄)×100%. المجموعة ذات
-            المعامل الأكبر تشتتها أكبر.</div>
-        <h2 id='s3'>Properties of x̄, s and s²</h2>
-        <p>
-        <table>
-            <tr>
-                <th>Sample data</th>
-                <th>Mean</th>
-                <th>St. dev.</th>
-                <th>Variance</th>
-            </tr>
-            <tr>
-                <td>x₁, x₂, …, xₙ</td>
-                <td>x̄</td>
-                <td>s</td>
-                <td>s²</td>
-            </tr>
-            <tr>
-                <td>ax₁, …, axₙ</td>
-                <td>a·x̄</td>
-                <td>|a|·s</td>
-                <td>a²s²</td>
-            </tr>
-            <tr>
-                <td>x₁±b, …, xₙ±b</td>
-                <td>x̄±b</td>
-                <td>s</td>
-                <td>s²</td>
-            </tr>
-            <tr>
-                <td>ax₁±b, …, axₙ±b</td>
-                <td>a·x̄±b</td>
-                <td>|a|·s</td>
-                <td>a²s²</td>
-            </tr>
-        </table>Absolute value: |a| = a if a ≥ 0, and −a if a &lt; 0. For example |−5| = 5, |0.2| = 0.2, |0| = 0.</p>
-        <div class='ar'>التحويل الخطي: الوسط a·x̄±b، الانحراف المعياري |a|·s، التباين a²s². الإضافة لا تغيّر التشتت.
-        </div>
-        <h2 id='fm'>Formulas</h2>
-        <div class='f'>
-            <code>s² = Σ(x−x̄)² / (n−1)</code><code>s² = [Σx² − (Σx)²/n] / (n−1)</code><code>s = √s²</code><code>s² (freq) = [Σx²F − (ΣxF)²/ΣF] / (ΣF−1)</code><code>C.V. = (s/x̄)×100%</code><code>SD(ax±b) = |a|·s</code><code>Var(ax±b) = a²·s²</code>
-        </div>
-        <h2 id='ex'>Examples with full solutions (8)</h2>
-        <p class='src'>Tap each question to reveal the solution.</p>
-        <details>
-            <summary>Ex 1. Compute the sample variance and SD of 5, 12, 6, 8, 14</summary>
-            <p>x̄ = 45/5 = 9.<br>Deviations: −4, 3, −3, −1, 5 (sum 0). Squares: 16, 9, 9, 1, 25 → Σ = 60.<br>s² = 60/4 =
-                <b>15</b>, s = √15 = <b>3.87</b>.</p>
-        </details>
-        <details>
-            <summary>Ex 2. Same data, using s² = [Σx² − (Σx)²/n]/(n−1)</summary>
-            <p>Σx² = 25+144+36+64+196 = 465, Σx = 45.<br>s² = (465 − 45²/5)/4 = (465 − 405)/4 = 15. s = 3.87.</p>
-        </details>
-        <details>
-            <summary>Ex 3. A set of 6 numbers with Σx = 84 and Σ(x−x̄)² = 166. Find variance and SD</summary>
-            <p>s² = 166/(6−1) = <b>33.2</b>. s = √33.2 = <b>5.76</b>.</p>
-        </details>
-        <details>
-            <summary>Ex 4. A set of 10 numbers with Σx = 270 and Σx² = 9054. Find the variance</summary>
-            <p>s² = (9054 − 270²/10)/9 = (9054 − 7290)/9 = 1764/9 = <b>196</b> (s = 14).</p>
-        </details>
-        <details>
-            <summary>Ex 5. For 18 numbers, x̄ = 23 and s = 12. Find Σx and Σx²</summary>
-            <p>Σx = 23·18 = <b>414</b>.<br>s² = [Σx² − 414²/18]/17 → 144 = [Σx² − 9522]/17 → Σx² = 144·17 + 9522 = 2448
-                + 9522 = <b>11970</b>.</p>
-        </details>
-        <details>
-            <summary>Ex 6. Example 22: find the variance of x = 1,2,3,4 with frequencies F = 2, 9, 6, 8</summary>
-            <p>x·F = 2, 18, 18, 32 → Σ = 70. x²·F = 2, 36, 54, 128 → Σ = 220. ΣF = 25.<br>s² = (220 − 70²/25)/24 = (220
-                − 196)/24 = <b>1</b>.</p>
-        </details>
-        <details>
-            <summary>Ex 7. Compare variability. Set 1: mean 66 kg, s 4.5 kg. Set 2: mean 36 kg, s 4.5 kg</summary>
-            <p>C.V.₁ = 4.5/66 ×100 = 6.8%. C.V.₂ = 4.5/36 ×100 = 12.5%.<br>C.V.₁ &lt; C.V.₂ → the <b>second set</b> has
-                larger variability.</p>
-        </details>
-        <details>
-            <summary>Ex 8. Sample 1, 3, 5 (mean 3, s 2, s² 4). Find the stats of −2x, x+10, and −2x+10</summary>
-            <p>−2x: −2, −6, −10 → mean −6, SD 4, var 16.<br>x+10: 11, 13, 15 → mean 13, SD 2, var 4.<br>−2x+10: 8, 4, 0
-                → mean 4, SD 4, var 16.</p>
-        </details>
-        <div class='w' id='tool' data-w='stat'></div>
-        <div class='tip'><b>★ Key insight</b><br>Equal standard deviations do NOT mean equal variability. 4.5 kg is
-            small for a 66 kg group but large for a 36 kg group, so compare with the C.V.<div class='ar'>تساوي الانحراف
-                المعياري لا يعني تساوي التشتت؛ عند اختلاف الأوساط أو الوحدات قارن بمعامل الاختلاف.</div>
-        </div>
-        <div class='tip'><b>🔗 Connection to the next chapter</b><br>Chapters 1–2 describe data we already have. From
-            chapter 3 we move to probability: describing outcomes we have not seen yet.<div class='ar'>الفصلان 1 و2
-                يصفان بيانات موجودة، ومن الفصل 3 ننتقل للاحتمالات: وصف نتائج لم تحدث بعد.</div>
-        </div>
-        <p><label><input type='checkbox' id='done' data-k='2' style='width:auto'> Mark this chapter as completed</label>
-        </p>
-        <div class='pn'><a class='btn' href='01_Measures_of_Center.html'>← Measures of Center</a><a class='btn y'
-                href='03_Probability_Concepts.html'>Probability Concepts & Sample Space →</a></div>
-    </main>
-    <script src='assets/app.js'></script>
-    <script src='assets/fx.js'></script>
-</body>
+<h2 id='s2'>Deviations: distance from the mean</h2>
+<p>The variance uses the mean as a point of reference. The <b>deviation</b> of a value from the mean is \(x_i-\bar{x}\).</p>
+<div class='props'><div class='p tilt'><b>Small variance</b><br>All observations are close to the mean.</div><div class='p tilt'><b>Large variance</b><br>Observations are spread out from the mean.</div><div class='p tilt'><b>Zero variance</b><br>All observations have the same value (no variation).</div></div>
+<p>Deviations above the mean cancel those below it, so their sum is always zero:</p>
+\[\sum_{i=1}^{n}(x_i-\bar{x})=0\]
+<p>To measure spread we must remove the signs. We <b>square</b> the deviations, then average them.</p><div class='ar'>الانحراف = القيمة − الوسط. مجموع الانحرافات = 0 لذلك نربّعها قبل أخذ المتوسط. التباين صغير إذا اقتربت القيم من الوسط، وكبير إذا تباعدت، وصفر إذا تساوت كلها.</div>
 
-</html>
+<h2 id='s3'>Variance and standard deviation</h2>
+<p>The <b>sample variance</b> is denoted \(s^2\):</p>
+\[s^2=\frac{\sum_{i=1}^{n}(x_i-\bar{x})^2}{n-1}\]
+<p>The <b>standard deviation</b> is its square root, which brings the spread back to the original units:</p>
+\[s=\sqrt{s^2}=\sqrt{\frac{\sum_{i=1}^{n}(x_i-\bar{x})^2}{n-1}}\]
+<div class='tip'><b>Remember</b>: both the variance and the standard deviation <b>cannot be negative</b>. For a sample we divide by \(n-1\), not by \(n\).</div><div class='ar'>التباين للعينة = مجموع مربعات الانحرافات ÷ (n−1). الانحراف المعياري = الجذر التربيعي للتباين، ولا يكون أي منهما سالباً.</div>
+
+<h2 id='s4'>Lab: see the variance (3D squares)</h2>
+<p>Each square has side \(|x-\bar{x}|\), so its area is \((x-\bar{x})^2\). The variance is the total area divided by \(n-1\). Drag a dot away from the mean and watch its square grow; press <b>All equal</b> and every square disappears (variance 0).</p>
+<div class='lab'><div id='dev'></div></div>
+
+<h2 id='s5'>The shortcut formula</h2>
+<p>When you already have \(\sum x\) and \(\sum x^2\), you can skip the deviations:</p>
+\[s^2=\frac{\sum x_i^2-\dfrac{\left(\sum x_i\right)^2}{n}}{n-1}\]
+<p>Careful: \(\sum x_i^2\) means square first, then add; \(\left(\sum x_i\right)^2\) means add first, then square.</p><div class='ar'>الصيغة المختصرة: (مجموع x² − (مجموع x)² ÷ n) ÷ (n−1). انتبه: مجموع المربعات يختلف عن مربع المجموع.</div>
+
+<h2 id='s6'>Calculator: step by step</h2>
+<p>Type any data and watch the table. The definition and the shortcut give the same answer.</p>
+<div class='w' id='steps'></div>
+
+<h2 id='s7'>Variance of a discrete frequency distribution</h2>
+<p>When values repeat, use the frequencies \(F\) (and \(\sum F\) plays the role of \(n\)):</p>
+\[s^2=\frac{\sum\left[(x_i-\bar{x})^2\cdot F\right]}{\sum F-1}=\frac{\sum\left(x_i^2\cdot F\right)-\dfrac{\left[\sum\left(x_i\cdot F\right)\right]^2}{\sum F}}{\sum F-1}\]<div class='ar'>تباين التوزيع التكراري: نضرب كل قيمة بتكرارها F، ونقسم على (مجموع التكرارات − 1).</div>
+<div class='w' id='freq'></div>
+
+<h2 id='s8'>Coefficient of variation (C.V.)</h2>
+<p>Variance and SD describe one variable. To <b>compare</b> two variables we cannot use them, because (1) the variables might have different units, (2) the variables might have different means, (3) we need a measure that does not depend on units or on how large the values are.</p>
+\[\text{C.V.}=\frac{s}{\bar{x}}\times 100\%\]
+<p>The 1st data set is more variable than the 2nd if \(\text{C.V.}_1>\text{C.V.}_2\), and vice versa.</p><div class='ar'>معامل الاختلاف = (s ÷ x̄) × 100%. يقارن تشتت مجموعتين مختلفتين بالوحدات أو الأوساط، والأكبر هو الأكثر تشتتاً.</div>
+<div class='w' id='cv'></div>
+
+<h2 id='s9'>Properties of the mean, SD and variance</h2>
+<p>Suppose a and b are constants.</p>
+<table class='cmp'><tr><th>Sample data</th><th>Mean</th><th>St. dev.</th><th>Variance</th></tr>
+<tr><td>\(x_1,x_2,\dots,x_n\)</td><td>\(\bar{x}\)</td><td>\(s\)</td><td>\(s^2\)</td></tr>
+<tr><td>\(ax_1,\dots,ax_n\)</td><td>\(a\bar{x}\)</td><td>\(|a|\,s\)</td><td>\(a^2s^2\)</td></tr>
+<tr><td>\(x_1\pm b,\dots,x_n\pm b\)</td><td>\(\bar{x}\pm b\)</td><td>\(s\)</td><td>\(s^2\)</td></tr>
+<tr><td>\(ax_1\pm b,\dots,ax_n\pm b\)</td><td>\(a\bar{x}\pm b\)</td><td>\(|a|\,s\)</td><td>\(a^2s^2\)</td></tr></table>
+<p>Absolute value: \(|a|=a\) if \(a\ge 0\) and \(|a|=-a\) if \(a<0\). For example \(|-5|=5\), \(|0.2|=0.2\), \(|0|=0\).</p>
+<div class='tip'><b>Why?</b> Shifting every value by b moves the mean but not the distances between values, so the spread is unchanged. Scaling by a stretches all distances by \(|a|\), so SD scales by \(|a|\) and the variance by \(a^2\).</div><div class='ar'>إضافة ثابت لا تغيّر التشتت. الضرب في a يضرب الانحراف المعياري في |a| والتباين في a².</div>
+<div class='w' id='tf'></div>
+
+<h2 id='s10'>Formula sheet and interactive solved examples (8)</h2>
+<div class='f'><code data-t='s^2=\frac{\sum (x-\bar{x})^2}{n-1}'>\(s^2=\frac{\sum (x-\bar{x})^2}{n-1}\)</code><code data-t='s^2=\frac{\sum x^2-\frac{(\sum x)^2}{n}}{n-1}'>\(s^2=\frac{\sum x^2-\frac{(\sum x)^2}{n}}{n-1}\)</code><code data-t='s=\sqrt{s^2}'>\(s=\sqrt{s^2}\)</code><code data-t='s^2=\frac{\sum x^2F-\frac{(\sum xF)^2}{\sum F}}{\sum F-1}'>\(s^2=\frac{\sum x^2F-\frac{(\sum xF)^2}{\sum F}}{\sum F-1}\)</code><code data-t='\text{C.V.}=\frac{s}{\bar{x}}\times100\%'>\(\text{C.V.}=\frac{s}{\bar{x}}\times100\%\)</code><code data-t='\text{SD}(ax\pm b)=|a|\,s'>\(\text{SD}(ax\pm b)=|a|\,s\)</code><code data-t='\text{Var}(ax\pm b)=a^2s^2'>\(\text{Var}(ax\pm b)=a^2s^2\)</code></div>
+<p class='src'>Solve each example step by step: fill the cells, press <b>Check</b>, then <b>Next step</b>. Stuck? Press <b>Show answer</b>.</p>
+<div id='exs'></div>
+
+<h2 id='s11'>Check yourself</h2><div class='quiz' id='quiz'></div>
+<div class='tip'><b>★ Key insight</b><br>Equal standard deviations do <b>not</b> mean equal variability. A spread of 4.5 kg is small for a 66 kg group but large for a 36 kg group, so compare with the <b>C.V.</b><div class='ar'>تساوي الانحراف المعياري لا يعني تساوي التشتت؛ عند اختلاف الأوساط أو الوحدات قارن بمعامل الاختلاف.</div></div>
+<div class='tip'><b>🔗 Connection to the next chapter</b><br>Chapters 1–2 describe data we already have. From chapter 3 we move to <b>probability</b>: describing outcomes we have not seen yet.<div class='ar'>الفصلان 1 و2 يصفان بيانات موجودة، ومن الفصل 3 ننتقل للاحتمالات: وصف نتائج لم تحدث بعد.</div></div>
+<p><label><input type='checkbox' id='done' data-k='2' style='width:auto'> Mark this chapter as completed</label></p>
+<div class='pn'><a class='btn' href='01_Measures_of_Center.html'>← Measures of Center</a><a class='btn y' href='03_Probability_Concepts.html'>Probability Concepts & Sample Space →</a></div></main><script>window.Q2=[["Sample variance of 5, 12, 6, 8, 14:", ["12", "15", "60", "3.87"], 1, "60/(5−1) = 15"], ["The standard deviation is:", ["The variance squared", "The square root of the variance", "The mean of the deviations", "The range"], 1, "s = √s²"], ["Σ(x − x̄) always equals:", ["n", "1", "0", "s²"], 2, "Deviations cancel, so we square them."], ["The variance of data where all values are equal is:", ["1", "The mean", "0", "Undefined"], 2, "No spread at all."], ["The variance or SD can be negative.", ["True", "False"], 1, "Squares are never negative."], ["n = 10, Σx = 270, Σx² = 9054. s² =", ["196", "905", "14", "99"], 0, "(9054 − 7290)/9 = 196"], ["Frequency table x = 1..4 with F = 2, 9, 6, 8: s² =", ["1", "25", "2", "0.5"], 0, "(220 − 196)/24 = 1"], ["Mean 36 kg, s = 4.5 kg. C.V. =", ["6.8%", "12.5%", "8%", "4.5%"], 1, "4.5/36 × 100"], ["To compare variability of data in different units we use:", ["Variance", "SD", "C.V.", "The mean"], 2, "C.V. has no units."], ["A sample has SD 2. The SD of −2x + 10 is:", ["−4", "2", "4", "16"], 2, "|−2|·2 = 4"], ["A sample has variance 4. The variance of 3x + 7 is:", ["12", "36", "19", "4"], 1, "a²s² = 9·4 = 36"], ["Adding 10 to every value changes the SD by:", ["+10", "×10", "Nothing", "−10"], 2, "A shift does not change spread."]];</script><script src='assets/app.js'></script><script src='assets/fx.js'></script><script src='assets/katex/katex.min.js'></script><script src='assets/katex/auto-render.min.js'></script><script>(()=>{const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)],RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const O='#ff8c1a',O2='#ff5a00',r2=x=>Math.round(x*100)/100,r4=x=>Math.round(x*1e4)/1e4,sm=a=>a.reduce((x,y)=>x+y,0),mean=a=>sm(a)/a.length,vr=a=>{const m=mean(a);return a.length>1?sm(a.map(x=>(x-m)**2))/(a.length-1):0},nums=s=>s.split(/[, ]+/).map(Number).filter(isFinite);
+const out=d=>Object.entries(d).map(([k,v])=>`<div>${k}<br><b>${v}</b></div>`).join('');
+/* hero: 3D extruded bell curve, sigma breathing */
+const h3=$('#h3');if(h3){const c=h3.getContext('2d');let W,H;const rz=()=>{const r=h3.getBoundingClientRect(),d=devicePixelRatio||1;W=r.width;H=r.height;h3.width=W*d;h3.height=H*d;c.setTransform(d,0,0,d,0,0)};rz();addEventListener('resize',rz);
+const L=t=>{c.clearRect(0,0,W,H);const a=RM?.5:.5+.65*Math.sin(t/3200),sg=RM?1:1.15+.45*Math.sin(t/1700),sc=Math.min(1,W/700),cx=W>700?W*.72:W*.5,cy=H*.78;
+const P=(x,y,z)=>{const X=x*Math.cos(a)-z*Math.sin(a),Z=x*Math.sin(a)+z*Math.cos(a);return[cx+X*27*sc,cy+Z*9*sc-y*30*sc,Z]};
+const f=x=>3.4/sg*Math.exp(-x*x/(2*sg*sg)),xs=[];for(let x=-5;x<=5.01;x+=.5)xs.push(x);const d=1.3,F=[];
+for(let i=0;i<xs.length-1;i++){const x0=xs[i],x1=xs[i+1],y0=f(x0),y1=f(x1),k=Math.min(1,(y0+y1)/2/3),col=(s)=>`hsl(${22+k*8},100%,${28+k*34-s}%)`;
+F.push({p:[P(x0,y0,-d),P(x1,y1,-d),P(x1,y1,d),P(x0,y0,d)],c:col(0)});F.push({p:[P(x0,0,d),P(x1,0,d),P(x1,y1,d),P(x0,y0,d)],c:col(8)});F.push({p:[P(x0,0,-d),P(x1,0,-d),P(x1,y1,-d),P(x0,y0,-d)],c:col(14)})}
+F.forEach(q=>q.z=q.p.reduce((s,v)=>s+v[2],0)/4);F.sort((u,v)=>u.z-v.z);F.forEach(q=>{c.beginPath();q.p.forEach((v,i)=>i?c.lineTo(v[0],v[1]):c.moveTo(v[0],v[1]));c.closePath();c.fillStyle=q.c;c.fill();c.strokeStyle='rgba(0,0,0,.3)';c.stroke()});
+[-1,1].forEach(k=>{const p=P(k*sg,0,d),q=P(k*sg,f(k*sg),d);c.setLineDash([5,4]);c.strokeStyle='#fff';c.beginPath();c.moveTo(p[0],p[1]);c.lineTo(q[0],q[1]);c.stroke();c.setLineDash([])});
+c.fillStyle='#fff';c.font='italic 15px Cambria Math,Georgia,serif';c.textAlign='center';c.fillText('σ = '+sg.toFixed(2)+'   (small σ = tall & tight, large σ = flat & wide)',cx,H-10)};
+const T=t=>{L(t);if(!RM)requestAnimationFrame(T)};requestAnimationFrame(T)}
+/* step-by-step table */
+const st=$('#steps');if(st){st.innerHTML=`<h4>⚡ Variance step by step</h4><label>Data (comma separated)<input value="5,12,6,8,14"></label><div style="overflow-x:auto" class="tb"></div><div class="out"></div>`;const inp=$('input',st),tb=$('.tb',st),ot=$('.out',st);
+const u=()=>{const a=nums(inp.value),n=a.length;if(n<2){tb.innerHTML='<p class="src">Enter at least 2 numbers.</p>';ot.innerHTML='';return}const m=mean(a),s2=vr(a),ssq=sm(a.map(x=>x*x)),sx=sm(a),sh=(ssq-sx*sx/n)/(n-1);
+tb.innerHTML=`<table><tr><th>x</th><th>x − x̄</th><th>(x − x̄)²</th><th>x²</th></tr>${a.map(x=>`<tr><td>${x}</td><td>${r4(x-m)}</td><td>${r4((x-m)**2)}</td><td>${x*x}</td></tr>`).join('')}<tr><td><b>Σ = ${r4(sx)}</b></td><td><b>Σ = ${r4(sm(a.map(x=>x-m)))}</b></td><td><b>Σ = ${r4(sm(a.map(x=>(x-m)**2)))}</b></td><td><b>Σ = ${r4(ssq)}</b></td></tr></table>`;
+ot.innerHTML=out({n,'Mean x̄':r4(m),'s² (definition)':r4(s2),'s² (shortcut)':r4(sh),'s = √s²':r4(Math.sqrt(s2)),'C.V.':m?r2(Math.sqrt(s2)/m*100)+'%':'-'})};inp.oninput=u;u()}
+/* frequency distribution */
+const fq=$('#freq');if(fq){fq.innerHTML=`<h4>⚡ Variance of a frequency distribution</h4><label>Values x<input value="1,2,3,4"></label><label>Frequencies F<input value="2,9,6,8"></label><div class="out"></div>`;const [i1,i2]=$$('input',fq);const u=()=>{const x=nums(i1.value),f=nums(i2.value);if(x.length!=f.length||x.length<1){$('.out',fq).innerHTML='<div>Lists must have equal length</div>';return}const N=sm(f),sxf=sm(x.map((v,i)=>v*f[i])),sx2=sm(x.map((v,i)=>v*v*f[i])),s2=N>1?(sx2-sxf*sxf/N)/(N-1):0;$('.out',fq).innerHTML=out({'ΣF':N,'Σ(x·F)':r4(sxf),'Σ(x²·F)':r4(sx2),'x̄':r4(sxf/N),'s²':r4(s2),'s':r4(Math.sqrt(s2))})};i1.oninput=i2.oninput=u;u()}
+/* transform lab */
+const tf=$('#tf');if(tf){tf.innerHTML=`<h4>⚡ Transform lab: y = a·x + b</h4><label>Data x<input value="1,3,5"></label><label>a (scale) = <b id="av">-2</b><input type="range" min="-3" max="3" step="0.5" value="-2"></label><label>b (shift) = <b id="bv">10</b><input type="range" min="-30" max="30" step="1" value="10"></label><div class="chips" id="yc"></div><div style="overflow-x:auto"><table class="cmp"><tr><th></th><th>x</th><th>y (computed)</th><th>y (formula)</th><th></th></tr><tbody id="tr2"></tbody></table></div>`;const [di,ra,rb]=$$('input',tf);const u=()=>{const x=nums(di.value),a=+ra.value,b=+rb.value;$('#av').textContent=a;$('#bv').textContent=b;if(x.length<2)return;const y=x.map(v=>a*v+b),m=mean(x),s=Math.sqrt(vr(x)),my=mean(y),sy=Math.sqrt(vr(y)),ok=(p,q)=>Math.abs(p-q)<1e-9?'✔':'✘';$('#yc').innerHTML=y.map(v=>`<span class="chip mid">${r2(v)}</span>`).join('');
+$('#tr2').innerHTML=`<tr><td>Mean</td><td>${r2(m)}</td><td>${r2(my)}</td><td>a·x̄ + b = ${r2(a*m+b)}</td><td>${ok(my,a*m+b)}</td></tr><tr><td>SD</td><td>${r2(s)}</td><td>${r2(sy)}</td><td>|a|·s = ${r2(Math.abs(a)*s)}</td><td>${ok(sy,Math.abs(a)*s)}</td></tr><tr><td>Variance</td><td>${r2(s*s)}</td><td>${r2(sy*sy)}</td><td>a²·s² = ${r2(a*a*s*s)}</td><td>${ok(sy*sy,a*a*s*s)}</td></tr>`};di.oninput=ra.oninput=rb.oninput=u;u()}
+/* CV lab */
+const cv=$('#cv');if(cv){cv.innerHTML=`<h4>⚡ Which set varies more? (C.V.)</h4><div class="out" style="grid-template-columns:1fr 1fr"><div><label>Set 1 mean x̄₁<input value="66"></label><label>Set 1 s₁<input value="4.5"></label></div><div><label>Set 2 mean x̄₂<input value="36"></label><label>Set 2 s₂<input value="4.5"></label></div></div><div class="out" id="cvo" style="margin-top:8px"></div><div id="cvb"></div>`;const I=$$('input',cv);const u=()=>{const[m1,s1,m2,s2]=I.map(i=>+i.value);if(!(m1>0&&m2>0)){$('#cvo').innerHTML='<div>Means must be positive</div>';return}const c1=s1/m1*100,c2=s2/m2*100,mx=Math.max(c1,c2)||1;$('#cvo').innerHTML=out({'C.V.₁':r2(c1)+'%','C.V.₂':r2(c2)+'%',Verdict:Math.abs(c1-c2)<1e-9?'equal variability':c1>c2?'Set 1 varies more':'Set 2 varies more'});$('#cvb').innerHTML=[c1,c2].map((v,i)=>`<div class="src">Set ${i+1}</div><div class="bar"><i style="width:${v/mx*100}%"></i></div>`).join('')};I.forEach(i=>i.oninput=u);u()}
+/* squares lab */
+const lb=$('#dev');if(lb){lb.innerHTML=`<canvas></canvas><div class="legend"><span><i style="background:${O}"></i>x above the mean</span><span><i style="background:#fff"></i>x below the mean</span><span>Each square has side |x − x̄| (drawn at 36% scale), so its area is (x − x̄)². Drag dots · click the axis to add · double-click to remove.</span></div><p><button id="d1">Reset</button> <button id="d2">Add outlier 20</button> <button id="d3">Random</button> <button id="d4">All equal</button></p><div class="out"></div>`;
+const cvs=$('canvas',lb),c=cvs.getContext('2d');let W,H,pts=[5,12,6,8,14],drag=-1;const rz=()=>{const r=cvs.getBoundingClientRect(),d=devicePixelRatio||1;W=r.width;H=r.height;cvs.width=W*d;cvs.height=H*d;c.setTransform(d,0,0,d,0,0)};rz();addEventListener('resize',rz);
+const X0=34,X1=()=>W-34,vx=v=>X0+(X1()-X0)*v/20,xv=x=>Math.max(0,Math.min(20,Math.round((x-X0)/(X1()-X0)*20))),AY=()=>H-44,q=()=>(X1()-X0)/20*.45;
+const dp=()=>{const cn={};return pts.map(v=>{cn[v]=cn[v]||0;return{v,k:cn[v]++}})},at=e=>{const r=cvs.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]},hit=e=>{const[x,y]=at(e);let h=-1;dp().forEach((p,i)=>{if(Math.hypot(x-vx(p.v),y-(AY()-12-p.k*22))<13)h=i});return h};
+cvs.onpointerdown=e=>{const h=hit(e),[x,y]=at(e);cvs.setPointerCapture(e.pointerId);if(h>=0)drag=h;else if(Math.abs(y-AY())<30&&pts.length<30)pts.push(xv(x))};cvs.onpointermove=e=>{if(drag>=0)pts[drag]=xv(at(e)[0])};cvs.onpointerup=()=>drag=-1;cvs.ondblclick=e=>{const h=hit(e);if(h>=0&&pts.length>2)pts.splice(h,1)};
+$('#d1').onclick=()=>pts=[5,12,6,8,14];$('#d2').onclick=()=>pts.push(20);$('#d3').onclick=()=>pts=[...Array(6)].map(()=>1+Math.floor(Math.random()*18));$('#d4').onclick=()=>pts=pts.map(()=>10);
+const T=()=>{c.clearRect(0,0,W,H);const n=pts.length,m=mean(pts),ay=AY();
+pts.forEach(v=>{const dv=v-m,s=Math.abs(dv)*q(),x=vx(v);c.fillStyle=dv>=0?'rgba(255,140,26,.22)':'rgba(255,255,255,.16)';c.strokeStyle=dv>=0?O:'#fff';c.lineWidth=1.2;c.shadowColor='rgba(0,0,0,.5)';c.shadowBlur=8;c.shadowOffsetY=4;c.fillRect(x-s/2,ay-24-s,s,s);c.shadowBlur=0;c.shadowOffsetY=0;c.strokeRect(x-s/2,ay-24-s,s,s)});
+const g=c.createLinearGradient(0,ay-4,0,ay+10);g.addColorStop(0,'#ffb066');g.addColorStop(1,'#a3470a');c.fillStyle=g;c.fillRect(X0-12,ay-4,X1()-X0+24,10);c.fillStyle='#999';c.font='11px system-ui';c.textAlign='center';for(let v=0;v<=20;v+=2){c.fillRect(vx(v)-.5,ay+6,1,5);c.fillText(v,vx(v),ay+24)}
+c.setLineDash([6,4]);c.strokeStyle='#fff';c.lineWidth=1.5;c.beginPath();c.moveTo(vx(m),40);c.lineTo(vx(m),ay);c.stroke();c.setLineDash([]);c.fillStyle='#fff';c.font='italic 14px Cambria Math,Georgia,serif';c.fillText('x̄ = '+r2(m),vx(m),32);
+dp().forEach(p=>{const x=vx(p.v),y=ay-12-p.k*22,gr=c.createRadialGradient(x-3,y-3,1,x,y,10);gr.addColorStop(0,'#ffd2a1');gr.addColorStop(.4,O);gr.addColorStop(1,'#8a3a05');c.fillStyle=gr;c.beginPath();c.arc(x,y,9,0,7);c.fill()});
+const ss=sm(pts.map(v=>(v-m)**2)),s2=n>1?ss/(n-1):0;$('.out',lb).innerHTML=out({n,'Mean x̄':r2(m),'Σ(x − x̄)² (total area)':r2(ss),'s² = area/(n−1)':r2(s2),'s = √s²':r2(Math.sqrt(s2))});requestAnimationFrame(T)};T()}
+/* quiz */
+const qz=$('#quiz');if(qz&&window.Q2){let sc=0,dn=0;qz.innerHTML=Q2.map((q,i)=>`<div class="q" data-i="${i}"><b>Q${i+1}.</b> ${q[0]}${q[1].map((t,j)=>`<button data-j="${j}">${t}</button>`).join('')}<div class="ex"></div></div>`).join('')+'<p class="sc" id="qs"></p>';
+$$('.q',qz).forEach(d=>$$('[data-j]',d).forEach(b=>b.onclick=()=>{if(d.dataset.d)return;d.dataset.d=1;const q=Q2[+d.dataset.i],ok=+b.dataset.j==q[2];dn++;if(ok)sc++;b.classList.add(ok?'c':'x');if(!ok)$$('[data-j]',d)[q[2]].classList.add('c');$('.ex',d).textContent=(ok?'✔ ':'✘ ')+q[3];$('#qs').textContent='Score: '+sc+' / '+Q2.length+(dn==Q2.length?(sc>=10?'  🏆':'  👍'):'')}))}
+/* ---- interactive solved examples ---- */
+const exs=$('#exs');if(exs){const R=String.raw,c=a=>`<input class="cell" data-a="${a}" inputmode="decimal" placeholder="?">`;
+const tb=(h,rows)=>`<div style="overflow-x:auto"><table><tr>${h.map(x=>`<th>${x}</th>`).join('')}</tr>${rows.map(r=>`<tr>${r.map(x=>`<td>${x}</td>`).join('')}</tr>`).join('')}</table></div>`;
+const EXI=[
+{q:R`Compute the sample variance and standard deviation of 5, 12, 6, 8, 14.`,st:[
+R`<p><b>Step 1: the mean.</b> Add the values and divide by \(n=5\).</p>\[\bar{x}=\frac{5+12+6+8+14}{5}=\frac{45}{5}\]<p>\(\bar{x}=\) ${c(9)}</p>`,
+R`<p><b>Step 2: deviations.</b> Fill in \(x_i-\bar{x}\), then \((x_i-\bar{x})^2\), and the totals. The total of the deviations is always 0.</p>`+tb(['xᵢ','xᵢ − x̄','(xᵢ − x̄)²'],[[5,c(-4),c(16)],[12,c(3),c(9)],[6,c(-3),c(9)],[8,c(-1),c(1)],[14,c(5),c(25)],['<b>Σ</b> = '+c(45),c(0),c(60)]]),
+R`<p><b>Step 3: the variance.</b> Divide by \(n-1=4\).</p>\[s^2=\frac{\sum(x_i-\bar{x})^2}{n-1}=\frac{60}{4}\]<p>\(s^2=\) ${c(15)}</p>`,
+R`<p><b>Step 4: the standard deviation.</b></p>\[s=\sqrt{s^2}=\sqrt{15}\]<p>\(s\approx\) ${c(3.87)}</p>`]},
+{q:R`Same data, using the shortcut \(s^2=\dfrac{\sum x_i^2-(\sum x_i)^2/n}{n-1}\).`,st:[
+R`<p><b>Step 1: square each value.</b> Then add both columns.</p>`+tb(['xᵢ','xᵢ²'],[[5,c(25)],[12,c(144)],[6,c(36)],[8,c(64)],[14,c(196)],['<b>Σ</b> = '+c(45),c(465)]]),
+R`<p><b>Step 2: the correction term.</b></p>\[\frac{(\sum x_i)^2}{n}=\frac{45^2}{5}\]<p>= ${c(405)}</p>`,
+R`<p><b>Step 3: the variance.</b></p>\[s^2=\frac{465-405}{5-1}\]<p>\(s^2=\) ${c(15)}</p>`,
+R`<p><b>Step 4: the SD.</b> \(s=\sqrt{15}\approx\) ${c(3.87)}</p>`]},
+{q:R`A set of 6 numbers has \(\sum x=84\) and \(\sum(x-\bar{x})^2=166\). Find the variance and SD.`,st:[
+R`<p><b>Step 1: choose the formula.</b> We are given \(\sum(x-\bar{x})^2\), so use the definition. (\(\sum x=84\) is not needed.)</p>\[s^2=\frac{\sum(x-\bar{x})^2}{n-1}\]<p>\(n-1=\) ${c(5)}</p>`,
+R`<p><b>Step 2: the variance.</b></p>\[s^2=\frac{166}{5}\]<p>\(s^2=\) ${c(33.2)}</p>`,
+R`<p><b>Step 3: the SD.</b> \(s=\sqrt{33.2}\approx\) ${c(5.76)}</p>`]},
+{q:R`A set of 10 numbers has \(\sum x=270\) and \(\sum x^2=9054\). Find the variance.`,st:[
+R`<p><b>Step 1: the correction term.</b></p>\[\frac{(\sum x)^2}{n}=\frac{270^2}{10}\]<p>= ${c(7290)}</p>`,
+R`<p><b>Step 2: the numerator.</b> \(\sum x^2-\dfrac{(\sum x)^2}{n}=9054-7290=\) ${c(1764)}</p>`,
+R`<p><b>Step 3: divide by \(n-1=9\).</b></p>\[s^2=\frac{1764}{9}\]<p>\(s^2=\) ${c(196)}</p>`,
+R`<p><b>Step 4 (extra): the SD.</b> \(s=\sqrt{196}=\) ${c(14)}</p>`]},
+{q:R`For a set of 18 numbers, \(\bar{x}=23\) and \(s=12\). Find \(\sum x\) and \(\sum x^2\).`,st:[
+R`<p><b>Step 1: the total.</b> From the mean: \(\sum x=n\bar{x}=18\cdot 23\)</p><p>\(\sum x=\) ${c(414)}</p>`,
+R`<p><b>Step 2: the correction term.</b> \(\dfrac{(\sum x)^2}{n}=\dfrac{414^2}{18}=\) ${c(9522)}</p>`,
+R`<p><b>Step 3: use \(s^2\).</b></p>\[12^2=\frac{\sum x^2-9522}{17}\ \Rightarrow\ \sum x^2-9522=144\cdot 17\]<p>\(144\cdot17=\) ${c(2448)}</p>`,
+R`<p><b>Step 4: solve.</b> \(\sum x^2=2448+9522=\) ${c(11970)}</p>`]},
+{q:R`Example 22: find the variance of the distribution x = 1, 2, 3, 4 with frequencies F = 2, 9, 6, 8.`,st:[
+R`<p><b>Step 1: complete the table.</b> Compute \(x\cdot F\) and \(x^2\cdot F\), then the totals.</p>`+tb(['Value (xᵢ)','Frequency (F)','xᵢ·F','xᵢ²·F'],[[1,2,c(2),c(2)],[2,9,c(18),c(36)],[3,6,c(18),c(54)],[4,8,c(32),c(128)],['<b>Total</b>',c(25),c(70),c(220)]]),
+R`<p><b>Step 2: the correction term.</b> \(\dfrac{(\sum xF)^2}{\sum F}=\dfrac{70^2}{25}=\) ${c(196)}</p>`,
+R`<p><b>Step 3: the variance.</b></p>\[s^2=\frac{220-196}{25-1}=\frac{24}{24}\]<p>\(s^2=\) ${c(1)}</p>`]},
+{q:R`Compare the variability. 1st data set: \(\bar{x}_1=66\) kg, \(s_1=4.5\) kg. 2nd data set: \(\bar{x}_2=36\) kg, \(s_2=4.5\) kg.`,st:[
+R`<p><b>Step 1.</b> \(\text{C.V.}_1=\dfrac{4.5}{66}\times100\%\approx\) ${c(6.8)} %</p>`,
+R`<p><b>Step 2.</b> \(\text{C.V.}_2=\dfrac{4.5}{36}\times100\%=\) ${c(12.5)} %</p>`,
+R`<p><b>Step 3: decide.</b> Which set has the larger variability?</p><button class="ch" data-ok="0">1st set</button> <button class="ch" data-ok="1">2nd set</button><p class="fb"></p><p class="src">Rule: the larger C.V. means the larger variability. Here C.V.₁ &lt; C.V.₂.</p>`]},
+{q:R`Sample 1, 3, 5 has mean 3, s = 2, s² = 4. Find the statistics of −2x, x + 10 and −2x + 10.`,st:[
+R`<p><b>Step 1: warm-up.</b> What is the standard deviation of −2x when s = 2?</p><button class="ch" data-ok="0">−4</button> <button class="ch" data-ok="1">4</button><p class="fb"></p><p class="src">A standard deviation is never negative: \(\text{SD}(ax)=|a|\,s\).</p>`,
+R`<p><b>Step 2: fill the table</b> using \(\overline{ax\pm b}=a\bar{x}\pm b\), \(\text{SD}=|a|s\), \(\text{Var}=a^2s^2\).</p>`+tb(['Data','Sample','Mean','St. dev.','Variance'],[['\\(x_1,x_2,x_3\\)','1, 3, 5',3,2,4],['\\(-2x\\)','−2, −6, −10',c(-6),c(4),c(16)],['\\(x+10\\)','11, 13, 15',c(13),c(2),c(4)],['\\(-2x+10\\)','8, 4, 0',c(4),c(4),c(16)]])]}];
+const num=s=>Number(String(s).replace(/[−–]/g,'-').replace(',','.').replace('%','').trim());
+const dec=a=>(String(a).split('.')[1]||'').length;
+const upd=d=>{const S=$$('.st',d),sh=S.filter(s=>!s.hidden).length;$('.bar i',d).style.width=sh/S.length*100+'%';$('.pg',d).textContent='Step '+sh+' / '+S.length;$('.nx',d).disabled=sh==S.length};
+EXI.forEach((e,n)=>{const d=document.createElement('details');d.className='ix';d.innerHTML=`<summary>Ex ${n+1}. ${e.q}</summary><div class="stg">${e.st.map((s,i)=>`<div class="st" ${i?'hidden':''}>${s}${s.includes('class="cell"')?'<p class="ck"><button class="chk">Check ✔</button> <button class="shw">Show answer</button> <span class="fb"></span></p>':''}</div>`).join('')}</div><div class="bar"><i></i></div><p class="ctl"><button class="nx y">Next step ▶</button> <button class="all">Show all steps</button> <button class="rs">Restart</button> <small class="pg"></small></p>`;exs.appendChild(d);upd(d)});
+exs.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;const d=b.closest('details'),st=b.closest('.st');
+if(b.classList.contains('nx')){const h=$$('.st',d).find(s=>s.hidden);if(h)h.hidden=false;upd(d)}
+else if(b.classList.contains('all')){$$('.st',d).forEach(s=>s.hidden=false);upd(d)}
+else if(b.classList.contains('rs')){$$('.st',d).forEach((s,i)=>s.hidden=i>0);$$('.cell',d).forEach(i=>{i.value='';i.className='cell'});$$('.fb',d).forEach(f=>f.textContent='');$$('.ch',d).forEach(x=>x.classList.remove('ok','bad'));upd(d)}
+else if(b.classList.contains('chk')){const cs=$$('.cell',st);let ok=0;cs.forEach(i=>{const g=num(i.value),a=+i.dataset.a,t=dec(i.dataset.a)?0.5*Math.pow(10,-dec(i.dataset.a))+1e-9:1e-9,good=i.value.trim()!==''&&Math.abs(g-a)<=t;i.classList.toggle('ok',good);i.classList.toggle('bad',!good);if(good)ok++});$('.fb',st).textContent=ok==cs.length?'✔ All correct! Press Next step.':ok+' / '+cs.length+' correct. Fix the red cells or press Show answer.'}
+else if(b.classList.contains('shw')){$$('.cell',st).forEach(i=>{i.value=i.dataset.a;i.className='cell ok'});$('.fb',st).textContent='Answers revealed.'}
+else if(b.classList.contains('ch')){const ok=b.dataset.ok=='1';$$('.ch',st).forEach(x=>x.classList.remove('ok','bad'));b.classList.add(ok?'ok':'bad');$('.fb',st).textContent=ok?'✔ Correct!':'✘ Not quite, try the other one.'}});
+}
+if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false});
+})();
+</script></body></html>

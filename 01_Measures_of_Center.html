@@ -1,165 +1,73 @@
-<!DOCTYPE html>
-<html lang='en'>
+<!DOCTYPE html><html lang='en'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>1. Measures of Center</title><link rel='stylesheet' href='assets/style.css'><link rel='stylesheet' href='assets/katex/katex.min.css'></head><body data-p='01'><canvas id='bg'></canvas><div id='sp'></div><header><b>📊 Stats Lab</b><nav><a href='index.html' class=''>Home</a><a href='01_Measures_of_Center.html' class='on'>1</a><a href='02_Measures_of_Dispersion.html' class=''>2</a><a href='03_Probability_Concepts.html' class=''>3</a><a href='04_Probability_Rules.html' class=''>4</a><a href='05_Conditional_Probability_Independence.html' class=''>5</a><a href='06_Counting_Rules.html' class=''>6</a><a href='07_Discrete_Random_Variables.html' class=''>7</a><a href='08_Binomial_Distribution.html' class=''>8</a><a href='09_Question_Bank.html' class=''>Bank</a></nav><button id='tr' class='y'>عربي — الشرح</button></header><main>
+<section class='hero'><canvas id='h3' class='h3'></canvas><div class='txt'><div class='big'>01</div><h1>1. Measures of Center</h1><div class='ar'>مقاييس النزعة المركزية: الوسط والوسيط والمنوال</div></div></section>
+<div class='toc'><a href='#s1'>Big picture</a><a href='#s2'>Vocabulary</a><a href='#s3'>Variable types</a><a href='#s4'>3 averages</a><a href='#s5'>Mode</a><a href='#s6'>Median</a><a href='#s7'>Mean</a><a href='#s8'>Balance lab</a><a href='#s9'>Which to use</a><a href='#s10'>Mean properties</a><a href='#s11'>Examples</a><a href='#s12'>Quiz</a></div>
+<p class='src'>File 1 · 1_Measures_of_center · <button id='openall'>Open / close all examples</button> · keys: ← → chapters, A = Arabic</p>
 
-<head>
-    <meta charset='utf-8'>
-    <meta name='viewport' content='width=device-width,initial-scale=1'>
-    <title>1. Measures of Center</title>
-    <link rel='stylesheet' href='assets/style.css'>
-</head>
+<h2 id='s1'>The big picture: what is statistics?</h2>
+<p><b>Statistics</b> is the science of conducting studies to <b>collect, organize, summarize, analyze</b> and <b>draw conclusions</b> from data.</p><div class='ar'>الإحصاء علم جمع المعلومات وتنظيمها وتلخيصها وتحليلها واستخلاص النتائج.</div>
+<div class='flips'><div class='flip'><div class='fi'><div class='fr'><h3>Descriptive</h3><p>Collect, organize, summarize and <b>present</b> the data you have.</p><div class='ar'>الوصفي: يلخص ويعرض البيانات الموجودة.</div><span class='ic'>𝑥̄</span><small>tap to flip ↻</small></div><div class='bk'><h3>Example</h3><p>Average grade of a class, a table of blood types, a chart of ages.</p><small>tap to flip back</small></div></div></div><div class='flip'><div class='fi'><div class='fr'><h3>Inferential</h3><p>Generalize from a <b>sample</b> to a <b>population</b>: estimation, hypothesis tests, relationships, predictions.</p><div class='ar'>الاستدلالي: يعمّم من العينة إلى المجتمع.</div><span class='ic'>→</span><small>tap to flip ↻</small></div><div class='bk'><h3>Example</h3><p>Surveying 500 students to estimate the opinion of all university students.</p><small>tap to flip back</small></div></div></div></div>
 
-<body data-p='01'><canvas id='bg'></canvas>
-    <div id='sp'></div>
-    <header><b>📊 Stats Lab</b>
-        <nav><a href='index.html' class=''>Home</a><a href='01_Measures_of_Center.html' class='on'>1</a><a
-                href='02_Measures_of_Dispersion.html' class=''>2</a><a href='03_Probability_Concepts.html'
-                class=''>3</a><a href='04_Probability_Rules.html' class=''>4</a><a
-                href='05_Conditional_Probability_Independence.html' class=''>5</a><a href='06_Counting_Rules.html'
-                class=''>6</a><a href='07_Discrete_Random_Variables.html' class=''>7</a><a
-                href='08_Binomial_Distribution.html' class=''>8</a><a href='09_Question_Bank.html' class=''>Bank</a>
-        </nav><button id='tr' class='y'>عربي — الشرح</button>
-    </header>
-    <main>
-        <section class='hero'><canvas id='hv'></canvas>
-            <div class='txt'>
-                <div class='big'>01</div>
-                <h1>1. Measures of Center</h1>
-                <div class='ar'>مقاييس النزعة المركزية</div>
-            </div>
-        </section>
-        <div class='toc'><a href='#s0'>What is Statistics?</a><a href='#s1'>Types of Statistics</a><a href='#s2'>Basic
-                Definitions</a><a href='#s3'>Classification of …</a><a href='#s4'>Qualitative variab…</a><a
-                href='#s5'>Quantitative varia…</a><a href='#s6'>Measures of Centra…</a><a href='#s7'>Properties of the
-                …</a><a href='#fm'>Formulas</a><a href='#ex'>Examples</a><a href='#tool'>Try it</a></div>
-        <p class='src'>File 1 · 1_Measures_of_center · <button id='openall'>Open / close all examples</button> · keys: ←
-            → chapters, A = Arabic</p>
-        <h2 id='s0'>What is Statistics?</h2>
-        <p><b>Statistics</b> is the science of conducting studies to collect, organize, summarize, analyze, and draw
-            conclusions from data.</p>
-        <div class='ar'>الإحصاء هو العلم الذي يهتم بجمع المعلومات وتنظيمها وتحليلها واستخلاص النتائج.</div>
-        <h2 id='s1'>Types of Statistics</h2>
-        <p>
-        <div class='tree'>
-            <div class='r'>Types of Statistics</div>
-            <div>Descriptive</div>
-            <div>Inferential</div>
-        </div><b>Descriptive statistics</b>: collection, organization, summarization, and presentation of
-        data.<br><b>Inferential statistics</b>: generalizing from samples to populations, performing estimations and
-        hypothesis tests, determining relationships among variables, and making predictions.</p>
-        <div class='ar'>الوصفي: جمع البيانات وتنظيمها وتلخيصها وعرضها. الاستدلالي: التعميم من العينات إلى المجتمع، ويضم
-            التقديرات واختبارات الفرضيات وتحديد العلاقات بين المتغيرات وصنع التنبؤات.</div>
-        <h2 id='s2'>Basic Definitions</h2>
-        <p><b>Population</b>: all subjects (human or otherwise) that are being studied.<br><b>Sample</b>: a group of
-            subjects selected from a population.<br><b>Variable</b>: a characteristic or attribute that can assume
-            different values.</p>
-        <div class='ar'>المجتمع: جميع المفردات (بشر أو غيرهم) محل الدراسة. العينة: مجموعة مختارة من المجتمع. المتغير:
-            خاصية أو صفة تأخذ قيماً مختلفة.</div>
-        <h2 id='s3'>Classification of Variables</h2>
-        <p>
-        <div class='tree'>
-            <div class='r'>Variables</div>
-            <div>Quantitative (numerical): Discrete | Continuous</div>
-            <div>Qualitative (categorical): Nominal | Ordinal</div>
-        </div>
-        </p>
-        <div class='ar'>تصنيف المتغيرات: كمي (منفصل، متصل) ونوعي (اسمي، ترتيبي).</div>
-        <h2 id='s4'>Qualitative variables (المتغير النوعي)</h2>
-        <p>Words or attributes: Sex (Male, Female), State of birth (Irbid, Jerash, Amman, …).<br><b>1) Nominal</b> (no
-            natural order): blood type (A, B, AB, O); nationality (Jordanian, Palestinian, Syrian, Iraqi, Egyptian,
-            Omani, Saudi…); gender (male, female).<br><b>2) Ordinal</b> (has an order): educational level (Elementary,
-            Intermediate, …); student grade (A, B, C, D, F); military rank.</p>
-        <div class='ar'>المتغير النوعي يعبّر عن كلمات أو صفات. الاسمي بدون ترتيب (فصيلة الدم، الجنسية، الجنس)، والترتيبي
-            له ترتيب (المستوى التعليمي، العلامة، الرتبة العسكرية).</div>
-        <h2 id='s5'>Quantitative variables (المتغير الكمي)</h2>
-        <p>Numbers: weights, ages, … Examples: <i>x</i> = number of passengers on a flight from Amman to Aqaba; weight
-            of a package ready to be shipped; volume of orange juice in a glass.<br><b>1) Discrete</b>: can assume only
-            a finite or countable number of values (number of family members, number of new car sales).<br><b>2)
-                Continuous</b>: can assume infinitely many values corresponding to the points on a line interval
-            (height, weight, time, distance, volume).</p>
-        <div class='ar'>الكمي أرقام. المنفصل: قيم محدودة أو قابلة للعد (عدد أفراد الأسرة). المتصل: قيم لا نهائية على
-            فترة (الطول، الوزن، الزمن، المسافة، الحجم).</div>
-        <h2 id='s6'>Measures of Central Tendency</h2>
-        <p>
-        <h3>Mode (المنوال)</h3>The value of x that occurs most (or the category that occurs most frequently). There can
-        be one mode, several modes, or no mode.<h3>Median (الوسيط)</h3>Order the data from smallest to largest. If <b>n
-            is odd</b> the median is the middle observation; if <b>n is even</b> it is the average of the two middle
-        observations. Position of the median = (n+1)/2.<h3>Mean (الوسط الحسابي)</h3>x̄ = (x₁ + x₂ + … + xₙ)/n = Σxᵢ/n.
-        The mean is very affected by extreme values.</p>
-        <div class='ar'>المنوال: القيمة الأكثر تكراراً. الوسيط: القيمة الوسطى بعد الترتيب (فردي: القيمة الوسطى، زوجي:
-            متوسط القيمتين الوسطيتين) وموقعه (n+1)/2. الوسط الحسابي: المجموع ÷ العدد ويتأثر كثيراً بالقيم المتطرفة.
-        </div>
-        <h2 id='s7'>Properties of the Arithmetic Mean</h2>
-        <p>
-        <ol>
-            <li>The sum of deviations from the mean is zero: Σ(x − x̄) = 0.</li>
-            <li>The sum of squared deviations from the mean is the minimum: Σ(x − x̄)² &lt; Σ(x − A)² for any assumed
-                mean A.</li>
-            <li>The mean of a constant is that constant.</li>
-            <li>Change of origin: mean(x ± a) = x̄ ± a.</li>
-            <li>Change of scale: mean(ax) = a·x̄ and mean(x/a) = x̄/a.</li>
-            <li>Both: mean(ax ± b) = a·x̄ ± b.</li>
-        </ol>Note: the mean is very affected by extreme values.</p>
-        <div class='ar'>خصائص الوسط: مجموع الانحرافات = 0؛ مجموع مربعات الانحرافات أصغر ما يمكن؛ وسط الثابت هو الثابت؛
-            الإضافة تغيّر الوسط بنفس المقدار؛ الضرب يضرب الوسط؛ والتحويل الخطي mean(ax±b)=a·x̄±b.</div>
-        <h2 id='fm'>Formulas</h2>
-        <div class='f'>
-            <code>x̄ = Σx / n</code><code>Median position = (n+1)/2</code><code>Σ(x − x̄) = 0</code><code>mean(ax ± b) = a·x̄ ± b</code><code>mean(x/a) = x̄/a</code>
-        </div>
-        <h2 id='ex'>Examples with full solutions (8)</h2>
-        <p class='src'>Tap each question to reveal the solution.</p>
-        <details>
-            <summary>Ex 1. Find the mode(s): (1) 3, 5, 9, 5, 10, 11 (2) 4, 3, 4, 4, 4, 9, 3, 3, 3, 11, 12, 14, 12, 3, 4
-                (3) 3, 4, 5, 9, 10</summary>
-            <p>(1) Mode = 5 (appears twice).<br>(2) 3 and 4 each appear 5 times → modes are 3 and 4 (bimodal).<br>(3) No
-                value repeats → no mode.</p>
-        </details>
-        <details>
-            <summary>Ex 2. Median of 13, 8, 2, 7, 9, 4, 10 and its position</summary>
-            <p>Sort: 2, 4, 7, 8, 9, 10, 13 (n = 7, odd).<br>Median = 8. Position = ½(7+1) = 4.</p>
-        </details>
-        <details>
-            <summary>Ex 3. Median of 10, 15, 14, 2, 5, 8 and its position</summary>
-            <p>Sort: 2, 5, 8, 10, 14, 15 (n = 6, even).<br>Median = (8+10)/2 = 9. Position = ½(6+1) = 3.5 (between the
-                3rd and 4th).</p>
-        </details>
-        <details>
-            <summary>Ex 4. Sample mean of 12, 2, −4, 3, 9, 5, 11, 12, 14, 0, −3</summary>
-            <p>Σx = 12+2+(−4)+3+9+5+11+12+14+0+(−3) = 61, n = 11.<br>x̄ = 61/11 = 5.55.</p>
-        </details>
-        <details>
-            <summary>Ex 5. Given n = 10, x̄ = 12 and Σ(x₁..x₉) = 100, find x₁₀</summary>
-            <p>Total = n·x̄ = 10·12 = 120.<br>x₁₀ = 120 − 100 = <b>20</b>.</p>
-        </details>
-        <details>
-            <summary>Ex 6. A data set 5, c, 8, 2, 3, 7 has sample mean 5. Find c</summary>
-            <p>Σx must be 6·5 = 30. Known sum = 5+8+2+3+7 = 25.<br>25 + c = 30 → <b>c = 5</b>.</p>
-        </details>
-        <details>
-            <summary>Ex 7. A student obtained 84, 91, 72, 68, 87, 48. Find (a) the average grade, (b) ȳ if (i) y=x−50
-                (ii) y=x+60 (iii) y=2x (iv) y=x/5 (v) y=2x−50</summary>
-            <p>(a) Σx = 450, x̄ = 450/6 = 75.<br>(b)(i) ȳ = 75 − 50 = 25<br>(ii) ȳ = 75 + 60 = 135<br>(iii) ȳ = 2·75 =
-                150<br>(iv) ȳ = 75/5 = 15<br>(v) ȳ = 2·75 − 50 = 100</p>
-        </details>
-        <details>
-            <summary>Ex 8. The mean of the values 3, 8, A, 10 and 4 is 6. Find A</summary>
-            <p>Σx = 25 + A, n = 5. (25 + A)/5 = 6 → 25 + A = 30 → <b>A = 5</b>.</p>
-        </details>
-        <div class='w' id='tool' data-w='stat'></div>
-        <div class='tip'><b>★ Key insight</b><br>Outliers drag the mean but barely move the median. If a data set has
-            extreme values, report the median; if it is symmetric, the mean is fine.<div class='ar'>القيم المتطرفة تسحب
-                الوسط الحسابي ولا تؤثر كثيراً على الوسيط. عند وجود قيم شاذة استخدم الوسيط.</div>
-        </div>
-        <div class='tip'><b>🔗 Connection to the next chapter</b><br>Center tells you WHERE the data sits. Next chapter:
-            HOW FAR it spreads around that center (variance, SD, C.V.).<div class='ar'>المركز يخبرنا أين تتركز البيانات،
-                والفصل التالي يقيس مدى انتشارها حوله.</div>
-        </div>
-        <p><label><input type='checkbox' id='done' data-k='1' style='width:auto'> Mark this chapter as completed</label>
-        </p>
-        <div class='pn'><a class='btn' href='index.html'>← Home</a><a class='btn y'
-                href='02_Measures_of_Dispersion.html'>Measures of Dispersion →</a></div>
-    </main>
-    <script src='assets/app.js'></script>
-    <script src='assets/fx.js'></script>
-</body>
+<h2 id='s2'>Vocabulary you must know</h2>
+<div class='props'><div class='p tilt'><b>Population</b><br>All subjects (human or otherwise) being studied.</div><div class='p tilt'><b>Sample</b><br>A group of subjects selected from the population.</div><div class='p tilt'><b>Variable</b><br>A characteristic or attribute that can assume different values.</div></div><div class='ar'>المجتمع: كل المفردات المدروسة. العينة: جزء مختار منه. المتغير: صفة تأخذ قيماً مختلفة.</div>
 
-</html>
+<h2 id='s3'>Types of variables (tap to explore)</h2>
+<div class='vt' id='vt'></div><div class='ar'>كمي (منفصل، متصل) ونوعي (اسمي، ترتيبي).</div>
+<div class='tip'><b>Quick test</b>: Is it words or numbers? Words → qualitative (ordered? ordinal : nominal). Numbers → quantitative (can you count it? discrete : continuous).</div>
+
+<h2 id='s4'>Meet the three averages (tap each card)</h2>
+<p>An “average” is a single number that tells you where the data is <b>centered</b>. There are three ways to define it.</p>
+<div class='flips'><div class='flip'><div class='fi'><div class='fr'><h3>Mode</h3><p>The value that occurs <b>most often</b>.</p><div class='ar'>المنوال: القيمة الأكثر تكراراً.</div><span class='ic'>M</span><small>tap to flip ↻</small></div><div class='bk'><h3>Mode</h3><p>3, 5, 9, 5, 10, 11</p>\[\text{mode}=5\]<p>It can be one value, several values, or none.</p><small>tap to flip back</small></div></div></div><div class='flip'><div class='fi'><div class='fr'><h3>Median</h3><p>The <b>middle</b> value after sorting.</p><div class='ar'>الوسيط: القيمة الوسطى بعد الترتيب.</div><span class='ic'>m̃</span><small>tap to flip ↻</small></div><div class='bk'><h3>Median</h3><p>2, 4, 7, <b>8</b>, 9, 10, 13</p>\[\text{position}=\frac{n+1}{2}=4\]<p>Even n: average of the two middle values.</p><small>tap to flip back</small></div></div></div><div class='flip'><div class='fi'><div class='fr'><h3>Mean</h3><p>The <b>balance point</b>: add everything, divide by n.</p><div class='ar'>الوسط الحسابي (المتوسط): المجموع ÷ العدد.</div><span class='ic'>x̄</span><small>tap to flip ↻</small></div><div class='bk'><h3>Mean</h3>\[\bar{{x}}=\frac{{\sum_{{i=1}}^{{n}}x_i}}{{n}}\]<p>Uses every value, so extremes pull it.</p><small>tap to flip back</small></div></div></div></div>
+<p class='src'>“Mean” and “arithmetic mean” (الوسط الحسابي / المتوسط الحسابي) are the same thing.</p>
+
+<h2 id='s5'>Mode (المنوال)</h2>
+<p>The value of <i>x</i> that occurs most (or the category that occurs most frequently). Count how many times each value appears; the biggest count wins.</p><div class='ar'>المنوال: القيمة التي تتكرر أكثر من غيرها، وقد يوجد أكثر من منوال أو لا يوجد.</div>
+<table class='cmp'><tr><th>Data</th><th>Counts</th><th>Mode</th></tr><tr><td>3, 5, 9, 5, 10, 11</td><td>5 appears 2×</td><td><b>5</b> (one mode)</td></tr><tr><td>4, 3, 4, 4, 4, 9, 3, 3, 3, 11, 12, 14, 12, 3, 4</td><td>3 appears 5×, 4 appears 5×</td><td><b>3 and 4</b> (bimodal)</td></tr><tr><td>3, 4, 5, 9, 10</td><td>all appear once</td><td><b>no mode</b></td></tr></table>
+
+<h2 id='s6'>Median (الوسيط)</h2>
+<p><b>Step 1</b>: sort from smallest to largest. <b>Step 2</b>: find the position \(\frac{n+1}{2}\). <b>Step 3</b>: if <i>n</i> is odd take the middle value; if <i>n</i> is even average the two middle values.</p>
+\[\text{position of the median}=\frac{n+1}{2}\]<div class='ar'>رتّب البيانات، ثم ابحث عن الموقع (n+1)/2. إذا n فردي فالوسيط القيمة الوسطى، وإذا زوجي فهو متوسط القيمتين الوسطيتين.</div>
+<div class='w' id='med'></div>
+
+<h2 id='s7'>Mean (الوسط الحسابي)</h2>
+<p>Add all the values and divide by how many there are:</p>
+\[\bar{x}=\frac{x_1+x_2+\cdots+x_n}{n}=\frac{\sum_{i=1}^{n}x_i}{n}\]
+<p><b>Trick for unknowns</b>: if the mean is given, the total is known: \(\sum x = n\cdot\bar{x}\). Then solve for the missing value.</p><div class='ar'>الوسط = المجموع ÷ العدد. وإذا كان الوسط معطى فالمجموع = n × الوسط، ومنه نجد القيمة المجهولة.</div>
+<div class='tip'><b>Why “balance point”?</b> The deviations above the mean cancel the deviations below it: \(\sum (x-\bar{x})=0\). Try it in the lab below.</div>
+
+<h2 id='s8'>Lab: balance the plank (3D)</h2>
+<p>Each dot is a data value on the plank. Drag dots, click the plank to add, double-click a dot to remove. The fulcrum sits at the mean, so the plank is balanced. <b>Drag the fulcrum</b> away and watch it tilt. Then press <b>Add outlier 20</b>: the mean jumps, the median barely moves.</p>
+<div class='lab'><div id='lab'></div></div>
+
+<h2 id='s9'>Which one should I use?</h2>
+<table class='cmp'><tr><th></th><th>Mode</th><th>Median</th><th>Mean</th></tr>
+<tr><td>Idea</td><td>most frequent</td><td>middle value</td><td>balance point</td></tr><tr><td>Needs sorting?</td><td>no</td><td>yes</td><td>no</td></tr><tr><td>Extreme values</td><td>not affected</td><td>barely affected</td><td><b>very affected</b></td></tr><tr><td>Categories?</td><td>yes</td><td>only if ordered</td><td>no (numbers only)</td></tr><tr><td>How many?</td><td>0, 1 or several</td><td>always one</td><td>always one</td></tr><tr><td>Best when</td><td>most common category</td><td>skewed data or outliers</td><td>symmetric data</td></tr></table><div class='ar'>الوسط يتأثر بالقيم المتطرفة، والوسيط لا يتأثر كثيراً، والمنوال يصلح للبيانات النوعية.</div>
+
+<h2 id='s10'>Properties of the arithmetic mean</h2>
+<div class='props'>
+<div class='p tilt'><b>1. Deviations cancel</b>\[\sum (x-\bar{x})=0\]</div>
+<div class='p tilt'><b>2. Minimum squared deviations</b>\[\sum (x-\bar{x})^2<\sum (x-A)^2\]<small>for any other assumed mean A</small></div>
+<div class='p tilt'><b>3. Constant</b><br>The mean of a constant is that constant.</div>
+<div class='p tilt'><b>4. Change of origin</b>\[\overline{x\pm a}=\bar{x}\pm a\]</div>
+<div class='p tilt'><b>5. Change of scale</b>\[\overline{ax}=a\bar{x},\quad \overline{\tfrac{x}{a}}=\frac{\bar{x}}{a}\]</div>
+<div class='p tilt'><b>6. Both together</b>\[\overline{ax\pm b}=a\bar{x}\pm b\]</div></div><div class='ar'>الإضافة تغيّر الوسط بنفس المقدار، والضرب يضرب الوسط، والتحويل الخطي: mean(ax±b)=a·x̄±b. والوسط يتأثر كثيراً بالقيم المتطرفة.</div>
+<div class='w' id='tf'></div>
+
+<h2 id='s11'>Formula sheet and solved examples (8)</h2>
+<div class='f'><code data-t='\bar{x}=\frac{\sum x}{n}'>\(\bar{x}=\frac{\sum x}{n}\)</code><code data-t='\text{position}=\frac{n+1}{2}'>\(\text{position}=\frac{n+1}{2}\)</code><code data-t='\sum (x-\bar{x})=0'>\(\sum (x-\bar{x})=0\)</code><code data-t='\overline{ax\pm b}=a\bar{x}\pm b'>\(\overline{ax\pm b}=a\bar{x}\pm b\)</code><code data-t='\sum x=n\bar{x}'>\(\sum x=n\bar{x}\)</code></div>
+<p class='src'>Tap each question to reveal the full solution.</p>
+<details><summary>Ex 1. Find the mode(s): (1) 3, 5, 9, 5, 10, 11 &nbsp; (2) 4, 3, 4, 4, 4, 9, 3, 3, 3, 11, 12, 14, 12, 3, 4 &nbsp; (3) 3, 4, 5, 9, 10</summary><p>(1) 5 appears twice, so the mode is <b>5</b>.<br>(2) 3 and 4 each appear 5 times, so the modes are <b>3 and 4</b> (bimodal).<br>(3) No value repeats, so there is <b>no mode</b>.</p></details>
+<details><summary>Ex 2. Median of 13, 8, 2, 7, 9, 4, 10 and its position</summary><p>Sort: 2, 4, 7, 8, 9, 10, 13 (n = 7, odd).\[\text{position}=\tfrac{1}{2}(7+1)=4\quad\Rightarrow\quad \text{median}=8\]</p></details>
+<details><summary>Ex 3. Median of 10, 15, 14, 2, 5, 8 and its position</summary><p>Sort: 2, 5, 8, 10, 14, 15 (n = 6, even).\[\text{position}=\tfrac{1}{2}(6+1)=3.5\ (\text{between the 3rd and 4th})\]\[\text{median}=\frac{8+10}{2}=9\]</p></details>
+<details><summary>Ex 4. Sample mean of 12, 2, −4, 3, 9, 5, 11, 12, 14, 0, −3</summary><p>\[\bar{x}=\frac{12+2+(-4)+3+9+5+11+12+14+0+(-3)}{11}=\frac{61}{11}\approx 5.55\]</p></details>
+<details><summary>Ex 5. Given n = 10, x̄ = 12 and \(\sum_{i=1}^{9}x_i=100\), find x₁₀</summary><p>\[\sum_{i=1}^{10}x_i=n\bar{x}=10\cdot 12=120\]\[x_{10}=120-100=\mathbf{20}\]</p></details>
+<details><summary>Ex 6. A data set 5, c, 8, 2, 3, 7 has sample mean 5. Find c</summary><p>\[\frac{5+c+8+2+3+7}{6}=5\ \Rightarrow\ 25+c=30\ \Rightarrow\ \mathbf{c=5}\]</p></details>
+<details><summary>Ex 7. A student obtained 84, 91, 72, 68, 87, 48. Find (a) the average grade, (b) ȳ if (i) y = x − 50, (ii) y = x + 60, (iii) y = 2x, (iv) y = x/5, (v) y = 2x − 50</summary><p>(a) \[\bar{x}=\frac{450}{6}=75\]
+(b) (i) \(\bar{y}=75-50=25\)<br>(ii) \(\bar{y}=75+60=135\)<br>(iii) \(\bar{y}=2\cdot 75=150\)<br>(iv) \(\bar{y}=\dfrac{75}{5}=15\)<br>(v) \(\bar{y}=2\cdot 75-50=100\)</p></details>
+<details><summary>Ex 8. The mean of the values 3, 8, A, 10 and 4 is 6. Find A</summary><p>\[\frac{25+A}{5}=6\ \Rightarrow\ 25+A=30\ \Rightarrow\ \mathbf{A=5}\]</p></details>
+
+<h2 id='s12'>Check yourself</h2><div class='quiz' id='quiz'></div>
+<div class='tip'><b>★ Key insight</b><br>Take the data 2, 3, 3, 4, 5, 6, 9: mean ≈ 4.57, median 4. Add an outlier 20: the mean jumps to 6.5 but the median only moves to 4.5. If a data set has extreme values, report the <b>median</b>; if it is symmetric, the <b>mean</b> is fine.<div class='ar'>القيم المتطرفة تسحب الوسط الحسابي ولا تؤثر كثيراً على الوسيط. عند وجود قيم شاذة استخدم الوسيط.</div></div>
+<div class='tip'><b>🔗 Connection to the next chapter</b><br>The center tells you <b>where</b> the data sits. Next chapter: <b>how far</b> it spreads around that center (variance, SD, C.V.).<div class='ar'>المركز يخبرنا أين تتركز البيانات، والفصل التالي يقيس مدى انتشارها حوله.</div></div>
+<p><label><input type='checkbox' id='done' data-k='1' style='width:auto'> Mark this chapter as completed</label></p>
+<div class='pn'><a class='btn' href='index.html'>← Home</a><a class='btn y' href='02_Measures_of_Dispersion.html'>Measures of Dispersion →</a></div></main>
+<script>window.Q1=[["Blood type (A, B, AB, O) is:", ["Quantitative discrete", "Qualitative nominal", "Qualitative ordinal", "Continuous"], 1, "Categories with no natural order."], ["Student grades A–F are:", ["Nominal", "Ordinal", "Discrete", "Continuous"], 1, "Categories with an order."], ["The volume of orange juice in a glass is:", ["Discrete", "Nominal", "Continuous", "Ordinal"], 2, "It is measured, so continuous."], ["Generalizing from a sample to a population is:", ["Descriptive statistics", "Inferential statistics", "A variable", "A census"], 1, "That is inferential statistics."], ["Mode of 3, 4, 5, 9, 10:", ["3", "5", "9", "No mode"], 3, "No value repeats."], ["Median of 2, 5, 8, 10, 14, 15:", ["8", "9", "10", "9.5"], 1, "(8 + 10)/2 = 9"], ["Position of the median when n = 6:", ["3", "3.5", "4", "6"], 1, "(n + 1)/2 = 3.5, between the 3rd and 4th value."], ["The mean of 3, 8, A, 10, 4 is 6. A =", ["3", "5", "6", "7"], 1, "Total must be 30, and 25 + A = 30."], ["x̄ = 75. The mean of y = 2x − 50 is:", ["150", "75", "100", "25"], 2, "2(75) − 50 = 100"], ["Which measure is most affected by extreme values?", ["Mean", "Median", "Mode", "None"], 0, "The mean uses every value."], ["n = 10, x̄ = 12, the first nine values sum to 100. x₁₀ =", ["12", "20", "10", "100"], 1, "Total 120, so x₁₀ = 120 − 100."], ["Σ(x − x̄) always equals:", ["n", "1", "0", "x̄"], 2, "Deviations above and below cancel exactly."]];</script><script src='assets/app.js'></script><script src='assets/fx.js'></script><script src='assets/katex/katex.min.js'></script><script src='assets/katex/auto-render.min.js'></script><script src='assets/ch1.js'></script></body></html>

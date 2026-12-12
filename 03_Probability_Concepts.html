@@ -1,153 +1,96 @@
-<!DOCTYPE html>
-<html lang='en'>
+<!DOCTYPE html><html lang='en'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>3. Probability Concepts & Sample Space</title><link rel='stylesheet' href='assets/style.css'><link rel='stylesheet' href='assets/katex/katex.min.css'><style>input[type=range]{accent-color:#ff8c1a;padding:0}.cell{width:84px;display:inline-block;margin:0;padding:3px 6px;text-align:center;font-family:var(--mf);font-size:16px}.cell.wide{width:170px}.cell.ok{border-color:#4ade80;background:#0f2a18}.cell.bad{border-color:#f87171;background:#2a0f0f}
+.st{animation:pop .5s ease;padding:6px 0;border-bottom:1px dashed #3a1d00}.st:last-child{border:0}@keyframes pop{from{opacity:0;transform:perspective(600px) translateY(14px) rotateX(-14deg)}to{opacity:1;transform:none}}
+.ix .ctl{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:10px 0 0}.ix .bar{margin-top:10px}.ix .st p{font-family:inherit;font-size:16px}.ix .fb{color:var(--y);font-size:14px}.ix button.ch.ok{background:#14532d;border-color:#4ade80}.ix button.ch.bad{background:#7f1d1d;border-color:#f87171}.ix button:disabled{opacity:.4;cursor:default}.ix table{margin:6px 0}.ix td,.ix th{font-size:16px}
+.chips .chip{cursor:pointer;user-select:none}.chip.sel{background:var(--y);color:#000;border-color:var(--y);transform:translateY(-4px) scale(1.08);box-shadow:0 8px 18px rgba(255,140,26,.5)}.chip.sel2{background:#fff;color:#000;border-color:#fff}.chip.both{background:linear-gradient(135deg,var(--y),#fff);color:#000}
+.pbar{display:flex;height:64px;border-radius:12px;overflow:hidden;box-shadow:0 10px 24px rgba(0,0,0,.6),inset 0 2px 0 rgba(255,255,255,.2);margin:10px 0;transform:perspective(700px) rotateX(14deg)}.pbar i{display:flex;align-items:center;justify-content:center;font:600 13px var(--mf);font-style:normal;color:#000;transition:width .35s;overflow:hidden;white-space:nowrap;border-right:1px solid rgba(0,0,0,.4)}
+.pbar .a1{background:#ff8c1a}.pbar .ab{background:#fff}.pbar .b1{background:#ffc999}.pbar .no{background:#2a2a2a;color:#aaa}
+.hl td.hl{background:var(--y)!important;color:#000;font-weight:700}.hl td.hl2{background:#fff!important;color:#000;font-weight:700}
+.lab2 select{margin-bottom:8px}.rw{display:flex;gap:8px;flex-wrap:wrap}.rw>*{flex:1;min-width:120px}</style></head><body data-p='03'><canvas id='bg'></canvas><div id='sp'></div><header><b>📊 Stats Lab</b><nav><a href='index.html' class=''>Home</a><a href='01_Measures_of_Center.html' class=''>1</a><a href='02_Measures_of_Dispersion.html' class=''>2</a><a href='03_Probability_Concepts.html' class='on'>3</a><a href='04_Probability_Rules.html' class=''>4</a><a href='05_Conditional_Probability_Independence.html' class=''>5</a><a href='06_Counting_Rules.html' class=''>6</a><a href='07_Discrete_Random_Variables.html' class=''>7</a><a href='08_Binomial_Distribution.html' class=''>8</a><a href='09_Question_Bank.html' class=''>Bank</a></nav><button id='tr' class='y'>عربي — الشرح</button></header><main><section class='hero'><canvas id='h3' class='h3'></canvas><div class='txt'><div class='big'>03</div><h1>3. Probability Concepts & Sample Space</h1><div class='ar'>مفاهيم الاحتمال وفضاء العينة</div></div></section><div class='toc'><a href='#s1'>Probability</a><a href='#s2'>Key words</a><a href='#s3'>Sample spaces</a><a href='#s4'>Finding S</a><a href='#s5'>Builder lab</a><a href='#s6'>Properties</a><a href='#s7'>Rules</a><a href='#s8'>Simulator</a><a href='#ex'>Examples</a><a href='#qz'>Quiz</a></div><p class='src'>File 3 · 3_STATISTIC · <button id='openall'>Open / close all examples</button> · keys: ← → chapters, A = Arabic</p>
+<h2 id='s1'>Probability: a number between 0 and 1</h2>
+<p><b>Probability</b> is a numerical measure (between 0 and 1) of the likelihood that an event will occur.</p>
+<div class='props'><div class='p tilt'><b>0</b><br>impossible event, e.g. a negative number on a die</div><div class='p tilt'><b>0.5</b><br>as likely as not, e.g. a head on a fair coin</div><div class='p tilt'><b>1</b><br>certain event, e.g. one of 1–6 on a die</div></div><div class='ar'>الاحتمال مقياس عددي بين 0 و1 لإمكانية وقوع حدث: 0 مستحيل و1 مؤكد.</div>
+<h2 id='s2'>Three words to master (tap the cards)</h2>
+<div class='flips'><div class='flip'><div class='fi'><div class='fr'><h3>Random experiment</h3><p>A process whose exact result <b>cannot be predicted with certainty</b> before it is done.</p><div class='ar'>التجربة العشوائية: نتيجتها غير معروفة بدقة قبل إجرائها.</div><span class='ic'>?</span><small>tap to flip ↻</small></div><div class='bk'><h3>Examples</h3><p>Tossing a coin, rolling a die, choosing a patient at random.</p><small>tap to flip back</small></div></div></div><div class='flip'><div class='fi'><div class='fr'><h3>Sample space  S</h3><p>The <b>set of all possible outcomes</b> of the experiment.</p><div class='ar'>فضاء العينة: مجموعة كل النتائج الممكنة.</div><span class='ic'>S</span><small>tap to flip ↻</small></div><div class='bk'><h3>Example</h3><p>Roll a die</p>\[S=\{1,2,3,4,5,6\}\]<small>tap to flip back</small></div></div></div><div class='flip'><div class='fi'><div class='fr'><h3>Event</h3><p><b>Any subset</b> of the sample space, written A, B, C, …</p><div class='ar'>الحدث: أي مجموعة جزئية من فضاء العينة.</div><span class='ic'>A</span><small>tap to flip ↻</small></div><div class='bk'><h3>Example</h3><p>“odd number”</p>\[A=\{1,3,5\}\subseteq S\]<small>tap to flip back</small></div></div></div></div>
+<h2 id='s3'>Experiments and their sample spaces</h2>
+<table class='cmp'><tr><th>Experiment</th><th>Sample space</th></tr><tr><td>Toss one coin</td><td>\(\{H,T\}\)</td></tr><tr><td>Roll a die</td><td>\(\{1,2,3,4,5,6\}\)</td></tr><tr><td>Determine baby’s gender</td><td>\(\{\text{Male},\text{Female}\}\)</td></tr><tr><td>Answer a true/false question</td><td>\(\{\text{True},\text{False}\}\)</td></tr><tr><td>Toss a coin until the first head</td><td>\(\{H,TH,TTH,TTTH,\dots\}\) (infinite)</td></tr></table><div class='ar'>أمثلة: قطعة نقود، حجر نرد، جنس مولود، سؤال صح/خطأ، وإلقاء عملة حتى أول صورة (فضاء لا نهائي).</div>
+<h2 id='s4'>How to find the sample space</h2>
+<p>\(S=\{\text{all distinct possible outcomes}\}\). Method: <b>(1)</b> identify all possible individual outcomes, <b>(2)</b> list them without duplication, <b>(3)</b> verify completeness (no possible outcome is missing).</p>
+<table class='cmp'><tr><th>Experiment</th><th>Sample space</th><th>n(S)</th></tr><tr><td>One toss</td><td>\(\{H,T\}\)</td><td>2</td></tr><tr><td>Two tosses</td><td>\(\{HH,HT,TH,TT\}\)</td><td>4</td></tr><tr><td>Until first head</td><td>\(\{H,TH,TTH,TTTH,\dots\}\)</td><td>∞</td></tr><tr><td>One die</td><td>\(\{1,\dots,6\}\)</td><td>6</td></tr><tr><td>Two dice</td><td>\(\{(1,1),(1,2),\dots,(6,6)\}\)</td><td>36</td></tr></table><div class='ar'>خطوات إيجاد فضاء العينة: حدد كل النتائج، اكتبها بدون تكرار، وتأكد أنك لم تنس أي نتيجة.</div>
+<h2 id='s5'>Lab: build the sample space and measure an event</h2>
+<p>Pick an experiment, then <b>tap outcomes</b> to build your own event A (or use a quick event). The lab counts \(n(A)\) and \(n(S)\) for you.</p>
+<div class='w lab2' id='sbl'></div>
+<h2 id='s6'>Key properties and common mistakes</h2>
+<div class='props'><div class='p tilt'><b>Exhaustive</b><br>Must cover all possibilities.</div><div class='p tilt'><b>Mutually exclusive</b><br>Outcomes shouldn’t overlap.</div><div class='p tilt'><b>Finite or infinite</b><br>Depends on the experiment.</div></div>
+<div class='tip'><b>Common mistakes to avoid</b><ul><li>Omitting possible outcomes.</li><li>Including impossible outcomes.</li><li>Counting outcomes multiple times.</li><li>Confusing events with sample spaces.</li></ul></div><div class='ar'>أخطاء شائعة: نسيان نتائج، إضافة نتائج مستحيلة، تكرار العدّ، والخلط بين الحدث وفضاء العينة.</div>
+<h2 id='s7'>Probability rules</h2>
+<p>For any event A (equally likely outcomes):</p>
+\[P(A)=\frac{n(A)}{n(S)}=\frac{\text{number of favorable outcomes}}{\text{total number of possible outcomes}}\]
+<ol><li>\(0\le P(A)\le 1\) for any event A.</li><li>\(P(A)=\sum_{e\in A}P(e)\): the sum of the probabilities of the simple events in A.</li><li>\(P(S)=1\) and \(P(\varnothing)=0\).</li></ol><div class='ar'>P(A)=عدد النتائج المناسبة ÷ عدد كل النتائج. الاحتمال بين 0 و1، واحتمال الحدث = مجموع احتمالات نتائجه البسيطة، P(S)=1 و P(∅)=0.</div>
+<h2 id='s8'>Simulator: relative frequency approaches probability</h2>
+<p>Run many trials. As the number of trials grows, the observed frequency moves toward the theoretical probability.</p>
+<div class='w' data-w='sim'></div><h2 id='ex'>Formula sheet and interactive solved examples</h2><div class='f'><code data-t='P(A)=\frac{n(A)}{n(S)}'>\(P(A)=\frac{n(A)}{n(S)}\)</code><code data-t='0\le P(A)\le 1'>\(0\le P(A)\le 1\)</code><code data-t='P(S)=1,\ P(\varnothing)=0'>\(P(S)=1,\ P(\varnothing)=0\)</code><code data-t='P(A)=\sum_{e\in A}P(e)'>\(P(A)=\sum_{e\in A}P(e)\)</code><code data-t='n(S_{\text{two dice}})=36'>\(n(S_{\text{two dice}})=36\)</code></div><p class='src'>Solve each example step by step: fill the cells, press <b>Check</b>, then <b>Next step</b>. Stuck? Press <b>Show answer</b>.</p><div id='exs'></div><h2 id='qz'>Check yourself</h2><div class='quiz' id='quiz'></div><div class='tip'><b>★ Key insight</b><br>Always define S first and count n(S). P(A) = n(A)/n(S) works only when the outcomes are equally likely (the “until first head” space is not). Try the simulator: more trials, closer to the theory.<div class='ar'>عرّف فضاء العينة أولاً. القانون n(A)/n(S) يصلح فقط للنتائج متساوية الاحتمال. جرّب المحاكي: كلما زادت المحاولات اقترب التكرار النسبي من الاحتمال النظري.</div></div><div class='tip'><b>🔗 Connection to the next chapter</b><br>Now that we can compute P(A), the next chapter studies how events relate (union, intersection, complement) and the rules that combine their probabilities.<div class='ar'>بعد حساب P(A) ننتقل لعلاقات الأحداث (اتحاد، تقاطع، متمم) وقوانين الجمع بين احتمالاتها.</div></div><p><label><input type='checkbox' id='done' data-k='3' style='width:auto'> Mark this chapter as completed</label></p><div class='pn'><a class='btn' href='02_Measures_of_Dispersion.html'>← Measures of Dispersion</a><a class='btn y' href='04_Probability_Rules.html'>Relations Between Events & Probability Rules →</a></div></main><script>window.__Q=[["A fair die is rolled. P(odd number) =", ["1/6", "1/3", "1/2", "2/3"], 2, "{1,3,5} gives 3/6."], ["Two dice are rolled. n(S) =", ["12", "36", "6", "24"], 1, "6 × 6 = 36"], ["Two dice: P(sum = 7) =", ["1/12", "1/6", "1/9", "7/36"], 1, "6 outcomes out of 36."], ["Two dice: P(at least one 6) =", ["1/6", "10/36", "11/36", "12/36"], 2, "36 − 25 = 11"], ["S = {e₁, e₂, e₃}, P(e₁) = 0.3, P(e₂) = 0.5. P(e₃) =", ["0.1", "0.2", "0.8", "0.3"], 1, "1 − 0.8"], ["P(a negative number on a die) =", ["0", "1/6", "1/2", "1"], 0, "Impossible event, so 0."], ["S = {a, b, c, d}, P(a)=.2, P(b)=.3, P(c)=.4. P(d) =", ["0.1", "0.2", "0.9", "0.3"], 0, "1 − 0.9"], ["The sample space of two coin tosses has how many outcomes?", ["2", "3", "4", "8"], 2, "{HH, HT, TH, TT}"], ["Which is NOT a valid probability?", ["0", "0.5", "1", "1.2"], 3, "Probabilities lie between 0 and 1."], ["Toss a coin until the first head. The sample space is:", ["Finite", "Infinite", "Empty", "{H, T}"], 1, "{H, TH, TTH, TTTH, …}"]];</script><script src='assets/app.js'></script><script src='assets/fx.js'></script><script src='assets/katex/katex.min.js'></script><script src='assets/katex/auto-render.min.js'></script><script>(()=>{const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)],RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const r2=x=>Math.round(x*100)/100,r4=x=>Math.round(x*1e4)/1e4,sm=a=>a.reduce((x,y)=>x+y,0),nums=s=>s.split(/[, ]+/).map(Number).filter(isFinite),gcd=(a,b)=>b?gcd(b,a%b):a,fr=(n,d)=>{const g=gcd(n,d)||1;return d/g==1?''+n/g:n/g+'/'+d/g};
+const out=d=>Object.entries(d).map(([k,v])=>`<div>${k}<br><b>${v}</b></div>`).join('');
+const R=String.raw,c=a=>`<input class="cell" data-a="${a}" inputmode="decimal" placeholder="?">`,cs=a=>`<input class="cell wide" data-s="${a}" placeholder="e.g. 1,2,3">`;
+const tb=(h,rows)=>`<div style="overflow-x:auto"><table><tr>${h.map(x=>`<th>${x}</th>`).join('')}</tr>${rows.map(r=>`<tr>${r.map(x=>`<td>${x}</td>`).join('')}</tr>`).join('')}</table></div>`;
+const hero=fn=>{const cv=$('#h3');if(!cv)return;const g=cv.getContext('2d');let W,H;const rz=()=>{const r=cv.getBoundingClientRect(),d=devicePixelRatio||1;W=r.width;H=r.height;cv.width=W*d;cv.height=H*d;g.setTransform(d,0,0,d,0,0)};rz();addEventListener('resize',rz);const L=t=>{g.clearRect(0,0,W,H);fn(g,W,H,RM?900:t);if(!RM)requestAnimationFrame(L)};requestAnimationFrame(L)};
+const num=s=>{s=String(s).replace(/[−–]/g,'-').replace(',','.').replace('%','').trim();if(/^-?\d+(\.\d+)?\s*\/\s*\d+(\.\d+)?$/.test(s)){const[a,b]=s.split('/');return a/b}return Number(s)};
+const dec=a=>(String(a).split('.')[1]||'').length,setOf=s=>String(s).split(/[, ]+/).map(x=>x.trim()).filter(x=>x!==''&&!['none','∅','empty','{}'].includes(x)).sort().join(',');
+const mountEx=EXI=>{const exs=$('#exs');if(!exs)return;const upd=d=>{const S=$$('.st',d),sh=S.filter(s=>!s.hidden).length;$('.bar i',d).style.width=sh/S.length*100+'%';$('.pg',d).textContent='Step '+sh+' / '+S.length;$('.nx',d).disabled=sh==S.length};
+EXI.forEach((e,n)=>{const d=document.createElement('details');d.className='ix';d.innerHTML=`<summary>Ex ${n+1}. ${e.q}</summary><div class="stg">${e.st.map((s,i)=>`<div class="st" ${i?'hidden':''}>${s}${/class="cell/.test(s)?'<p class="ck"><button class="chk">Check ✔</button> <button class="shw">Show answer</button> <span class="fb"></span></p>':''}</div>`).join('')}</div><div class="bar"><i></i></div><p class="ctl"><button class="nx y">Next step ▶</button> <button class="all">Show all steps</button> <button class="rs">Restart</button> <small class="pg"></small></p>`;exs.appendChild(d);upd(d)});
+exs.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;const d=b.closest('details'),st=b.closest('.st');
+if(b.classList.contains('nx')){const h=$$('.st',d).find(s=>s.hidden);if(h)h.hidden=false;upd(d)}
+else if(b.classList.contains('all')){$$('.st',d).forEach(s=>s.hidden=false);upd(d)}
+else if(b.classList.contains('rs')){$$('.st',d).forEach((s,i)=>s.hidden=i>0);$$('.cell',d).forEach(i=>{i.value='';i.className='cell'+(i.dataset.s?' wide':'')});$$('.fb',d).forEach(f=>f.textContent='');$$('.ch',d).forEach(x=>x.classList.remove('ok','bad'));upd(d)}
+else if(b.classList.contains('chk')){const cs=$$('.cell',st);let ok=0;cs.forEach(i=>{let good;if(i.dataset.s!==undefined)good=i.value.trim()!==''&&setOf(i.value)==setOf(i.dataset.s);else{const a=num(i.dataset.a),t=String(i.dataset.a).includes('/')?6e-4:(dec(i.dataset.a)?.5*Math.pow(10,-dec(i.dataset.a))+1e-9:1e-9);good=i.value.trim()!==''&&Math.abs(num(i.value)-a)<=t}i.classList.toggle('ok',good);i.classList.toggle('bad',!good);if(good)ok++});$('.fb',st).textContent=ok==cs.length?'✔ All correct! Press Next step.':ok+' / '+cs.length+' correct. Fix the red cells or press Show answer.'}
+else if(b.classList.contains('shw')){$$('.cell',st).forEach(i=>{i.value=i.dataset.s!==undefined?i.dataset.s:i.dataset.a;i.classList.remove('bad');i.classList.add('ok')});$('.fb',st).textContent='Answers revealed.'}
+else if(b.classList.contains('ch')){const ok=b.dataset.ok=='1';$$('.ch',st).forEach(x=>x.classList.remove('ok','bad'));b.classList.add(ok?'ok':'bad');$('.fb',st).textContent=ok?'✔ Correct!':'✘ Not quite, try again.'}})};
+const mountQuiz=Q=>{const qz=$('#quiz');if(!qz)return;let sc=0,dn=0;qz.innerHTML=Q.map((q,i)=>`<div class="q" data-i="${i}"><b>Q${i+1}.</b> ${q[0]}${q[1].map((t,j)=>`<button data-j="${j}">${t}</button>`).join('')}<div class="ex"></div></div>`).join('')+'<p class="sc" id="qs"></p>';
+$$('.q',qz).forEach(d=>$$('[data-j]',d).forEach(b=>b.onclick=()=>{if(d.dataset.d)return;d.dataset.d=1;const q=Q[+d.dataset.i],ok=+b.dataset.j==q[2];dn++;if(ok)sc++;b.classList.add(ok?'c':'x');if(!ok)$$('[data-j]',d)[q[2]].classList.add('c');$('.ex',d).textContent=(ok?'✔ ':'✘ ')+q[3];$('#qs').textContent='Score: '+sc+' / '+Q.length+(dn==Q.length?(sc>=Q.length*.8?'  🏆':'  👍'):'')}))};
+const sph=(g,x,y,r,col,al)=>{const k=g.createRadialGradient(x-r*.35,y-r*.35,r*.1,x,y,r);k.addColorStop(0,`rgba(255,${col},${col/3|0},${al+.35})`);k.addColorStop(1,`rgba(160,60,0,${al})`);g.fillStyle=k;g.beginPath();g.arc(x,y,r,0,7);g.fill();g.strokeStyle='rgba(255,200,150,.6)';g.stroke()};
 
-<head>
-    <meta charset='utf-8'>
-    <meta name='viewport' content='width=device-width,initial-scale=1'>
-    <title>3. Probability Concepts & Sample Space</title>
-    <link rel='stylesheet' href='assets/style.css'>
-</head>
+hero((g,W,H,t)=>{const a=t/1800,b=.5+.25*Math.sin(t/2300),cx=W>700?W*.74:W*.5,cy=H*.52,s=W>700?46:38;const V=[];for(const x of[-1,1])for(const y of[-1,1])for(const z of[-1,1])V.push([x,y,z]);
+const rot=v=>{let[x,y,z]=v;let X=x*Math.cos(a)+z*Math.sin(a),Z=-x*Math.sin(a)+z*Math.cos(a);let Y=y*Math.cos(b)-Z*Math.sin(b);Z=y*Math.sin(b)+Z*Math.cos(b);return[X,Y,Z]};
+const F=[{n:[0,0,1],u:[1,0,0],v:[0,1,0],p:1},{n:[0,0,-1],u:[-1,0,0],v:[0,1,0],p:6},{n:[1,0,0],u:[0,0,-1],v:[0,1,0],p:3},{n:[-1,0,0],u:[0,0,1],v:[0,1,0],p:4},{n:[0,1,0],u:[1,0,0],v:[0,0,-1],p:2},{n:[0,-1,0],u:[1,0,0],v:[0,0,1],p:5}];
+const PIP={1:[[0,0]],2:[[-.5,-.5],[.5,.5]],3:[[-.5,-.5],[0,0],[.5,.5]],4:[[-.5,-.5],[.5,-.5],[-.5,.5],[.5,.5]],5:[[-.5,-.5],[.5,-.5],[0,0],[-.5,.5],[.5,.5]],6:[[-.5,-.6],[.5,-.6],[-.5,0],[.5,0],[-.5,.6],[.5,.6]]};
+const pr=v=>{const[X,Y,Z]=rot(v);return[cx+X*s,cy+Y*s,Z]},add=(n,u,v,p,q)=>[n[0]+u[0]*p+v[0]*q,n[1]+u[1]*p+v[1]*q,n[2]+u[2]*p+v[2]*q];
+F.map(f=>({f,z:rot(f.n)[2]})).sort((p,q)=>p.z-q.z).forEach(({f,z})=>{if(z<-.01&&false)return;const k=[[-1,-1],[1,-1],[1,1],[-1,1]].map(([p,q])=>pr(add(f.n,f.u,f.v,p,q)));g.beginPath();k.forEach((p,i)=>i?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1]));g.closePath();const l=Math.max(0,Math.min(1,.55+z*.4));g.fillStyle=`rgb(${Math.round(255*l)},${Math.round(140*l)},${Math.round(26*l)})`;g.fill();g.strokeStyle='#2a1000';g.lineWidth=2;g.stroke();if(z>0){g.fillStyle='#160800';PIP[f.p].forEach(([p,q])=>{const m=pr(add(f.n,f.u,f.v,p*.62,q*.62));g.beginPath();g.arc(m[0],m[1],s*.1,0,7);g.fill()})}});
+g.fillStyle='#fff';g.font='italic 15px Cambria Math,Georgia,serif';g.textAlign='center';g.fillText('S = {1, 2, 3, 4, 5, 6}   n(S) = 6',cx,H-12)});
+/* sample-space builder */
+const sb=$('#sbl');if(sb){const cnt=(o,ch)=>(o.match(new RegExp(ch,'g'))||[]).length,co=(n)=>{let a=[''];for(let i=0;i<n;i++)a=a.flatMap(x=>[x+'H',x+'T']);return a},D2=[];for(let i=1;i<=6;i++)for(let j=1;j<=6;j++)D2.push(i+','+j);
+const E={'One coin':{S:['H','T'],q:{'Head':o=>o=='H'}},'Two coins':{S:co(2),q:{'Exactly one head':o=>cnt(o,'H')==1,'At least one head':o=>cnt(o,'H')>=1,'No heads':o=>cnt(o,'H')==0,'Two heads':o=>o=='HH'}},'Three coins':{S:co(3),q:{'Exactly two heads':o=>cnt(o,'H')==2,'At least one head':o=>cnt(o,'H')>=1,'Head on first toss':o=>o[0]=='H'}},'One die':{S:[1,2,3,4,5,6].map(String),q:{'Odd number':o=>o%2==1,'Greater than 3':o=>o>3,'At least 2':o=>o>=2,'Negative number':o=>o<0}},'Two dice':{S:D2,q:{'Sum = 7':o=>o.split(',').reduce((a,b)=>+a+ +b)==7,'Both even':o=>o.split(',').every(x=>x%2==0),'At least one 6':o=>o.includes('6')}},'Baby gender':{S:['Male','Female'],q:{'Male':o=>o=='Male'}},'True / False':{S:['True','False'],q:{}},'Toss until first head':{S:['H','TH','TTH','TTTH','…'],q:{},inf:true}};
+sb.innerHTML=`<h4>⚡ Sample-space builder</h4><label>Experiment<select>${Object.keys(E).map(k=>`<option>${k}</option>`).join('')}</select></label><div class="qk"></div><div class="chips"></div><div class="out"></div>`;
+const se=$('select',sb),ch=$('.chips',sb),qk=$('.qk',sb),ot=$('.out',sb);let sel=new Set(),cur=E['One coin'];
+const dr=()=>{const S=cur.S;ch.innerHTML=S.map((o,i)=>`<span class="chip ${sel.has(i)?'sel':''}" data-i="${i}">${S.length==36?'('+o+')':o}</span>`).join('');const nS=cur.inf?'∞':S.length;ot.innerHTML=cur.inf?out({'n(S)':'∞ (infinite)',Note:'outcomes are not equally likely'}):out({'n(S)':nS,'n(A)':sel.size,'P(A) = n(A)/n(S)':sel.size?fr(sel.size,S.length)+' ≈ '+r4(sel.size/S.length):'0','Event A':sel.size?'{'+[...sel].sort((a,b)=>a-b).map(i=>S[i]).join(', ')+'}':'∅ (empty)'});$$('.chip',ch).forEach(e=>e.onclick=()=>{if(cur.inf)return;const i=+e.dataset.i;sel.has(i)?sel.delete(i):sel.add(i);dr()})};
+const mk=()=>{cur=E[se.value];sel=new Set();qk.innerHTML=Object.keys(cur.q).map(k=>`<button data-q="${k}">${k}</button>`).join(' ')+(Object.keys(cur.q).length?' <button data-q="">Clear</button>':'');$$('button',qk).forEach(b=>b.onclick=()=>{sel=new Set();if(b.dataset.q)cur.S.forEach((o,i)=>{if(cur.q[b.dataset.q](o))sel.add(i)});dr()});dr()};se.onchange=mk;mk()}
+/* examples */
+const EXI=[
+{q:R`Toss a coin twice. \(S=\{HH,HT,TH,TT\}\), \(n(S)=4\). Find the probability of each event.`,st:[
+R`<p><b>Step 1: exactly one head.</b> \(E_1=\{HT,TH\}\), so \(P(E_1)=\dfrac{2}{4}\).</p><p>\(P(E_1)=\) ${c(0.5)}</p>`,
+R`<p><b>Step 2: at least one head.</b> \(E_2=\{HH,HT,TH\}\).</p><p>\(P(E_2)=\dfrac{3}{4}=\) ${c(0.75)}</p>`,
+R`<p><b>Step 3: no heads and two heads.</b> \(E_3=\{TT\}\) and \(E_4=\{HH\}\).</p><p>\(P(E_3)=\) ${c(0.25)} &nbsp; \(P(E_4)=\) ${c(0.25)}</p>`]},
+{q:R`Roll a die: \(S=\{1,2,3,4,5,6\}\), \(n(S)=6\). Find the probabilities.`,st:[
+R`<p><b>Step 1.</b> \(P(\{2\})=\dfrac{1}{6}\approx\) ${c('0.1667')}</p>`,
+R`<p><b>Step 2: odd number.</b> \(\{1,3,5\}\):</p><p>\(P=\) ${c(0.5)}</p>`,
+R`<p><b>Step 3: a negative number.</b> It is an impossible event, \(P(\varnothing)=\) ${c(0)}</p>`,
+R`<p><b>Step 4: greater than 3.</b> \(\{4,5,6\}\): \(P=\) ${c(0.5)}</p>`,
+R`<p><b>Step 5: at least 2.</b> \(\{2,3,4,5,6\}\): \(P=\dfrac{5}{6}\approx\) ${c('0.8333')}</p>`]},
+{q:R`\(S=\{e_1,e_2,e_3\}\) with \(P(e_1)=0.3\), \(P(e_2)=0.5\). Find \(P(e_3)\).`,st:[
+R`<p><b>Step 1: the total must be 1.</b></p>\[P(e_1)+P(e_2)+P(e_3)=1\]<p>\(0.3+0.5=\) ${c(0.8)}</p>`,
+R`<p><b>Step 2.</b> \(P(e_3)=1-0.8=\) ${c(0.2)}</p>`]},
+{q:R`<span class="tag">Practice 1</span> Baby’s gender experiment: \(P(\text{male})\) and \(P(\text{male or female})\).`,st:[
+R`<p><b>Step 1.</b> Two equally likely outcomes. \(P(\text{Male})=\) ${c(0.5)}</p>`,
+R`<p><b>Step 2.</b> “Male or female” is the whole sample space, \(P(S)=\) ${c(1)}</p>`]},
+{q:R`<span class="tag">Practice 2</span> \(S=\{a,b,c,d\}\), \(P(a)=0.2\), \(P(b)=0.3\), \(P(c)=0.4\). Find \(P(d)\), \(P(\{a,c\})\) and an event with exactly 2 outcomes.`,st:[
+R`<p><b>Step 1.</b> \(P(d)=1-(0.2+0.3+0.4)=\) ${c(0.1)}</p>`,
+R`<p><b>Step 2.</b> \(P(\{a,c\})=P(a)+P(c)=\) ${c(0.6)}</p>`,
+R`<p><b>Step 3.</b> It depends on which pair you pick. Compute \(P(\{b,c\})=\) ${c(0.7)} and \(P(\{a,d\})=\) ${c(0.3)}</p>`]},
+{q:R`<span class="tag">Practice 3</span> Roll two dice (\(n(S)=36\)): \(P(\text{sum}=7)\), \(P(\text{both even})\), \(P(\text{at least one }6)\).`,st:[
+R`<p><b>Step 1: sum 7.</b> (1,6),(2,5),(3,4),(4,3),(5,2),(6,1): how many outcomes? ${c(6)} So \(P=\dfrac{6}{36}=\) ${c('1/6')}</p>`,
+R`<p><b>Step 2: both even.</b> Each die has 3 even faces, so \(3\times3=\) ${c(9)} outcomes. \(P=\) ${c('1/4')}</p>`,
+R`<p><b>Step 3: at least one 6.</b> Use the complement: no six on either die is \(5\times5=\) ${c(25)} outcomes, so favorable \(=36-25=\) ${c(11)}. \(P=\dfrac{11}{36}\approx\) ${c('11/36')}</p>`]}];
+mountEx(EXI);
 
-<body data-p='03'><canvas id='bg'></canvas>
-    <div id='sp'></div>
-    <header><b>📊 Stats Lab</b>
-        <nav><a href='index.html' class=''>Home</a><a href='01_Measures_of_Center.html' class=''>1</a><a
-                href='02_Measures_of_Dispersion.html' class=''>2</a><a href='03_Probability_Concepts.html'
-                class='on'>3</a><a href='04_Probability_Rules.html' class=''>4</a><a
-                href='05_Conditional_Probability_Independence.html' class=''>5</a><a href='06_Counting_Rules.html'
-                class=''>6</a><a href='07_Discrete_Random_Variables.html' class=''>7</a><a
-                href='08_Binomial_Distribution.html' class=''>8</a><a href='09_Question_Bank.html' class=''>Bank</a>
-        </nav><button id='tr' class='y'>عربي — الشرح</button>
-    </header>
-    <main>
-        <section class='hero'><canvas id='hv'></canvas>
-            <div class='txt'>
-                <div class='big'>03</div>
-                <h1>3. Probability Concepts & Sample Space</h1>
-                <div class='ar'>مفاهيم الاحتمال وفضاء العينة</div>
-            </div>
-        </section>
-        <div class='toc'><a href='#s0'>Basic Definitions</a><a href='#s1'>Experiments and th…</a><a href='#s2'>Finding
-                the Sample…</a><a href='#s3'>Key properties & c…</a><a href='#s4'>Probability Rules</a><a
-                href='#fm'>Formulas</a><a href='#ex'>Examples</a><a href='#tool'>Try it</a></div>
-        <p class='src'>File 3 · 3_STATISTIC · <button id='openall'>Open / close all examples</button> · keys: ← →
-            chapters, A = Arabic</p>
-        <h2 id='s0'>Basic Definitions</h2>
-        <p><b>Probability</b>: a numerical measure (between 0 and 1) of the likelihood that an event will
-            occur.<br><b>Random experiment</b>: a process that produces outcomes where the exact result cannot be
-            predicted with certainty before the experiment.<br><b>Sample space (S)</b>: the set of all possible outcomes
-            of an experiment.<br><b>Event</b>: any subset of the sample space (denoted A, B, C, …).</p>
-        <div class='ar'>الاحتمال مقياس بين 0 و1 لإمكانية وقوع حدث. التجربة العشوائية نتيجتها غير معروفة مسبقاً. فضاء
-            العينة S مجموعة كل النتائج الممكنة. الحدث أي مجموعة جزئية من S.</div>
-        <h2 id='s1'>Experiments and their sample spaces</h2>
-        <p>
-        <table>
-            <tr>
-                <th>Experiment</th>
-                <th>Sample space</th>
-            </tr>
-            <tr>
-                <td>Toss one coin</td>
-                <td>{H, T}</td>
-            </tr>
-            <tr>
-                <td>Roll a die</td>
-                <td>{1, 2, 3, 4, 5, 6}</td>
-            </tr>
-            <tr>
-                <td>Determine baby’s gender</td>
-                <td>{Male, Female}</td>
-            </tr>
-            <tr>
-                <td>Answer a true/false question</td>
-                <td>{True, False}</td>
-            </tr>
-            <tr>
-                <td>Toss a coin until first head</td>
-                <td>{H, TH, TTH, TTTH, …}</td>
-            </tr>
-        </table>
-        </p>
-        <div class='ar'>أمثلة على فضاءات العينة: قطعة نقود، حجر نرد، جنس مولود، سؤال صح/خطأ، وإلقاء عملة حتى ظهور أول
-            صورة (فضاء لا نهائي).</div>
-        <h2 id='s2'>Finding the Sample Space</h2>
-        <p>S = {all distinct possible outcomes}.<br><b>Method</b>: (1) identify all possible individual outcomes, (2)
-            list them without duplication, (3) verify completeness (no possible outcome is missing).<br><b>Examples</b>:
-            one toss S={H,T}; two tosses S={HH,HT,TH,TT}; until first head S={H,TH,TTH,TTTH,…}; one die S={1,…,6}; two
-            dice S={(1,1),(1,2),…,(6,6)} with 36 outcomes; baby’s gender; true/false.</p>
-        <div class='ar'>خطوات إيجاد فضاء العينة: حدد كل النتائج، اكتبها بدون تكرار، وتأكد أنك لم تنس أي نتيجة.</div>
-        <h2 id='s3'>Key properties & common mistakes</h2>
-        <p><b>Key properties</b>: exhaustive (must cover all possibilities), mutually exclusive (outcomes shouldn’t
-            overlap), finite or infinite (depends on the experiment).<br>Visual for two coins: S = {HH, HT, TH,
-            TT}.<br><b>Common mistakes</b>: omitting possible outcomes; including impossible outcomes; counting outcomes
-            multiple times; confusing events with sample spaces.</p>
-        <div class='ar'>الفضاء شامل ومتنافي النتائج وقد يكون محدوداً أو لا نهائياً. أخطاء شائعة: نسيان نتائج، إضافة
-            نتائج مستحيلة، تكرار العدّ، الخلط بين الحدث وفضاء العينة.</div>
-        <h2 id='s4'>Probability Rules</h2>
-        <p>For any event A: P(A) = n(A)/n(S) = favorable outcomes / total outcomes.
-        <ol>
-            <li>0 ≤ P(A) ≤ 1 for any event A.</li>
-            <li>P(A) = Σ P(e) over the simple events e in A.</li>
-            <li>P(S) = 1 and P(∅) = 0.</li>
-        </ol>
-        </p>
-        <div class='ar'>P(A)=عدد النتائج المناسبة ÷ عدد كل النتائج. الاحتمال بين 0 و1، واحتمال الحدث = مجموع احتمالات
-            نتائجه البسيطة، P(S)=1 و P(∅)=0.</div>
-        <h2 id='fm'>Formulas</h2>
-        <div class='f'>
-            <code>P(A) = n(A) / n(S)</code><code>0 ≤ P(A) ≤ 1</code><code>P(S) = 1 , P(∅) = 0</code><code>P(A) = Σ P(e) , e ∈ A</code><code>Two dice: n(S) = 36</code>
-        </div>
-        <h2 id='ex'>Examples with full solutions (6)</h2>
-        <p class='src'>Tap each question to reveal the solution.</p>
-        <details>
-            <summary>Ex 1. Toss a coin twice. S = {HH,HT,TH,TT}. Find P(exactly one head), P(at least one head), P(no
-                heads), P(two heads)</summary>
-            <p>n(S)=4.<br>Exactly one head: {HT,TH} → 2/4 = 0.5.<br>At least one head: {HH,HT,TH} → 3/4 = 0.75.<br>No
-                heads: {TT} → 1/4 = 0.25.<br>Two heads: {HH} → 1/4 = 0.25.</p>
-        </details>
-        <details>
-            <summary>Ex 2. Roll a die. Find P(2), P(odd), P(negative number), P(greater than 3), P(≥ 2)</summary>
-            <p>n(S)=6.<br>P(2) = 1/6 ≈ 0.1667. P({1,3,5}) = 3/6 = 0.5.<br>Negative number: impossible event, P(∅) =
-                0.<br>P({4,5,6}) = 3/6 = 0.5. P({2,3,4,5,6}) = 5/6 ≈ 0.8333.</p>
-        </details>
-        <details>
-            <summary>Ex 3. S = {e₁, e₂, e₃} with P(e₁)=0.3, P(e₂)=0.5. Find P(e₃)</summary>
-            <p>P(S) = 1 → 0.3 + 0.5 + P(e₃) = 1 → P(e₃) = 1 − 0.8 = <b>0.2</b>.</p>
-        </details>
-        <details>
-            <summary>Ex 4. <span class='tag'>Practice 1</span> Baby’s gender experiment: P(male baby)? P(either male or
-                female)?</summary>
-            <p>Assuming equally likely outcomes: P(Male) = 1/2. P(Male or Female) = P(S) = <b>1</b>.</p>
-        </details>
-        <details>
-            <summary>Ex 5. <span class='tag'>Practice 2</span> S = {a,b,c,d} with P(a)=0.2, P(b)=0.3, P(c)=0.4. Find
-                P(d), P({a,c}), and P(an event with exactly 2 outcomes)</summary>
-            <p>P(d) = 1 − 0.9 = <b>0.1</b>. P({a,c}) = 0.2 + 0.4 = <b>0.6</b>.<br>Exactly two outcomes depends on which
-                pair: {a,b}=0.5, {a,c}=0.6, {a,d}=0.3, {b,c}=0.7, {b,d}=0.4, {c,d}=0.5.</p>
-        </details>
-        <details>
-            <summary>Ex 6. <span class='tag'>Practice 3</span> Rolling two dice: P(sum = 7), P(both even), P(at least
-                one 6)</summary>
-            <p>n(S)=36.<br>Sum 7: (1,6),(2,5),(3,4),(4,3),(5,2),(6,1) → 6/36 = <b>1/6</b>.<br>Both even: 3·3 = 9 → 9/36
-                = <b>1/4</b>.<br>At least one 6: 36 − 25 (no six) = 11 → <b>11/36</b>.</p>
-        </details>
-        <div class='w' id='tool' data-w='sim'></div>
-        <div class='tip'><b>★ Key insight</b><br>Always define S first and count n(S). P(A) = n(A)/n(S) works only when
-            all outcomes are equally likely. Try the simulator: with more trials the relative frequency approaches the
-            theoretical probability.<div class='ar'>عرّف فضاء العينة أولاً. القانون n(A)/n(S) يصلح فقط للنتائج متساوية
-                الاحتمال. جرّب المحاكي: كلما زادت المحاولات اقترب التكرار النسبي من الاحتمال النظري.</div>
-        </div>
-        <div class='tip'><b>🔗 Connection to the next chapter</b><br>Now that we can compute P(A), next we learn how
-            events relate (union, intersection, complement) and the rules that combine their probabilities.<div
-                class='ar'>بعد حساب P(A) ننتقل لعلاقات الأحداث (اتحاد، تقاطع، متمم) وقوانين الجمع بين احتمالاتها.</div>
-        </div>
-        <p><label><input type='checkbox' id='done' data-k='3' style='width:auto'> Mark this chapter as completed</label>
-        </p>
-        <div class='pn'><a class='btn' href='02_Measures_of_Dispersion.html'>← Measures of Dispersion</a><a
-                class='btn y' href='04_Probability_Rules.html'>Relations Between Events & Probability Rules →</a></div>
-    </main>
-    <script src='assets/app.js'></script>
-    <script src='assets/fx.js'></script>
-</body>
-
-</html>
+mountQuiz(window.__Q);
+if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false});
+})();</script></body></html>

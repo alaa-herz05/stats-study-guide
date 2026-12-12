@@ -1,133 +1,114 @@
-<!DOCTYPE html>
-<html lang='en'>
+<!DOCTYPE html><html lang='en'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>5. Conditional Probability & Independence</title><link rel='stylesheet' href='assets/style.css'><link rel='stylesheet' href='assets/katex/katex.min.css'><style>input[type=range]{accent-color:#ff8c1a;padding:0}.cell{width:84px;display:inline-block;margin:0;padding:3px 6px;text-align:center;font-family:var(--mf);font-size:16px}.cell.wide{width:170px}.cell.ok{border-color:#4ade80;background:#0f2a18}.cell.bad{border-color:#f87171;background:#2a0f0f}
+.st{animation:pop .5s ease;padding:6px 0;border-bottom:1px dashed #3a1d00}.st:last-child{border:0}@keyframes pop{from{opacity:0;transform:perspective(600px) translateY(14px) rotateX(-14deg)}to{opacity:1;transform:none}}
+.ix .ctl{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:10px 0 0}.ix .bar{margin-top:10px}.ix .st p{font-family:inherit;font-size:16px}.ix .fb{color:var(--y);font-size:14px}.ix button.ch.ok{background:#14532d;border-color:#4ade80}.ix button.ch.bad{background:#7f1d1d;border-color:#f87171}.ix button:disabled{opacity:.4;cursor:default}.ix table{margin:6px 0}.ix td,.ix th{font-size:16px}
+.chips .chip{cursor:pointer;user-select:none}.chip.sel{background:var(--y);color:#000;border-color:var(--y);transform:translateY(-4px) scale(1.08);box-shadow:0 8px 18px rgba(255,140,26,.5)}.chip.sel2{background:#fff;color:#000;border-color:#fff}.chip.both{background:linear-gradient(135deg,var(--y),#fff);color:#000}
+.pbar{display:flex;height:64px;border-radius:12px;overflow:hidden;box-shadow:0 10px 24px rgba(0,0,0,.6),inset 0 2px 0 rgba(255,255,255,.2);margin:10px 0;transform:perspective(700px) rotateX(14deg)}.pbar i{display:flex;align-items:center;justify-content:center;font:600 13px var(--mf);font-style:normal;color:#000;transition:width .35s;overflow:hidden;white-space:nowrap;border-right:1px solid rgba(0,0,0,.4)}
+.pbar .a1{background:#ff8c1a}.pbar .ab{background:#fff}.pbar .b1{background:#ffc999}.pbar .no{background:#2a2a2a;color:#aaa}
+.hl td.hl{background:var(--y)!important;color:#000;font-weight:700}.hl td.hl2{background:#fff!important;color:#000;font-weight:700}
+.lab2 select{margin-bottom:8px}.rw{display:flex;gap:8px;flex-wrap:wrap}.rw>*{flex:1;min-width:120px}</style></head><body data-p='05'><canvas id='bg'></canvas><div id='sp'></div><header><b>📊 Stats Lab</b><nav><a href='index.html' class=''>Home</a><a href='01_Measures_of_Center.html' class=''>1</a><a href='02_Measures_of_Dispersion.html' class=''>2</a><a href='03_Probability_Concepts.html' class=''>3</a><a href='04_Probability_Rules.html' class=''>4</a><a href='05_Conditional_Probability_Independence.html' class='on'>5</a><a href='06_Counting_Rules.html' class=''>6</a><a href='07_Discrete_Random_Variables.html' class=''>7</a><a href='08_Binomial_Distribution.html' class=''>8</a><a href='09_Question_Bank.html' class=''>Bank</a></nav><button id='tr' class='y'>عربي — الشرح</button></header><main><section class='hero'><canvas id='h3' class='h3'></canvas><div class='txt'><div class='big'>05</div><h1>5. Conditional Probability & Independence</h1><div class='ar'>الاحتمال الشرطي والاستقلال</div></div></section><div class='toc'><a href='#s1'>Idea</a><a href='#s2'>Formula</a><a href='#s3'>Table lab</a><a href='#s4'>Does B matter?</a><a href='#s5'>Independence</a><a href='#s6'>Independence lab</a><a href='#s7'>3-coin lab</a><a href='#ex'>Examples</a><a href='#qz'>Quiz</a></div><p class='src'>File 5 · 5_Conditional_probability_and_Independence · <button id='openall'>Open / close all examples</button> · keys: ← → chapters, A = Arabic</p>
+<h2 id='s1'>The idea: shrink the sample space</h2>
+<p><b>Conditional probability</b> is the probability that a particular event occurs <b>given that</b> another event has occurred. \(P(A\mid B)\) is the probability of A given that B has occurred; \(P(B\mid A)\) is the probability of B given that A has occurred.</p>
+<div class='flips'><div class='flip'><div class='fi'><div class='fr'><h3>Given B</h3><p>Once we know B happened, the <b>only possible outcomes</b> are the ones inside B.</p><div class='ar'>الاحتمال الشرطي: بعد معرفة وقوع B تصبح B هي فضاء العينة الجديد.</div><span class='ic'>|</span><small>tap to flip ↻</small></div><div class='bk'><h3>So…</h3><p>B becomes the new “sample space”. We ask what fraction of B is also in A.</p>\[P(A\mid B)=\frac{n(A\cap B)}{n(B)}\]<small>tap to flip back</small></div></div></div><div class='flip'><div class='fi'><div class='fr'><h3>Multiplication rule</h3><p>Turn the formula around to find an <b>intersection</b>.</p><div class='ar'>قاعدة الضرب: P(A∩B)=P(A|B)·P(B)=P(B|A)·P(A).</div><span class='ic'>∩</span><small>tap to flip ↻</small></div><div class='bk'><h3>Rule</h3>\[P(A\cap B)=P(A\mid B)\,P(B)\]\[P(A\cap B)=P(B\mid A)\,P(A)\]<small>tap to flip back</small></div></div></div></div><div class='ar'>الاحتمال الشرطي هو احتمال وقوع حدث بشرط وقوع حدث آخر.</div>
+<h2 id='s2'>The formula</h2>
+\[P(A\mid B)=\frac{P(A\cap B)}{P(B)},\qquad P(B)\neq 0\]
+<p>With counts (equally likely outcomes) the sizes of S cancel:</p>
+\[P(A\mid B)=\frac{n(A\cap B)/n(S)}{n(B)/n(S)}=\frac{n(A\cap B)}{n(B)}\]<div class='ar'>P(A|B)=P(A∩B)/P(B) بشرط P(B)≠0، وبالأعداد n(A∩B)/n(B).</div>
+<h2 id='s3'>Lab: the age and smoking table</h2>
+<p>339 persons by age (\(A_1\)…\(A_4\)) and smoking habit (\(B_1\) daily, \(B_2\) occasionally, \(B_3\) not at all). Choose A and B, then a question. The <b>orange</b> cell(s) are the numerator, the <b>white</b> cell(s) the denominator.</p>
+<div class='w lab2' id='tbl'></div>
+<h2 id='s4'>Does knowing B change the chance of A?</h2>
+<div class='props'><div class='p tilt'><b>\(P(A\mid B)>P(A)\)</b><br>Knowing B <b>increases</b> the probability of A.</div><div class='p tilt'><b>\(P(A\mid B)\lt P(A)\)</b><br>Knowing B <b>decreases</b> the probability of A.</div><div class='p tilt'><b>\(P(A\mid B)=P(A)\)</b><br>Knowing B has <b>no effect</b>: A is independent of B.</div></div><div class='ar'>وقوع B قد يزيد احتمال A أو يقلله أو لا يؤثر عليه (الاستقلال).</div>
+<h2 id='s5'>Independent events</h2>
+<p>Two events A and B are independent if <b>one</b> of these conditions is satisfied:</p>
+<ol><li>\(P(A\mid B)=P(A)\)</li><li>\(P(B\mid A)=P(B)\)</li><li>\(P(A\cap B)=P(A)\cdot P(B)\)</li></ol>
+<div class='tip'><b>Complements keep independence.</b> If A and B are independent then so are \(\bar{A}\) and \(\bar{B}\), \(\bar{A}\) and B, and A and \(\bar{B}\):\[P(\bar{A}\cap\bar{B})=P(\bar{A})P(\bar{B}),\quad P(\bar{A}\cap B)=P(\bar{A})P(B),\quad P(A\cap\bar{B})=P(A)P(\bar{B})\]</div><div class='ar'>الحدثان مستقلان إذا تحقق أحد الشروط الثلاثة، ومتمماتهما مستقلة أيضاً.</div>
+<h2 id='s6'>Lab: are A and B independent?</h2>
+<div class='w lab2' id='ind'></div>
+<h2 id='s7'>Lab: three coin tosses</h2>
+<p>\(A\) = heads on the first toss, \(B\) = two heads in total. Tap the buttons to light up the outcomes.</p>
+<div class='w lab2' id='c3'></div><h2 id='ex'>Formula sheet and interactive solved examples</h2><div class='f'><code data-t='P(A\mid B)=\frac{P(A\cap B)}{P(B)}'>\(P(A\mid B)=\frac{P(A\cap B)}{P(B)}\)</code><code data-t='P(A\mid B)=\frac{n(A\cap B)}{n(B)}'>\(P(A\mid B)=\frac{n(A\cap B)}{n(B)}\)</code><code data-t='P(A\cap B)=P(A\mid B)\,P(B)'>\(P(A\cap B)=P(A\mid B)\,P(B)\)</code><code data-t='\text{Independent}\iff P(A\cap B)=P(A)P(B)'>\(\text{Independent}\iff P(A\cap B)=P(A)P(B)\)</code><code data-t='P(A\mid B^c)=\frac{P(A)-P(A\cap B)}{1-P(B)}'>\(P(A\mid B^c)=\frac{P(A)-P(A\cap B)}{1-P(B)}\)</code></div><p class='src'>Solve each example step by step: fill the cells, press <b>Check</b>, then <b>Next step</b>. Stuck? Press <b>Show answer</b>.</p><div id='exs'></div><h2 id='qz'>Check yourself</h2><div class='quiz' id='quiz'></div><div class='tip'><b>★ Key insight</b><br>Disjoint ≠ independent! If A and B are disjoint with positive probabilities, knowing A occurred means B cannot occur, so they are dependent. Independence: P(A∩B) = P(A)P(B). Disjointness: P(A∩B) = 0.<div class='ar'>المتنافيان ليسا مستقلين! إذا كان احتمالاهما موجباً فهما معتمدان لأن وقوع أحدهما يمنع الآخر. الاستقلال: P(A∩B)=P(A)P(B)، والتنافي: P(A∩B)=0.</div></div><div class='tip'><b>🔗 Connection to the next chapter</b><br>Many probabilities are ratios of counts, n(A)/n(S). The counting rules give us n quickly, without listing every outcome.<div class='ar'>كثير من الاحتمالات نسبة عدّ n(A)/n(S)، وقواعد العدّ تعطينا n بسرعة بدون سرد كل النتائج.</div></div><p><label><input type='checkbox' id='done' data-k='5' style='width:auto'> Mark this chapter as completed</label></p><div class='pn'><a class='btn' href='04_Probability_Rules.html'>← Probability Rules</a><a class='btn y' href='06_Counting_Rules.html'>Counting Rules →</a></div></main><script>window.__Q=[["P(A)=.3, P(B)=.25, P(A∩B)=.1. P(A|B) =", ["0.33", "0.4", "0.1", "0.25"], 1, "0.1 / 0.25"], ["A, B independent, P(A)=.17, P(B)=.3. P(A∩B) =", ["0.47", "0.051", "0.17", "0.3"], 1, "Multiply."], ["P(A)=.65, P(B)=.32, P(A∩B)=.13. A and B are:", ["Independent", "Dependent", "Disjoint", "Exhaustive"], 1, "0.65×0.32 = 0.208 ≠ 0.13"], ["P(A)=.3, P(B)=.4, P(A∩B)=.15. P(A|B) =", ["0.5", "0.375", "0.45", "0.15"], 1, "0.15/0.4"], ["Same data: P(A | Bᶜ) =", ["0.25", "0.4167", "0.5", "0.15"], 0, "(0.3 − 0.15)/(1 − 0.4) = 0.25"], ["Independent shooters 1/3 and 1/5. P(at least one hits) =", ["1/15", "8/15", "7/15", "8/15+1/15"], 2, "1/3 + 1/5 − 1/15"], ["Smoking table: P(smokes daily | aged 30–39) =", ["110/339", "110/189", "110/176", "189/339"], 1, "n(B₁∩A₂)/n(A₂)"], ["If A, B are independent, then P(Ā∩B̄) =", ["P(A)P(B)", "P(Ā)P(B̄)", "1−P(A)P(B)", "0"], 1, "Complements are independent too."], ["Two disjoint events with positive probabilities are:", ["Always independent", "Always dependent", "Exhaustive", "Equal"], 1, "If one occurs the other cannot."], ["If P(A|B) > P(A), then knowing B:", ["Decreases P(A)", "Increases P(A)", "Has no effect", "Makes A impossible"], 1, "Conditional greater than unconditional."]];</script><script src='assets/app.js'></script><script src='assets/fx.js'></script><script src='assets/katex/katex.min.js'></script><script src='assets/katex/auto-render.min.js'></script><script>(()=>{const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)],RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const r2=x=>Math.round(x*100)/100,r4=x=>Math.round(x*1e4)/1e4,sm=a=>a.reduce((x,y)=>x+y,0),nums=s=>s.split(/[, ]+/).map(Number).filter(isFinite),gcd=(a,b)=>b?gcd(b,a%b):a,fr=(n,d)=>{const g=gcd(n,d)||1;return d/g==1?''+n/g:n/g+'/'+d/g};
+const out=d=>Object.entries(d).map(([k,v])=>`<div>${k}<br><b>${v}</b></div>`).join('');
+const R=String.raw,c=a=>`<input class="cell" data-a="${a}" inputmode="decimal" placeholder="?">`,cs=a=>`<input class="cell wide" data-s="${a}" placeholder="e.g. 1,2,3">`;
+const tb=(h,rows)=>`<div style="overflow-x:auto"><table><tr>${h.map(x=>`<th>${x}</th>`).join('')}</tr>${rows.map(r=>`<tr>${r.map(x=>`<td>${x}</td>`).join('')}</tr>`).join('')}</table></div>`;
+const hero=fn=>{const cv=$('#h3');if(!cv)return;const g=cv.getContext('2d');let W,H;const rz=()=>{const r=cv.getBoundingClientRect(),d=devicePixelRatio||1;W=r.width;H=r.height;cv.width=W*d;cv.height=H*d;g.setTransform(d,0,0,d,0,0)};rz();addEventListener('resize',rz);const L=t=>{g.clearRect(0,0,W,H);fn(g,W,H,RM?900:t);if(!RM)requestAnimationFrame(L)};requestAnimationFrame(L)};
+const num=s=>{s=String(s).replace(/[−–]/g,'-').replace(',','.').replace('%','').trim();if(/^-?\d+(\.\d+)?\s*\/\s*\d+(\.\d+)?$/.test(s)){const[a,b]=s.split('/');return a/b}return Number(s)};
+const dec=a=>(String(a).split('.')[1]||'').length,setOf=s=>String(s).split(/[, ]+/).map(x=>x.trim()).filter(x=>x!==''&&!['none','∅','empty','{}'].includes(x)).sort().join(',');
+const mountEx=EXI=>{const exs=$('#exs');if(!exs)return;const upd=d=>{const S=$$('.st',d),sh=S.filter(s=>!s.hidden).length;$('.bar i',d).style.width=sh/S.length*100+'%';$('.pg',d).textContent='Step '+sh+' / '+S.length;$('.nx',d).disabled=sh==S.length};
+EXI.forEach((e,n)=>{const d=document.createElement('details');d.className='ix';d.innerHTML=`<summary>Ex ${n+1}. ${e.q}</summary><div class="stg">${e.st.map((s,i)=>`<div class="st" ${i?'hidden':''}>${s}${/class="cell/.test(s)?'<p class="ck"><button class="chk">Check ✔</button> <button class="shw">Show answer</button> <span class="fb"></span></p>':''}</div>`).join('')}</div><div class="bar"><i></i></div><p class="ctl"><button class="nx y">Next step ▶</button> <button class="all">Show all steps</button> <button class="rs">Restart</button> <small class="pg"></small></p>`;exs.appendChild(d);upd(d)});
+exs.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;const d=b.closest('details'),st=b.closest('.st');
+if(b.classList.contains('nx')){const h=$$('.st',d).find(s=>s.hidden);if(h)h.hidden=false;upd(d)}
+else if(b.classList.contains('all')){$$('.st',d).forEach(s=>s.hidden=false);upd(d)}
+else if(b.classList.contains('rs')){$$('.st',d).forEach((s,i)=>s.hidden=i>0);$$('.cell',d).forEach(i=>{i.value='';i.className='cell'+(i.dataset.s?' wide':'')});$$('.fb',d).forEach(f=>f.textContent='');$$('.ch',d).forEach(x=>x.classList.remove('ok','bad'));upd(d)}
+else if(b.classList.contains('chk')){const cs=$$('.cell',st);let ok=0;cs.forEach(i=>{let good;if(i.dataset.s!==undefined)good=i.value.trim()!==''&&setOf(i.value)==setOf(i.dataset.s);else{const a=num(i.dataset.a),t=String(i.dataset.a).includes('/')?6e-4:(dec(i.dataset.a)?.5*Math.pow(10,-dec(i.dataset.a))+1e-9:1e-9);good=i.value.trim()!==''&&Math.abs(num(i.value)-a)<=t}i.classList.toggle('ok',good);i.classList.toggle('bad',!good);if(good)ok++});$('.fb',st).textContent=ok==cs.length?'✔ All correct! Press Next step.':ok+' / '+cs.length+' correct. Fix the red cells or press Show answer.'}
+else if(b.classList.contains('shw')){$$('.cell',st).forEach(i=>{i.value=i.dataset.s!==undefined?i.dataset.s:i.dataset.a;i.classList.remove('bad');i.classList.add('ok')});$('.fb',st).textContent='Answers revealed.'}
+else if(b.classList.contains('ch')){const ok=b.dataset.ok=='1';$$('.ch',st).forEach(x=>x.classList.remove('ok','bad'));b.classList.add(ok?'ok':'bad');$('.fb',st).textContent=ok?'✔ Correct!':'✘ Not quite, try again.'}})};
+const mountQuiz=Q=>{const qz=$('#quiz');if(!qz)return;let sc=0,dn=0;qz.innerHTML=Q.map((q,i)=>`<div class="q" data-i="${i}"><b>Q${i+1}.</b> ${q[0]}${q[1].map((t,j)=>`<button data-j="${j}">${t}</button>`).join('')}<div class="ex"></div></div>`).join('')+'<p class="sc" id="qs"></p>';
+$$('.q',qz).forEach(d=>$$('[data-j]',d).forEach(b=>b.onclick=()=>{if(d.dataset.d)return;d.dataset.d=1;const q=Q[+d.dataset.i],ok=+b.dataset.j==q[2];dn++;if(ok)sc++;b.classList.add(ok?'c':'x');if(!ok)$$('[data-j]',d)[q[2]].classList.add('c');$('.ex',d).textContent=(ok?'✔ ':'✘ ')+q[3];$('#qs').textContent='Score: '+sc+' / '+Q.length+(dn==Q.length?(sc>=Q.length*.8?'  🏆':'  👍'):'')}))};
+const sph=(g,x,y,r,col,al)=>{const k=g.createRadialGradient(x-r*.35,y-r*.35,r*.1,x,y,r);k.addColorStop(0,`rgba(255,${col},${col/3|0},${al+.35})`);k.addColorStop(1,`rgba(160,60,0,${al})`);g.fillStyle=k;g.beginPath();g.arc(x,y,r,0,7);g.fill();g.strokeStyle='rgba(255,200,150,.6)';g.stroke()};
 
-<head>
-    <meta charset='utf-8'>
-    <meta name='viewport' content='width=device-width,initial-scale=1'>
-    <title>5. Conditional Probability & Independence</title>
-    <link rel='stylesheet' href='assets/style.css'>
-</head>
+hero((g,W,H,t)=>{const cx=W>700?W*.74:W*.5,cy=H*.5,r=Math.min(58,H*.27),d=r*.55,p=.5+.5*Math.sin(t/900);
+sph(g,cx-d,cy,r,150,.25);sph(g,cx+d,cy,r,200,.5+p*.2);g.save();g.beginPath();g.arc(cx+d,cy,r,0,7);g.clip();g.beginPath();g.arc(cx-d,cy,r,0,7);g.fillStyle=`rgba(255,255,255,${.45+p*.4})`;g.fill();g.restore();
+g.strokeStyle='#fff';g.lineWidth=2;g.beginPath();g.arc(cx+d,cy,r,0,7);g.stroke();g.lineWidth=1;g.fillStyle='#fff';g.font='italic 15px Cambria Math,Georgia,serif';g.textAlign='center';g.fillText('B (given)',cx+d+r*.35,cy-r-8);g.fillText('A',cx-d-r*.5,cy-r-8);g.fillText('P(A | B) = P(A∩B) / P(B)',cx,H-12)});
+/* table lab */
+const tl=$('#tbl');if(tl){const M=[[31,9,7],[110,30,49],[29,21,29],[6,0,18]],RL=['20–29 (A₁)','30–39 (A₂)','40–49 (A₃)','50+ (A₄)'],CL=['Daily (B₁)','Occasionally (B₂)','Not at all (B₃)'],rt=M.map(r=>sm(r)),ct=[0,1,2].map(j=>sm(M.map(r=>r[j]))),N=sm(rt);
+tl.innerHTML=`<h4>⚡ Table explorer</h4><div class="rw"><label>Age group A<select id="ra">${RL.map((x,i)=>`<option value="${i}" ${i==1?'selected':''}>${x}</option>`).join('')}</select></label><label>Smoking B<select id="cb">${CL.map((x,i)=>`<option value="${i}">${x}</option>`).join('')}</select></label><label>Question<select id="qq"><option value="a">P(A)</option><option value="b">P(B)</option><option value="i">P(A ∩ B)</option><option value="u">P(A ∪ B)</option><option value="ab" selected>P(A | B)</option><option value="ba">P(B | A)</option><option value="n">P(Aᶜ)</option></select></label></div><div style="overflow-x:auto"><table class="hl"></table></div><div class="out"></div>`;
+const u=()=>{const i=+$('#ra').value,j=+$('#cb').value,q=$('#qq').value,cl={},mk=(r,c,k)=>cl[r+','+c]=k;let num,den,f;
+if(q=='a'){mk(i,3,'hl');mk(4,3,'hl2');num=rt[i];den=N;f='P(A) = '+num+'/'+den}
+else if(q=='b'){mk(4,j,'hl');mk(4,3,'hl2');num=ct[j];den=N;f='P(B) = '+num+'/'+den}
+else if(q=='i'){mk(i,j,'hl');mk(4,3,'hl2');num=M[i][j];den=N;f='P(A∩B) = '+num+'/'+den}
+else if(q=='u'){for(let k=0;k<3;k++)mk(i,k,'hl');for(let k=0;k<4;k++)if(k!=i)mk(k,j,'hl');mk(4,3,'hl2');num=rt[i]+ct[j]-M[i][j];den=N;f='P(A∪B) = ('+rt[i]+' + '+ct[j]+' − '+M[i][j]+')/'+N}
+else if(q=='ab'){mk(i,j,'hl');mk(4,j,'hl2');num=M[i][j];den=ct[j];f='P(A|B) = n(A∩B)/n(B) = '+num+'/'+den}
+else if(q=='ba'){mk(i,j,'hl');mk(i,3,'hl2');num=M[i][j];den=rt[i];f='P(B|A) = n(A∩B)/n(A) = '+num+'/'+den}
+else{num=N-rt[i];den=N;mk(i,3,'hl2');f='P(Aᶜ) = 1 − '+rt[i]+'/'+N+' = '+num+'/'+den}
+const rows=M.map((r,a)=>`<tr><td><b>${RL[a]}</b></td>${r.map((v,b)=>`<td class="${cl[a+','+b]||''}">${v}</td>`).join('')}<td class="${cl[a+',3']||''}"><b>${rt[a]}</b></td></tr>`).join('');
+$('table',tl).innerHTML=`<tr><th></th>${CL.map(x=>`<th>${x}</th>`).join('')}<th>Total</th></tr>${rows}<tr><td><b>Total</b></td>${ct.map((v,b)=>`<td class="${cl['4,'+b]||''}"><b>${v}</b></td>`).join('')}<td class="${cl['4,3']||''}"><b>${N}</b></td></tr>`;
+$('.out',tl).innerHTML=out({Formula:f,'Fraction':fr(num,den),'Decimal':r4(num/den)})};$$('select',tl).forEach(s=>s.onchange=u);u()}
+/* independence lab */
+const il=$('#ind');if(il){il.innerHTML=`<h4>⚡ Independence checker</h4><div class="rw"><label>P(A)<input value="0.65"></label><label>P(B)<input value="0.32"></label><label>P(A∩B)<input value="0.13"></label></div><div class="out"></div><div id="ib"></div>`;const I=$$('input',il);
+const u=()=>{const[a,b,x]=I.map(i=>+i.value);if([a,b,x].some(v=>!(v>=0&&v<=1))||x>Math.min(a,b)||b==0||a==0){$('.out',il).innerHTML='<div>Need 0 ≤ values ≤ 1 and P(A∩B) ≤ min(P(A),P(B))</div>';$('#ib').innerHTML='';return}const ab=x/b,pr=a*b,ok=Math.abs(x-pr)<1e-9;
+$('.out',il).innerHTML=out({'P(A|B)':r4(ab),'P(A)':a,'P(A)·P(B)':r4(pr),'P(A∩B)':x,Verdict:ok?'✔ Independent':'✘ Dependent',Effect:ok?'B has no effect on A':ab>a?'knowing B increases P(A)':'knowing B decreases P(A)'});const mx=Math.max(pr,x)||1;
+$('#ib').innerHTML=`<div class="src">P(A)·P(B) = ${r4(pr)}</div><div class="bar"><i style="width:${pr/mx*100}%"></i></div><div class="src">P(A∩B) = ${x}</div><div class="bar"><i style="width:${x/mx*100}%"></i></div>`};I.forEach(i=>i.oninput=u);u()}
+/* 3 coin lab */
+const cl3=$('#c3');if(cl3){const S=[];for(const a of'HT')for(const b of'HT')for(const c of'HT')S.push(a+b+c);const A=o=>o[0]=='H',B=o=>(o.match(/H/g)||[]).length==2;
+cl3.innerHTML=`<h4>⚡ Three coins</h4><p><button data-k="a">A: head first</button> <button data-k="b">B: two heads</button> <button data-k="ab" class="y">A ∩ B</button></p><div class="chips"></div><div class="out"></div>`;let k='ab';
+const u=()=>{const f={a:A,b:B,ab:o=>A(o)&&B(o)}[k];$('.chips',cl3).innerHTML=S.map(o=>`<span class="chip ${f(o)?'sel':''}">${o}</span>`).join('');const nA=S.filter(A).length,nB=S.filter(B).length,nAB=S.filter(o=>A(o)&&B(o)).length;$('.out',cl3).innerHTML=out({'P(A)':fr(nA,8),'P(B)':fr(nB,8),'P(A∩B)':fr(nAB,8),'P(B|A) = n(A∩B)/n(A)':fr(nAB,nA),'Equals P(B)?':fr(nAB,nA)==fr(nB,8)?'Yes → independent':'No → dependent'})};
+$$('[data-k]',cl3).forEach(b=>b.onclick=()=>{k=b.dataset.k;$$('[data-k]',cl3).forEach(x=>x.classList.toggle('y',x==b));u()});u()}
+/* examples */
+const ch=(a,k)=>`<button class="ch" data-ok="${k?1:0}">${a}</button>`;
+const EXI=[
+{q:R`\(P(A)=0.3\), \(P(B)=0.25\) and \(P(A\cap B)=0.1\). Find \(P(A\mid B)\).`,st:[R`<p><b>Step 1.</b> Use \(P(A\mid B)=\dfrac{P(A\cap B)}{P(B)}=\dfrac{0.1}{0.25}\).</p><p>\(P(A\mid B)=\)${c(0.4)}</p>`]},
+{q:R`339 persons by age and smoking (table in the lab above; note the cell 30–39 / not at all is 49 so the totals 189 and 103 work). Find the probabilities.`,st:[
+R`<p><b>Step 1: aged 40–49.</b> \(P(A_3)=\dfrac{79}{339}\approx\)${c('79/339')} &nbsp; <b>Smokes occasionally:</b> \(P(B_2)=\dfrac{60}{339}\approx\)${c('60/339')}</p>`,
+R`<p><b>Step 2: 40–49 <u>and</u> occasionally.</b> \(P(A_3\cap B_2)=\dfrac{21}{339}\approx\)${c('21/339')}</p>`,
+R`<p><b>Step 3: 40–49 <u>or</u> occasionally.</b></p>\[P(A_3\cup B_2)=\frac{79}{339}+\frac{60}{339}-\frac{21}{339}\]<p>\(=\dfrac{118}{339}\approx\)${c('118/339')}</p>`,
+R`<p><b>Step 4: not 50 or older.</b> \(P(A_4^c)=1-\dfrac{24}{339}=\dfrac{315}{339}\approx\)${c('315/339')}</p>`,
+R`<p><b>Step 5: smokes daily given aged 30–39.</b> Restrict to the 189 persons aged 30–39.</p>\[P(B_1\mid A_2)=\frac{n(B_1\cap A_2)}{n(A_2)}\]<p>\(=\dfrac{110}{189}\approx\)${c('110/189')}</p>`,
+R`<p><b>Step 6: aged 20–29 given non-smoker.</b> \(P(A_1\mid B_3)=\dfrac{7}{103}\approx\)${c('7/103')}</p>`]},
+{q:R`\(P(A)=0.3\), \(P(B)=0.4\), \(P(A\cap B)=0.15\). Find \(P(A\mid B)\), \(P(B\mid A)\) and \(P(A\mid B^c)\).`,st:[
+R`<p><b>Step 1.</b> \(P(A\mid B)=\dfrac{0.15}{0.4}=\)${c(0.375)} Compare with \(P(A)=0.3\): is it larger or smaller?</p>${ch('Larger: B increases A',1)} ${ch('Smaller',0)}<p class="fb"></p>`,
+R`<p><b>Step 2.</b> \(P(B\mid A)=\dfrac{0.15}{0.3}=\)${c(0.5)} <span class="src">(the printed text shows 6.5, a typo)</span></p>`,
+R`<p><b>Step 3.</b> \(P(A\mid B^c)=\dfrac{P(A)-P(A\cap B)}{1-P(B)}=\dfrac{0.3-0.15}{0.6}\)</p><p>\(=\)${c(0.25)} <span class="src">(the printed solution shows 0.4167, but 0.15/0.6 = 0.25)</span></p>`]},
+{q:R`A and B are independent with \(P(A)=0.17\), \(P(B)=0.3\). Find \(P(A\cap B)\), \(P(A\mid B)\), \(P(B\mid A)\), \(P(A\cup B)\), \(P(A\cap B^c)\).`,st:[
+R`<p><b>Step 1.</b> Independent: \(P(A\cap B)=0.17\times0.3=\)${c(0.051)}</p>`,
+R`<p><b>Step 2.</b> Independent means conditioning changes nothing: \(P(A\mid B)=\)${c(0.17)} &nbsp; \(P(B\mid A)=\)${c(0.3)}</p>`,
+R`<p><b>Step 3.</b> \(P(A\cup B)=0.17+0.3-0.051=\)${c(0.419)}</p>`,
+R`<p><b>Step 4.</b> \(P(A\cap B^c)=P(A)-P(A\cap B)=0.17-0.051=\)${c(0.119)}</p>`]},
+{q:R`\(P(A)=0.65\), \(P(B)=0.32\), \(P(A\cap B)=0.13\). Decide whether A and B are independent.`,st:[
+R`<p><b>Step 1.</b> Test condition (i): \(P(A\mid B)=\dfrac{0.13}{0.32}\approx\)${c('0.406')}</p>`,
+R`<p><b>Step 2.</b> Compare with \(P(A)=0.65\). Are they equal?</p>${ch('Independent',0)} ${ch('Dependent (not independent)',1)}<p class="fb"></p><p class="src">Check with (iii): \(0.65\times0.32=0.208\neq0.13\).</p>`]},
+{q:R`A fair coin is tossed 3 times. A = heads on the first toss, B = two heads in total. Are A and B independent?`,st:[
+R`<p><b>Step 1.</b> \(A=\{HHH,HHT,HTH,HTT\}\), so \(P(A)=\dfrac{4}{8}=\)${c(0.5)}. \(B=\{HHT,HTH,THH\}\), so \(P(B)=\dfrac{3}{8}=\)${c(0.375)}</p>`,
+R`<p><b>Step 2.</b> \(A\cap B=\{HHT,HTH\}\). \(P(B\mid A)=\dfrac{n(A\cap B)}{n(A)}=\dfrac{2}{4}=\)${c(0.5)}</p>`,
+R`<p><b>Step 3.</b> \(P(B\mid A)=0.5\neq P(B)=0.375\). So A and B are:</p>${ch('Independent',0)} ${ch('Dependent',1)}<p class="fb"></p>`]},
+{q:R`A coin is flipped and a die is rolled. Find \(P(\text{head and 5})\).`,st:[R`<p><b>Step 1.</b> The coin and the die do not affect each other, so they are independent: \(P(A\cap B)=P(A)\cdot P(B)=\dfrac{1}{2}\times\dfrac{1}{6}\)</p><p>\(=\)${c('1/12')}</p>`]},
+{q:R`Two men shoot a target independently: \(P(A\text{ hits})=\dfrac{1}{3}\), \(P(B\text{ hits})=\dfrac{1}{5}\). Find: A misses, both hit, at least one hits, none hits.`,st:[
+R`<p><b>Step 1.</b> \(P(\bar{A})=1-\dfrac{1}{3}=\)${c('2/3')} &nbsp; \(P(\bar{B})=1-\dfrac{1}{5}=\dfrac{4}{5}\)</p>`,
+R`<p><b>Step 2: both hit.</b> \(P(A\cap B)=\dfrac{1}{3}\cdot\dfrac{1}{5}=\)${c('1/15')}</p>`,
+R`<p><b>Step 3: at least one.</b></p>\[P(A\cup B)=\frac{1}{3}+\frac{1}{5}-\frac{1}{15}=\frac{5+3-1}{15}\]<p>\(=\)${c('7/15')}</p>`,
+R`<p><b>Step 4: none.</b> Complements of independent events are independent: \(P(\bar{A}\cap\bar{B})=\dfrac{2}{3}\cdot\dfrac{4}{5}=\)${c('8/15')}</p>`]}];
+mountEx(EXI);
 
-<body data-p='05'><canvas id='bg'></canvas>
-    <div id='sp'></div>
-    <header><b>📊 Stats Lab</b>
-        <nav><a href='index.html' class=''>Home</a><a href='01_Measures_of_Center.html' class=''>1</a><a
-                href='02_Measures_of_Dispersion.html' class=''>2</a><a href='03_Probability_Concepts.html'
-                class=''>3</a><a href='04_Probability_Rules.html' class=''>4</a><a
-                href='05_Conditional_Probability_Independence.html' class='on'>5</a><a href='06_Counting_Rules.html'
-                class=''>6</a><a href='07_Discrete_Random_Variables.html' class=''>7</a><a
-                href='08_Binomial_Distribution.html' class=''>8</a><a href='09_Question_Bank.html' class=''>Bank</a>
-        </nav><button id='tr' class='y'>عربي — الشرح</button>
-    </header>
-    <main>
-        <section class='hero'><canvas id='hv'></canvas>
-            <div class='txt'>
-                <div class='big'>05</div>
-                <h1>5. Conditional Probability & Independence</h1>
-                <div class='ar'>الاحتمال الشرطي والاستقلال</div>
-            </div>
-        </section>
-        <div class='toc'><a href='#s0'>Conditional probab…</a><a href='#s1'>Multiplication rules</a><a href='#s2'>Does
-                knowing B cha…</a><a href='#s3'>Independent events</a><a href='#s4'>Complements of ind…</a><a
-                href='#fm'>Formulas</a><a href='#ex'>Examples</a><a href='#tool'>Try it</a></div>
-        <p class='src'>File 5 · 5_Conditional_probability_and_Independence · <button id='openall'>Open / close all
-                examples</button> · keys: ← → chapters, A = Arabic</p>
-        <h2 id='s0'>Conditional probability</h2>
-        <p>The probability that a particular event occurs <b>given that</b> another event has occurred. P(A|B) =
-            probability of A given that B has occurred; P(B|A) = probability of B given that A has occurred.<br>P(A|B) =
-            P(A∩B)/P(B), with P(B) ≠ 0. For counts: P(A|B) = n(A∩B)/n(B).</p>
-        <div class='ar'>الاحتمال الشرطي هو احتمال وقوع حدث بشرط وقوع حدث آخر: P(A|B)=P(A∩B)/P(B) بشرط P(B)≠0، وبالأعداد
-            n(A∩B)/n(B).</div>
-        <h2 id='s1'>Multiplication rules</h2>
-        <p>P(A∩B) = P(A|B)·P(B) and P(A∩B) = P(B|A)·P(A).</p>
-        <div class='ar'>قاعدتا الضرب لإيجاد احتمال التقاطع.</div>
-        <h2 id='s2'>Does knowing B change A?</h2>
-        <p>
-        <ol>
-            <li>P(A|B) &gt; P(A): knowing B increases the probability of A.</li>
-            <li>P(A|B) &lt; P(A): knowing B decreases the probability of A.</li>
-            <li>P(A|B) = P(A): knowing B has no effect → A is independent of B.</li>
-        </ol>
-        </p>
-        <div class='ar'>ثلاث حالات: وقوع B يزيد احتمال A، أو يقلله، أو لا يؤثر (استقلال).</div>
-        <h2 id='s3'>Independent events</h2>
-        <p>A and B are independent if <b>one</b> of these holds: (i) P(A|B) = P(A); (ii) P(B|A) = P(B); (iii) P(A∩B) =
-            P(A)·P(B). To test, check P(B|A) = P(B)? or P(A∩B) = P(A)P(B)?</p>
-        <div class='ar'>الحدثان مستقلان إذا تحقق أحد الشروط: P(A|B)=P(A) أو P(B|A)=P(B) أو P(A∩B)=P(A)P(B).</div>
-        <h2 id='s4'>Complements of independent events</h2>
-        <p>If A and B are independent then so are: Ā and B̄ → P(Ā∩B̄) = P(Ā)P(B̄); Ā and B → P(Ā∩B) = P(Ā)P(B); A and B̄
-            → P(A∩B̄) = P(A)P(B̄).</p>
-        <div class='ar'>إذا كان A و B مستقلين فمتمماتهما مستقلة أيضاً بكل الأشكال.</div>
-        <h2 id='fm'>Formulas</h2>
-        <div class='f'>
-            <code>P(A|B) = P(A∩B) / P(B)</code><code>P(A|B) = n(A∩B) / n(B)</code><code>P(A∩B) = P(A|B)·P(B) = P(B|A)·P(A)</code><code>Independent ⇔ P(A∩B) = P(A)·P(B)</code><code>P(A|Bᶜ) = [P(A) − P(A∩B)] / [1 − P(B)]</code>
-        </div>
-        <h2 id='ex'>Examples with full solutions (8)</h2>
-        <p class='src'>Tap each question to reveal the solution.</p>
-        <details>
-            <summary>Ex 1. P(A)=0.3, P(B)=0.25, P(A∩B)=0.1. Find P(A|B)</summary>
-            <p>P(A|B) = 0.1/0.25 = <b>0.4</b>.</p>
-        </details>
-        <details>
-            <summary>Ex 2. 339 persons by age (A₁ 20–29, A₂ 30–39, A₃ 40–49, A₄ 50+) and smoking (B₁ daily, B₂
-                occasionally, B₃ not at all). Row A₁: 31, 9, 7 (47). A₂: 110, 30, 49 (189). A₃: 29, 21, 29 (79). A₄: 6,
-                0, 18 (24). Totals 176, 60, 103 (339). Find: (1) aged 40–49 (2) smokes occasionally (3) 40–49 and
-                occasionally (4) 40–49 or occasionally (5) not 50 or older (6) smokes daily given 30–39 (7) aged 20–29
-                given non-smoker</summary>
-            <p>1) P(A₃) = 79/339.<br>2) P(B₂) = 60/339.<br>3) P(A₃∩B₂) = 21/339.<br>4) P(A₃∪B₂) = 79/339 + 60/339 −
-                21/339 = 118/339.<br>5) P(A₄ᶜ) = 1 − 24/339 = 315/339.<br>6) P(B₁|A₂) = n(B₁∩A₂)/n(A₂) = 110/189.<br>7)
-                P(A₁|B₃) = 7/103.<br><i>Note: the printed table shows 19 in cell A₂,B₃, but row/column totals (189 and
-                    103) require 49.</i></p>
-        </details>
-        <details>
-            <summary>Ex 3. P(A)=0.3, P(B)=0.4, P(A∩B)=0.15. Find P(A|B), P(B|A), P(A|Bᶜ)</summary>
-            <p>P(A|B) = 0.15/0.4 = 0.375 &gt; P(A)=0.3.<br>P(B|A) = 0.15/0.3 = 0.5 &gt; P(B)=0.4 (the printed text shows
-                6.5, a typo).<br>P(A|Bᶜ) = [0.3 − 0.15]/[1 − 0.4] = 0.15/0.6 = 0.4167.</p>
-        </details>
-        <details>
-            <summary>Ex 4. A, B independent with P(A)=0.17, P(B)=0.3. Find P(A∩B), P(A|B), P(B|A), P(A∪B), P(A∩Bᶜ)
-            </summary>
-            <p>1) 0.17×0.3 = 0.051.<br>2) P(A|B) = P(A) = 0.17.<br>3) P(B|A) = P(B) = 0.3.<br>4) 0.17 + 0.3 − 0.051 =
-                0.419.<br>5) P(A) − P(A∩B) = 0.17 − 0.051 = 0.119.</p>
-        </details>
-        <details>
-            <summary>Ex 5. P(A)=0.65, P(B)=0.32, P(A∩B)=0.13. Are A and B independent?</summary>
-            <p>P(A|B) = 0.13/0.32 = 0.406 ≠ P(A)=0.65 → <b>not independent (dependent)</b>. (Check: 0.65×0.32 = 0.208 ≠
-                0.13.)</p>
-        </details>
-        <details>
-            <summary>Ex 6. A fair coin is tossed 3 times. A = heads on first toss, B = two heads in total. Independent?
-            </summary>
-            <p>A = {HHH,HHT,HTH,HTT}, P(A)=4/8=1/2. B = {HHT,HTH,THH}, P(B)=3/8. A∩B = {HHT,HTH}.<br>P(B|A) =
-                n(A∩B)/n(A) = 2/4 = 1/2 ≠ P(B)=3/8 → <b>dependent</b>.</p>
-        </details>
-        <details>
-            <summary>Ex 7. A coin is flipped and a die is rolled. P(head and 5)?</summary>
-            <p>A = head, B = 5; they are independent. P(A∩B) = 1/2 × 1/6 = <b>1/12</b>.</p>
-        </details>
-        <details>
-            <summary>Ex 8. Two men shoot a target independently: P(A hits)=1/3, P(B hits)=1/5. Find: A misses; both hit;
-                at least one hits; none hits</summary>
-            <p>1) P(Ā) = 1 − 1/3 = 2/3.<br>2) P(A∩B) = 1/3 × 1/5 = 1/15.<br>3) P(A∪B) = 1/3 + 1/5 − 1/15 = (5+3−1)/15 =
-                7/15.<br>4) P(Ā∩B̄) = 2/3 × 4/5 = 8/15.</p>
-        </details>
-        <div class='w' id='tool' data-w='ev'></div>
-        <div class='tip'><b>★ Key insight</b><br>Disjoint ≠ independent! If A and B are disjoint with positive
-            probabilities, knowing A occurred means B cannot occur, so they are dependent. Independence is about P(A∩B)
-            = P(A)P(B); disjointness is about P(A∩B) = 0.<div class='ar'>المتنافيان ليسا مستقلين! إذا كان احتمالاهما
-                موجباً فهما معتمدان لأن وقوع أحدهما يمنع الآخر. الاستقلال: P(A∩B)=P(A)P(B)، والتنافي: P(A∩B)=0.</div>
-        </div>
-        <div class='tip'><b>🔗 Connection to the next chapter</b><br>Many probabilities are ratios of counts
-            (n(A)/n(S)). Counting rules give us n quickly, without listing every outcome.<div class='ar'>كثير من
-                الاحتمالات نسبة عدّ n(A)/n(S)، وقواعد العدّ تعطينا n بسرعة بدون سرد كل النتائج.</div>
-        </div>
-        <p><label><input type='checkbox' id='done' data-k='5' style='width:auto'> Mark this chapter as completed</label>
-        </p>
-        <div class='pn'><a class='btn' href='04_Probability_Rules.html'>← Relations Between Events & Probability
-                Rules</a><a class='btn y' href='06_Counting_Rules.html'>Counting Rules →</a></div>
-    </main>
-    <script src='assets/app.js'></script>
-    <script src='assets/fx.js'></script>
-</body>
-
-</html>
+mountQuiz(window.__Q);
+if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false});
+})();</script></body></html>

@@ -1,151 +1,107 @@
-<!DOCTYPE html>
-<html lang='en'>
+<!DOCTYPE html><html lang='en'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>4. Relations Between Events & Probability Rules</title><link rel='stylesheet' href='assets/style.css'><link rel='stylesheet' href='assets/katex/katex.min.css'><style>input[type=range]{accent-color:#ff8c1a;padding:0}.cell{width:84px;display:inline-block;margin:0;padding:3px 6px;text-align:center;font-family:var(--mf);font-size:16px}.cell.wide{width:170px}.cell.ok{border-color:#4ade80;background:#0f2a18}.cell.bad{border-color:#f87171;background:#2a0f0f}
+.st{animation:pop .5s ease;padding:6px 0;border-bottom:1px dashed #3a1d00}.st:last-child{border:0}@keyframes pop{from{opacity:0;transform:perspective(600px) translateY(14px) rotateX(-14deg)}to{opacity:1;transform:none}}
+.ix .ctl{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:10px 0 0}.ix .bar{margin-top:10px}.ix .st p{font-family:inherit;font-size:16px}.ix .fb{color:var(--y);font-size:14px}.ix button.ch.ok{background:#14532d;border-color:#4ade80}.ix button.ch.bad{background:#7f1d1d;border-color:#f87171}.ix button:disabled{opacity:.4;cursor:default}.ix table{margin:6px 0}.ix td,.ix th{font-size:16px}
+.chips .chip{cursor:pointer;user-select:none}.chip.sel{background:var(--y);color:#000;border-color:var(--y);transform:translateY(-4px) scale(1.08);box-shadow:0 8px 18px rgba(255,140,26,.5)}.chip.sel2{background:#fff;color:#000;border-color:#fff}.chip.both{background:linear-gradient(135deg,var(--y),#fff);color:#000}
+.pbar{display:flex;height:64px;border-radius:12px;overflow:hidden;box-shadow:0 10px 24px rgba(0,0,0,.6),inset 0 2px 0 rgba(255,255,255,.2);margin:10px 0;transform:perspective(700px) rotateX(14deg)}.pbar i{display:flex;align-items:center;justify-content:center;font:600 13px var(--mf);font-style:normal;color:#000;transition:width .35s;overflow:hidden;white-space:nowrap;border-right:1px solid rgba(0,0,0,.4)}
+.pbar .a1{background:#ff8c1a}.pbar .ab{background:#fff}.pbar .b1{background:#ffc999}.pbar .no{background:#2a2a2a;color:#aaa}
+.hl td.hl{background:var(--y)!important;color:#000;font-weight:700}.hl td.hl2{background:#fff!important;color:#000;font-weight:700}
+.lab2 select{margin-bottom:8px}.rw{display:flex;gap:8px;flex-wrap:wrap}.rw>*{flex:1;min-width:120px}</style></head><body data-p='04'><canvas id='bg'></canvas><div id='sp'></div><header><b>📊 Stats Lab</b><nav><a href='index.html' class=''>Home</a><a href='01_Measures_of_Center.html' class=''>1</a><a href='02_Measures_of_Dispersion.html' class=''>2</a><a href='03_Probability_Concepts.html' class=''>3</a><a href='04_Probability_Rules.html' class='on'>4</a><a href='05_Conditional_Probability_Independence.html' class=''>5</a><a href='06_Counting_Rules.html' class=''>6</a><a href='07_Discrete_Random_Variables.html' class=''>7</a><a href='08_Binomial_Distribution.html' class=''>8</a><a href='09_Question_Bank.html' class=''>Bank</a></nav><button id='tr' class='y'>عربي — الشرح</button></header><main><section class='hero'><canvas id='h3' class='h3'></canvas><div class='txt'><div class='big'>04</div><h1>4. Relations Between Events & Probability Rules</h1><div class='ar'>العلاقات بين الأحداث وقوانين الاحتمال</div></div></section><div class='toc'><a href='#s1'>Relations</a><a href='#s2'>Set explorer</a><a href='#s3'>Rules</a><a href='#s4'>Probability bar</a><a href='#s5'>Disjoint vs exhaustive</a><a href='#ex'>Examples</a><a href='#qz'>Quiz</a></div><p class='src'>File 4 · 4_Probability_2 · <button id='openall'>Open / close all examples</button> · keys: ← → chapters, A = Arabic</p>
+<h2 id='s1'>Relations between events</h2>
+<p>Think of each event as a region of the sample space S.</p>
+<div class='props'>
+<div class='p tilt'><b>1. Complement</b> \(\bar{A}\) or \(A^c\)\[\bar{A}=S\setminus A\]All elements in S but not in A: “A does not occur”.</div>
+<div class='p tilt'><b>2. Union</b>\[A\cup B\]All elements in A <i>or</i> in B or in both: “at least one occurs”.</div>
+<div class='p tilt'><b>3. Intersection</b>\[A\cap B\]All elements in both A <i>and</i> B: “both occur together”.</div>
+<div class='p tilt'><b>4. Difference</b>\[A-B\]Elements in A but not in B: “A occurs and B does not”.</div>
+<div class='p tilt'><b>5. Disjoint</b> (mutually exclusive)\[A\cap B=\varnothing\]No common elements: cannot occur together.</div>
+<div class='p tilt'><b>6. Exhaustive</b>\[A\cup B=S\]Together they cover the whole sample space.</div>
+<div class='p tilt'><b>7. De Morgan</b>\[\overline{A\cap B}=\bar{A}\cup\bar{B}\]\[\overline{A\cup B}=\bar{A}\cap\bar{B}\]</div>
+<div class='p tilt'><b>8. Distributive</b>\[A\cap(B\cup C)=(A\cap B)\cup(A\cap C)\]\[A\cup(B\cap C)=(A\cup B)\cap(A\cup C)\]</div></div><div class='ar'>المتمم: كل ما في S وليس في A. الاتحاد: أو. التقاطع: و (معاً). الفرق: A ولا B. المتنافيان: لا يقعان معاً (A∩B=∅). الشاملان: A∪B=S. دي مورغان: متمم التقاطع = اتحاد المتممين، ومتمم الاتحاد = تقاطع المتممين.</div>
+<h2 id='s2'>Lab: set explorer on a die</h2>
+<p>The events of the file: \(E_1=\{3\}\), \(E_2=\{3,4,5\}\), \(E_3=\{1,2,6\}\), \(E_4=\{1,2,4,5\}\), \(E_5=\{1,2,3,4\}\), \(E_6=\{2,4,6\}\). Choose two events and an operation; the result lights up on the die faces.</p>
+<div class='w lab2' id='dset'></div>
+<h2 id='s3'>General probability rules</h2>
+<ol><li>\(0\le P(A)\le 1\)</li><li>\(P(S)=1,\quad P(\varnothing)=0\)</li><li>\(P(\bar{A})=1-P(A)\)</li><li>\(P(A\cup B)=P(A)+P(B)-P(A\cap B)\)</li><li>\(P(A-B)=P(A\cap\bar{B})=P(A)-P(A\cap B)\)<br>\(P(B-A)=P(B\cap\bar{A})=P(B)-P(A\cap B)\)<br>\(P(\bar{A}\cap\bar{B})=1-P(A\cup B)\)</li></ol>
+<div class='tip'><b>Why subtract \(P(A\cap B)\)?</b> The overlap is counted twice when you add \(P(A)+P(B)\), so we remove it once.</div><div class='ar'>الاتحاد: P(A)+P(B)−P(A∩B) لأن التقاطع يُعدّ مرتين. الفرق: P(A)−P(A∩B). ولا هذا ولا ذاك: 1−P(A∪B).</div>
+<h2 id='s4'>Lab: the probability bar (3D)</h2>
+<p>The whole bar is \(P(S)=1\). Set \(P(A)\), \(P(B)\) and \(P(A\cap B)\); the bar splits into four regions and every rule is computed live.</p>
+<div class='w lab2' id='pbl'></div>
+<h2 id='s5'>Disjoint or exhaustive?</h2>
+<div class='props'><div class='p tilt'><b>Disjoint</b>\[P(A\cap B)=0\ \Rightarrow\ P(A\cup B)=P(A)+P(B)\]</div><div class='p tilt'><b>Exhaustive</b>\[A\cup B=S\ \Rightarrow\ P(A\cup B)=1\]To test it, compute \(P(A)+P(B)-P(A\cap B)\) and compare with 1.</div></div><h2 id='ex'>Formula sheet and interactive solved examples</h2><div class='f'><code data-t='P(\bar{A})=1-P(A)'>\(P(\bar{A})=1-P(A)\)</code><code data-t='P(A\cup B)=P(A)+P(B)-P(A\cap B)'>\(P(A\cup B)=P(A)+P(B)-P(A\cap B)\)</code><code data-t='P(A-B)=P(A)-P(A\cap B)'>\(P(A-B)=P(A)-P(A\cap B)\)</code><code data-t='P(\bar{A}\cap\bar{B})=1-P(A\cup B)'>\(P(\bar{A}\cap\bar{B})=1-P(A\cup B)\)</code><code data-t='\text{Disjoint: }P(A\cup B)=P(A)+P(B)'>\(\text{Disjoint: }P(A\cup B)=P(A)+P(B)\)</code><code data-t='\text{Exhaustive: }P(A\cup B)=1'>\(\text{Exhaustive: }P(A\cup B)=1\)</code></div><p class='src'>Solve each example step by step: fill the cells, press <b>Check</b>, then <b>Next step</b>. Stuck? Press <b>Show answer</b>.</p><div id='exs'></div><h2 id='qz'>Check yourself</h2><div class='quiz' id='quiz'></div><div class='tip'><b>★ Key insight</b><br>Draw a Venn diagram first. Union = sum minus overlap; difference = A minus overlap; “neither” = 1 minus union. Correction found in your file: “exactly one” = 0.51 (not 0.45), and 1 − 0.75 = 0.25 (a typo wrote 0.075).<div class='ar'>ارسم مخطط فن أولاً. تصحيح في ملفك: (حدث واحد بالضبط) = 0.51 وليس 0.45، و 1−0.75=0.25.</div></div><div class='tip'><b>🔗 Connection to the next chapter</b><br>P(A∩B) is the key quantity in every rule above. Next: how knowing that B happened changes the probability of A, and when it does not (independence).<div class='ar'>التقاطع P(A∩B) أساس كل القوانين. التالي: كيف يغيّر وقوع B احتمال A، ومتى لا يغيّره (الاستقلال).</div></div><p><label><input type='checkbox' id='done' data-k='4' style='width:auto'> Mark this chapter as completed</label></p><div class='pn'><a class='btn' href='03_Probability_Concepts.html'>← Probability Concepts</a><a class='btn y' href='05_Conditional_Probability_Independence.html'>Conditional Probability & Independence →</a></div></main><script>window.__Q=[["P(A)=0.2, P(B)=0.7, P(A∩B)=0.15. P(A∪B) =", ["0.9", "0.75", "0.85", "0.55"], 1, "0.2 + 0.7 − 0.15"], ["P(A)=2/3, P(A−B)=5/12. P(A∩B) =", ["1/4", "1/3", "5/12", "1/2"], 0, "2/3 − 5/12 = 3/12"], ["A, B disjoint, P(A)=0.7, P(B)=0.1. P(A∪B) =", ["0.07", "0.8", "0.6", "0.1"], 1, "No overlap, so add."], ["P(rain)=.5, P(lightning)=.4, P(both)=.2. P(neither) =", ["0.3", "0.5", "0.7", "0.2"], 0, "1 − 0.7"], ["Three-event Venn (A only .13, B only .10, C only .28). P(exactly one) =", ["0.45", "0.51", "0.63", "0.20"], 1, "0.13 + 0.10 + 0.28"], ["(A∪B)ᶜ equals:", ["Aᶜ∪Bᶜ", "Aᶜ∩Bᶜ", "A∩B", "Aᶜ−B"], 1, "De Morgan."], ["P(A)=9/12, P(B)=3/4, P(A∩B)=1/2. A and B are:", ["Disjoint", "Exhaustive", "Independent", "Impossible"], 1, "P(A∪B) = 1"], ["P(A)=0.4, P(B)=0.35, P(A∪B)=0.5. P(A∩B) =", ["0.25", "0.15", "0.75", "0.14"], 0, "0.75 − 0.5"], ["Die: E₂ = {3,4,5}, E₅ = {1,2,3,4}. E₂ − E₅ =", ["{5}", "{3,4}", "{1,2}", "{4,5}"], 0, "In E₂ but not in E₅."], ["Two events with A∩B = ∅ are called:", ["Exhaustive", "Disjoint", "Independent", "Complements"], 1, "Mutually exclusive = disjoint."]];</script><script src='assets/app.js'></script><script src='assets/fx.js'></script><script src='assets/katex/katex.min.js'></script><script src='assets/katex/auto-render.min.js'></script><script>(()=>{const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)],RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const r2=x=>Math.round(x*100)/100,r4=x=>Math.round(x*1e4)/1e4,sm=a=>a.reduce((x,y)=>x+y,0),nums=s=>s.split(/[, ]+/).map(Number).filter(isFinite),gcd=(a,b)=>b?gcd(b,a%b):a,fr=(n,d)=>{const g=gcd(n,d)||1;return d/g==1?''+n/g:n/g+'/'+d/g};
+const out=d=>Object.entries(d).map(([k,v])=>`<div>${k}<br><b>${v}</b></div>`).join('');
+const R=String.raw,c=a=>`<input class="cell" data-a="${a}" inputmode="decimal" placeholder="?">`,cs=a=>`<input class="cell wide" data-s="${a}" placeholder="e.g. 1,2,3">`;
+const tb=(h,rows)=>`<div style="overflow-x:auto"><table><tr>${h.map(x=>`<th>${x}</th>`).join('')}</tr>${rows.map(r=>`<tr>${r.map(x=>`<td>${x}</td>`).join('')}</tr>`).join('')}</table></div>`;
+const hero=fn=>{const cv=$('#h3');if(!cv)return;const g=cv.getContext('2d');let W,H;const rz=()=>{const r=cv.getBoundingClientRect(),d=devicePixelRatio||1;W=r.width;H=r.height;cv.width=W*d;cv.height=H*d;g.setTransform(d,0,0,d,0,0)};rz();addEventListener('resize',rz);const L=t=>{g.clearRect(0,0,W,H);fn(g,W,H,RM?900:t);if(!RM)requestAnimationFrame(L)};requestAnimationFrame(L)};
+const num=s=>{s=String(s).replace(/[−–]/g,'-').replace(',','.').replace('%','').trim();if(/^-?\d+(\.\d+)?\s*\/\s*\d+(\.\d+)?$/.test(s)){const[a,b]=s.split('/');return a/b}return Number(s)};
+const dec=a=>(String(a).split('.')[1]||'').length,setOf=s=>String(s).split(/[, ]+/).map(x=>x.trim()).filter(x=>x!==''&&!['none','∅','empty','{}'].includes(x)).sort().join(',');
+const mountEx=EXI=>{const exs=$('#exs');if(!exs)return;const upd=d=>{const S=$$('.st',d),sh=S.filter(s=>!s.hidden).length;$('.bar i',d).style.width=sh/S.length*100+'%';$('.pg',d).textContent='Step '+sh+' / '+S.length;$('.nx',d).disabled=sh==S.length};
+EXI.forEach((e,n)=>{const d=document.createElement('details');d.className='ix';d.innerHTML=`<summary>Ex ${n+1}. ${e.q}</summary><div class="stg">${e.st.map((s,i)=>`<div class="st" ${i?'hidden':''}>${s}${/class="cell/.test(s)?'<p class="ck"><button class="chk">Check ✔</button> <button class="shw">Show answer</button> <span class="fb"></span></p>':''}</div>`).join('')}</div><div class="bar"><i></i></div><p class="ctl"><button class="nx y">Next step ▶</button> <button class="all">Show all steps</button> <button class="rs">Restart</button> <small class="pg"></small></p>`;exs.appendChild(d);upd(d)});
+exs.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;const d=b.closest('details'),st=b.closest('.st');
+if(b.classList.contains('nx')){const h=$$('.st',d).find(s=>s.hidden);if(h)h.hidden=false;upd(d)}
+else if(b.classList.contains('all')){$$('.st',d).forEach(s=>s.hidden=false);upd(d)}
+else if(b.classList.contains('rs')){$$('.st',d).forEach((s,i)=>s.hidden=i>0);$$('.cell',d).forEach(i=>{i.value='';i.className='cell'+(i.dataset.s?' wide':'')});$$('.fb',d).forEach(f=>f.textContent='');$$('.ch',d).forEach(x=>x.classList.remove('ok','bad'));upd(d)}
+else if(b.classList.contains('chk')){const cs=$$('.cell',st);let ok=0;cs.forEach(i=>{let good;if(i.dataset.s!==undefined)good=i.value.trim()!==''&&setOf(i.value)==setOf(i.dataset.s);else{const a=num(i.dataset.a),t=String(i.dataset.a).includes('/')?6e-4:(dec(i.dataset.a)?.5*Math.pow(10,-dec(i.dataset.a))+1e-9:1e-9);good=i.value.trim()!==''&&Math.abs(num(i.value)-a)<=t}i.classList.toggle('ok',good);i.classList.toggle('bad',!good);if(good)ok++});$('.fb',st).textContent=ok==cs.length?'✔ All correct! Press Next step.':ok+' / '+cs.length+' correct. Fix the red cells or press Show answer.'}
+else if(b.classList.contains('shw')){$$('.cell',st).forEach(i=>{i.value=i.dataset.s!==undefined?i.dataset.s:i.dataset.a;i.classList.remove('bad');i.classList.add('ok')});$('.fb',st).textContent='Answers revealed.'}
+else if(b.classList.contains('ch')){const ok=b.dataset.ok=='1';$$('.ch',st).forEach(x=>x.classList.remove('ok','bad'));b.classList.add(ok?'ok':'bad');$('.fb',st).textContent=ok?'✔ Correct!':'✘ Not quite, try again.'}})};
+const mountQuiz=Q=>{const qz=$('#quiz');if(!qz)return;let sc=0,dn=0;qz.innerHTML=Q.map((q,i)=>`<div class="q" data-i="${i}"><b>Q${i+1}.</b> ${q[0]}${q[1].map((t,j)=>`<button data-j="${j}">${t}</button>`).join('')}<div class="ex"></div></div>`).join('')+'<p class="sc" id="qs"></p>';
+$$('.q',qz).forEach(d=>$$('[data-j]',d).forEach(b=>b.onclick=()=>{if(d.dataset.d)return;d.dataset.d=1;const q=Q[+d.dataset.i],ok=+b.dataset.j==q[2];dn++;if(ok)sc++;b.classList.add(ok?'c':'x');if(!ok)$$('[data-j]',d)[q[2]].classList.add('c');$('.ex',d).textContent=(ok?'✔ ':'✘ ')+q[3];$('#qs').textContent='Score: '+sc+' / '+Q.length+(dn==Q.length?(sc>=Q.length*.8?'  🏆':'  👍'):'')}))};
+const sph=(g,x,y,r,col,al)=>{const k=g.createRadialGradient(x-r*.35,y-r*.35,r*.1,x,y,r);k.addColorStop(0,`rgba(255,${col},${col/3|0},${al+.35})`);k.addColorStop(1,`rgba(160,60,0,${al})`);g.fillStyle=k;g.beginPath();g.arc(x,y,r,0,7);g.fill();g.strokeStyle='rgba(255,200,150,.6)';g.stroke()};
 
-<head>
-    <meta charset='utf-8'>
-    <meta name='viewport' content='width=device-width,initial-scale=1'>
-    <title>4. Relations Between Events & Probability Rules</title>
-    <link rel='stylesheet' href='assets/style.css'>
-</head>
+hero((g,W,H,t)=>{const cx=W>700?W*.74:W*.5,cy=H*.5,r=Math.min(58,H*.27),d=r*(.55+.45*Math.cos(t/1500)),z=Math.sin(t/1500);
+sph(g,cx-d,cy,r,150,.45);sph(g,cx+d,cy,r,190,.4);g.save();g.beginPath();g.arc(cx-d,cy,r,0,7);g.clip();g.beginPath();g.arc(cx+d,cy,r,0,7);g.fillStyle='rgba(255,255,255,.6)';g.fill();g.restore();
+g.fillStyle='#fff';g.font='italic 16px Cambria Math,Georgia,serif';g.textAlign='center';g.fillText('A',cx-d-r*.55,cy-r-8);g.fillText('B',cx+d+r*.55,cy-r-8);g.fillStyle='#160800';g.fillText('A∩B',cx,cy+5);g.fillStyle='#fff';g.fillText('P(A∪B) = P(A) + P(B) − P(A∩B)',cx,H-12)});
+/* set explorer */
+const ds=$('#dset');if(ds){const E={E1:[3],E2:[3,4,5],E3:[1,2,6],E4:[1,2,4,5],E5:[1,2,3,4],E6:[2,4,6]},K=Object.keys(E),S=[1,2,3,4,5,6];
+ds.innerHTML=`<h4>⚡ Set explorer</h4><div class="rw"><label>Event A<select id="sa">${K.map((k,i)=>`<option ${i==1?'selected':''}>${k}</option>`).join('')}</select></label><label>Event B<select id="sb2">${K.map((k,i)=>`<option ${i==4?'selected':''}>${k}</option>`).join('')}</select></label></div><p><button data-o="c">Aᶜ</button> <button data-o="u" class="y">A ∪ B</button> <button data-o="i">A ∩ B</button> <button data-o="d">A − B</button> <button data-o="e">B − A</button></p><div class="chips"></div><div class="out"></div>`;let op='u';
+const u=()=>{const A=E[$('#sa').value],B=E[$('#sb2').value],f={c:x=>!A.includes(x),u:x=>A.includes(x)||B.includes(x),i:x=>A.includes(x)&&B.includes(x),d:x=>A.includes(x)&&!B.includes(x),e:x=>B.includes(x)&&!A.includes(x)}[op],R=S.filter(f),i=S.filter(x=>A.includes(x)&&B.includes(x)),un=S.filter(x=>A.includes(x)||B.includes(x));
+$('.chips',ds).innerHTML=S.map(x=>`<span class="chip ${R.includes(x)?'sel':''}">${x}</span>`).join('');$('.out',ds).innerHTML=out({'Result':R.length?'{'+R.join(', ')+'}':'∅','P(result)':fr(R.length,6)+' ≈ '+r4(R.length/6),Disjoint:i.length==0?'Yes (A∩B = ∅)':'No',Exhaustive:un.length==6?'Yes (A∪B = S)':'No'})};
+$$('[data-o]',ds).forEach(b=>b.onclick=()=>{op=b.dataset.o;$$('[data-o]',ds).forEach(x=>x.classList.toggle('y',x==b));u()});$$('select',ds).forEach(s=>s.onchange=u);u()}
+/* probability bar */
+const pb=$('#pbl');if(pb){pb.innerHTML=`<h4>⚡ Probability bar</h4><label>P(A) = <b id="a1">0.4</b><input type="range" min="0" max="1" step="0.01" value="0.4"></label><label>P(B) = <b id="b1">0.35</b><input type="range" min="0" max="1" step="0.01" value="0.35"></label><label>P(A∩B) = <b id="c1">0.25</b><input type="range" min="0" max="0.4" step="0.01" value="0.25"></label><div class="pbar"></div><div class="out"></div>`;const [ra,rb,rc]=$$('input',pb);
+const u=()=>{let a=+ra.value,b=+rb.value,m=Math.min(a,b),lo=Math.max(0,a+b-1);rc.max=m;if(+rc.value>m)rc.value=m;if(+rc.value<lo)rc.value=lo;const x=+rc.value;$('#a1').textContent=a;$('#b1').textContent=b;$('#c1').textContent=x;const n=1-a-b+x,w=v=>Math.max(0,v*100)+'%';
+$('.pbar',pb).innerHTML=`<i class="a1" style="width:${w(a-x)}">A only ${r2(a-x)}</i><i class="ab" style="width:${w(x)}">A∩B ${r2(x)}</i><i class="b1" style="width:${w(b-x)}">B only ${r2(b-x)}</i><i class="no" style="width:${w(n)}">neither ${r2(n)}</i>`;
+$('.out',pb).innerHTML=out({'P(Ā)':r4(1-a),'P(B̄)':r4(1-b),'P(A∪B)':r4(a+b-x),'P(A−B)':r4(a-x),'P(B−A)':r4(b-x),'P(Ā∩B̄)':r4(n),Disjoint:x==0?'Yes':'No',Exhaustive:Math.abs(a+b-x-1)<1e-9?'Yes':'No'})};$$('input',pb).forEach(i=>i.oninput=u);u()}
+/* examples */
+const ch=(a,b,k)=>`<button class="ch" data-ok="${k?1:0}">${a}</button>`;
+const EXI=[
+{q:R`Die: \(E_1=\{3\}\), \(E_2=\{3,4,5\}\), \(E_3=\{1,2,6\}\), \(E_4=\{1,2,4,5\}\), \(E_5=\{1,2,3,4\}\), \(E_6=\{2,4,6\}\), \(S=\{1,\dots,6\}\). Find the sets (write numbers separated by commas, or <i>none</i>).`,st:[
+R`<p><b>Step 1: complements</b> (everything in S that is not in the event).</p><p>\(E_1^c=\)${cs('1,2,4,5,6')}</p><p>\(\bar{E}_5=\)${cs('5,6')}</p><p>\(\bar{E}_4=\)${cs('3,6')}</p>`,
+R`<p><b>Step 2: intersections</b> (elements in both).</p><p>\(E_1\cap E_2=\)${cs('3')} &nbsp; \(E_2\cap E_3=\)${cs('none')}</p><p>\(E_2\cap E_6=\)${cs('4')} &nbsp; \(E_2\cap E_5=\)${cs('3,4')}</p>`,
+R`<p><b>Step 3: unions</b> (elements in either).</p><p>\(E_1\cup E_2=\)${cs('3,4,5')}</p><p>\(E_2\cup E_5=\)${cs('1,2,3,4,5')}</p>`,
+R`<p><b>Step 4: differences</b> (in the first, not in the second).</p><p>\(E_2-E_5=\)${cs('5')}</p><p>\(E_4-E_3=\)${cs('4,5')} &nbsp; \(E_3-E_4=\)${cs('6')}</p>`,
+R`<p><b>Step 5: probabilities.</b> \(P(E_1^c)=\dfrac{5}{6}=\)${c('5/6')} &nbsp; \(P(\bar{E}_5)=\dfrac{2}{6}=\)${c('1/3')} &nbsp; \(P(E_1\cup E_2)=\dfrac{3}{6}=\)${c('1/2')}</p>`,
+R`<p><b>Step 6: which pair is disjoint?</b></p>${ch('E₁ and E₃','',1)} ${ch('E₁ and E₂','',0)} ${ch('E₂ and E₅','',0)}<p class="fb"></p><p><b>Which pair is exhaustive (union = S)?</b></p>${ch('E₂ and E₃','',1)} ${ch('E₁ and E₄','',0)} ${ch('E₅ and E₆','',0)}<p class="fb"></p>`]},
+{q:R`\(P(A)=0.2\), \(P(B)=0.7\), \(P(A\cap B)=0.15\). Find \(P(\bar{B})\), \(P(A\cup B)\), \(P(\bar{A}\cap B)\), \(P(\bar{A}\cap\bar{B})\), \(P(A-B)\).`,st:[
+R`<p><b>Step 1: complement.</b> \(P(\bar{B})=1-0.7=\)${c(0.3)}</p>`,
+R`<p><b>Step 2: union.</b> \(P(A\cup B)=0.2+0.7-0.15=\)${c(0.75)}</p>`,
+R`<p><b>Step 3: only B.</b> \(P(\bar{A}\cap B)=P(B)-P(A\cap B)=0.7-0.15=\)${c(0.55)}</p>`,
+R`<p><b>Step 4: neither.</b> \(P(\bar{A}\cap\bar{B})=1-P(A\cup B)=1-0.75=\)${c(0.25)}</p>`,
+R`<p><b>Step 5: difference.</b> \(P(A-B)=0.2-0.15=\)${c(0.05)}</p>`]},
+{q:R`\(P(A)=0.4\), \(P(B)=0.35\), \(P(A\cup B)=0.5\). Find \(P(A\cap B)\).`,st:[R`<p><b>Step 1.</b> Rearrange \(P(A\cup B)=P(A)+P(B)-P(A\cap B)\):</p>\[P(A\cap B)=P(A)+P(B)-P(A\cup B)\]<p>\(0.4+0.35=\)${c(0.75)}</p>`,R`<p><b>Step 2.</b> \(P(A\cap B)=0.75-0.5=\)${c(0.25)}</p>`]},
+{q:R`\(P(A)=\dfrac{2}{3}\) and \(P(A-B)=\dfrac{5}{12}\). Find \(P(A\cap B)\).`,st:[R`<p><b>Step 1.</b> \(P(A-B)=P(A)-P(A\cap B)\), so \(P(A\cap B)=\dfrac{2}{3}-\dfrac{5}{12}=\dfrac{8}{12}-\dfrac{5}{12}\)</p><p>\(P(A\cap B)=\)${c('1/4')}</p>`]},
+{q:R`A and B are disjoint, \(P(A)=0.7\), \(P(B)=0.1\). Find \(P(B-A)\) and \(P(A\cup B)\).`,st:[R`<p><b>Step 1.</b> Disjoint means \(P(A\cap B)=0\). \(P(B-A)=0.1-0=\)${c(0.1)}</p>`,R`<p><b>Step 2.</b> \(P(A\cup B)=0.7+0.1-0=\)${c(0.8)}</p>`]},
+{q:R`\(P(A)=\dfrac{9}{12}\), \(P(B)=\dfrac{3}{4}\), \(P(A\cap B)=\dfrac{2}{4}\). Are A and B exhaustive?`,st:[R`<p><b>Step 1.</b> Exhaustive means \(P(A\cup B)=1\).</p>\[P(A\cup B)=\frac{9}{12}+\frac{9}{12}-\frac{6}{12}\]<p>\(P(A\cup B)=\)${c(1)}</p>`,R`<p><b>Step 2: conclusion.</b></p>${ch('Exhaustive','',1)} ${ch('Not exhaustive','',0)}<p class="fb"></p>`]},
+{q:R`Weather: \(P(\text{rain})=50\%\), \(P(\text{lightning})=40\%\), \(P(\text{both})=20\%\). Find the probability of: no rain, no lightning, rain or lightning, rain but no lightning, lightning but no rain, neither.`,st:[
+R`<p><b>Step 1.</b> \(R\)=rain, \(L\)=lightning: \(P(R)=0.5\), \(P(L)=0.4\), \(P(R\cap L)=0.2\).<br>\(P(\bar{R})=\)${c(0.5)} &nbsp; \(P(\bar{L})=\)${c(0.6)}</p>`,
+R`<p><b>Step 2.</b> \(P(R\cup L)=0.5+0.4-0.2=\)${c(0.7)}</p>`,
+R`<p><b>Step 3.</b> Rain but no lightning \(=P(R)-P(R\cap L)=\)${c(0.3)}; lightning but no rain \(=\)${c(0.2)}</p>`,
+R`<p><b>Step 4.</b> Neither \(=1-P(R\cup L)=\)${c(0.3)}</p>`]},
+{q:R`630 patients: blood type O = 284, A = 258, B = 63, AB = 25. One patient is selected. Find P(A and AB), P(A or AB), P(not O).`,st:[
+R`<p><b>Step 1: the data.</b></p>`+tb(['O','A','B','AB','Total'],[[284,258,63,25,630]])+R`<p>A person cannot have two blood types, so A and AB are disjoint: \(P(A\cap AB)=\)${c(0)}</p>`,
+R`<p><b>Step 2.</b> \(P(A\cup AB)=\dfrac{258}{630}+\dfrac{25}{630}=\dfrac{283}{630}\approx\)${c('283/630')}</p>`,
+R`<p><b>Step 3.</b> \(P(\text{not }O)=1-\dfrac{284}{630}\approx\)${c('0.5492')}</p>`]},
+{q:R`Venn diagram (2 events): A only = 0.1, A∩B = 0.3, B only = 0.2, outside = 0.4. Find P(A), P(B̄), P(A−B), P(A∪B).`,st:[
+R`<p><b>Step 1.</b> \(P(A)=0.1+0.3=\)${c(0.4)} &nbsp; \(P(B)=0.3+0.2=0.5\), so \(P(\bar{B})=\)${c(0.5)}</p>`,
+R`<p><b>Step 2.</b> \(P(A-B)=\)${c(0.1)} (the A-only region)</p>`,
+R`<p><b>Step 3.</b> \(P(A\cup B)=0.1+0.3+0.2=\)${c(0.6)}</p>`]},
+{q:R`Three-event Venn diagram. Find P(A), P(B−C), P(A∪C) and the probability that exactly one of the three events occurs.`,st:[
+R`<p><b>Step 1: read the regions.</b></p>`+tb(['Region','Probability'],[['A only',0.13],['A ∩ B only',0.07],['B only',0.10],['B ∩ C only',0.15],['C only',0.28],['outside',0.27]])+R`<p>\(P(A)=0.13+0.07=\)${c(0.2)}</p>`,
+R`<p><b>Step 2.</b> \(B-C\) = B only + (A∩B only): \(P(B-C)=0.10+0.07=\)${c(0.17)}</p>`,
+R`<p><b>Step 3.</b> \(P(A\cup C)=P(A)+P(C)\) with \(P(C)=0.15+0.28=0.43\): \(P(A\cup C)=\)${c(0.63)}</p>`,
+R`<p><b>Step 4: exactly one event</b> = A only + B only + C only:</p>\[0.13+0.10+0.28=\]<p>${c(0.51)} <span class="src">(the printed solution shows 0.45, which is an arithmetic slip)</span></p>`]}];
+mountEx(EXI);
 
-<body data-p='04'><canvas id='bg'></canvas>
-    <div id='sp'></div>
-    <header><b>📊 Stats Lab</b>
-        <nav><a href='index.html' class=''>Home</a><a href='01_Measures_of_Center.html' class=''>1</a><a
-                href='02_Measures_of_Dispersion.html' class=''>2</a><a href='03_Probability_Concepts.html'
-                class=''>3</a><a href='04_Probability_Rules.html' class='on'>4</a><a
-                href='05_Conditional_Probability_Independence.html' class=''>5</a><a href='06_Counting_Rules.html'
-                class=''>6</a><a href='07_Discrete_Random_Variables.html' class=''>7</a><a
-                href='08_Binomial_Distribution.html' class=''>8</a><a href='09_Question_Bank.html' class=''>Bank</a>
-        </nav><button id='tr' class='y'>عربي — الشرح</button>
-    </header>
-    <main>
-        <section class='hero'><canvas id='hv'></canvas>
-            <div class='txt'>
-                <div class='big'>04</div>
-                <h1>4. Relations Between Events & Probability Rules</h1>
-                <div class='ar'>العلاقات بين الأحداث وقوانين الاحتمال</div>
-            </div>
-        </section>
-        <div class='toc'><a href='#s0'>Relations between …</a><a href='#s1'>General probabilit…</a><a
-                href='#fm'>Formulas</a><a href='#ex'>Examples</a><a href='#tool'>Try it</a></div>
-        <p class='src'>File 4 · 4_Probability_2 · <button id='openall'>Open / close all examples</button> · keys: ← →
-            chapters, A = Arabic</p>
-        <h2 id='s0'>Relations between events</h2>
-        <p>
-        <ol>
-            <li><b>Complement</b> Ā (or Aᶜ): all elements in S but not in A (A does not occur).</li>
-            <li><b>Union</b> A∪B: all elements in A or in B or in both (at least one occurs).</li>
-            <li><b>Intersection</b> A∩B: all elements in both A and B (both occur together).</li>
-            <li><b>Difference</b> A−B: elements in A but not in B (A occurs and B does not).</li>
-            <li><b>Disjoint (mutually exclusive)</b>: A∩B = ∅, no common elements (cannot occur together).</li>
-            <li><b>Exhaustive events</b>: A∪B = S.</li>
-            <li><b>De Morgan laws</b>: (A∩B)ᶜ = Aᶜ∪Bᶜ and (A∪B)ᶜ = Aᶜ∩Bᶜ.</li>
-            <li><b>Distributive laws</b>: A∩(B∪C) = (A∩B)∪(A∩C); A∪(B∩C) = (A∪B)∩(A∪C).</li>
-        </ol>
-        </p>
-        <div class='ar'>المتمم: كل ما في S وليس في A. الاتحاد: أو. التقاطع: و (معاً). الفرق: A ولا B. المتنافيان: لا
-            يقعان معاً (A∩B=∅). الشاملان: A∪B=S. دي مورغان: متمم التقاطع = اتحاد المتممين، ومتمم الاتحاد = تقاطع
-            المتممين.</div>
-        <h2 id='s1'>General probability rules</h2>
-        <p>
-        <ol>
-            <li>0 ≤ P(A) ≤ 1</li>
-            <li>P(S) = 1, P(∅) = 0</li>
-            <li>P(Ā) = 1 − P(A)</li>
-            <li>P(A∪B) = P(A) + P(B) − P(A∩B)</li>
-            <li>P(A−B) = P(A∩B̄) = P(A) − P(A∩B); P(B−A) = P(B∩Ā) = P(B) − P(A∩B); P(Ā∩B̄) = 1 − P(A∪B)</li>
-        </ol>For disjoint events P(A∩B) = 0, so P(A∪B) = P(A) + P(B).</p>
-        <div class='ar'>القوانين العامة: المتمم 1−P(A)، الاتحاد P(A)+P(B)−P(A∩B)، الفرق P(A)−P(A∩B)، ولا هذا ولا ذاك
-            1−P(A∪B). للمتنافيين P(A∩B)=0.</div>
-        <h2 id='fm'>Formulas</h2>
-        <div class='f'>
-            <code>P(Ā) = 1 − P(A)</code><code>P(A∪B) = P(A)+P(B)−P(A∩B)</code><code>P(A−B) = P(A) − P(A∩B)</code><code>P(Ā∩B̄) = 1 − P(A∪B)</code><code>Disjoint: P(A∪B) = P(A)+P(B)</code><code>Exhaustive: P(A∪B) = 1</code>
-        </div>
-        <h2 id='ex'>Examples with full solutions (11)</h2>
-        <p class='src'>Tap each question to reveal the solution.</p>
-        <details>
-            <summary>Ex 1. Die: E₁={3}, E₂={3,4,5}, E₃={1,2,6}, E₄={1,2,4,5}, E₅={1,2,3,4}, E₆={2,4,6}. Find (1) E₁ᶜ (2)
-                Ē₅ (3) Ē₄ (4) E₁∩E₂ (5) E₂∩E₃ (6) E₂∩E₆ (7) E₂∩E₅ (8) E₁∪E₂ (9) E₂∪E₅ (10) E₂−E₅ (11) E₄−E₃ (12) E₃−E₄
-                (13) two disjoint events (14) exhaustive events</summary>
-            <p>S = {1,2,3,4,5,6}.<br>(1) E₁ᶜ = {1,2,4,5,6}, P = 5/6.<br>(2) Ē₅ = {5,6}, P = 2/6 = 1/3.<br>(3) Ē₄ =
-                {3,6}.<br>(4) E₁∩E₂ = {3}, P = 1/6.<br>(5) E₂∩E₃ = ∅, P = 0.<br>(6) E₂∩E₆ = {4}.<br>(7) E₂∩E₅ =
-                {3,4}.<br>(8) E₁∪E₂ = {3,4,5}, P = 3/6 = 1/2.<br>(9) E₂∪E₅ = {1,2,3,4,5}.<br>(10) E₂−E₅ = {5}.<br>(11)
-                E₄−E₃ = {4,5}.<br>(12) E₃−E₄ = {6}.<br>(13) E₁ &amp; E₃ (E₁∩E₃=∅), also E₂ &amp; E₃ (E₂∩E₃=∅).<br>(14)
-                E₂ &amp; E₃ since E₂∪E₃ = S; also E₁, E₃, E₄ since E₁∪E₃∪E₄ = S.</p>
-        </details>
-        <details>
-            <summary>Ex 2. P(A)=0.2, P(B)=0.7, P(A∩B)=0.15. Find P(B̄), P(A∪B), P(Ā∩B), P(Ā∩B̄), P(A−B)</summary>
-            <p>P(B̄) = 1 − 0.7 = 0.3.<br>P(A∪B) = 0.2 + 0.7 − 0.15 = 0.75.<br>P(Ā∩B) = 0.7 − 0.15 = 0.55.<br>P(Ā∩B̄) = 1
-                − 0.75 = 0.25.<br>P(A−B) = 0.2 − 0.15 = 0.05.</p>
-        </details>
-        <details>
-            <summary>Ex 3. P(A)=0.4, P(B)=0.35, P(A∪B)=0.5. Find P(A∩B)</summary>
-            <p>0.5 = 0.4 + 0.35 − P(A∩B) → P(A∩B) = 0.75 − 0.5 = <b>0.25</b>.</p>
-        </details>
-        <details>
-            <summary>Ex 4. P(A)=2/3 and P(A−B)=5/12. Find P(A∩B)</summary>
-            <p>P(A−B) = P(A) − P(A∩B) → P(A∩B) = 2/3 − 5/12 = 8/12 − 5/12 = 3/12 = <b>1/4</b>.</p>
-        </details>
-        <details>
-            <summary>Ex 5. A and B are disjoint, P(A)=0.7, P(B)=0.1. Find P(B−A) and P(A∪B)</summary>
-            <p>P(A∩B)=0. P(B−A) = 0.1 − 0 = <b>0.1</b>. P(A∪B) = 0.7 + 0.1 − 0 = <b>0.8</b>.</p>
-        </details>
-        <details>
-            <summary>Ex 6. S={e₁,e₂,e₃}, P(e₁)=0.3, P(e₂)=0.5. Find P(e₃)</summary>
-            <p>P(S)=1 → 0.3 + 0.5 + P(e₃) = 1 → P(e₃) = <b>0.2</b>.</p>
-        </details>
-        <details>
-            <summary>Ex 7. P(A)=9/12, P(B)=3/4, P(A∩B)=2/4. Are A and B exhaustive?</summary>
-            <p>Exhaustive means A∪B = S, i.e. P(A∪B) = 1.<br>P(A∪B) = 9/12 + 9/12 − 6/12 = 12/12 = 1 → <b>yes,
-                    exhaustive</b>.</p>
-        </details>
-        <details>
-            <summary>Ex 8. Weather: P(rain)=50%, P(lightning)=40%, P(both)=20%. Find P(no rain), P(no lightning), P(rain
-                or lightning), P(rain but no lightning), P(lightning but no rain), P(neither)</summary>
-            <p>R = rain, L = lightning: P(R)=0.5, P(L)=0.4, P(R∩L)=0.2.<br>1) P(R̄) = 0.5.<br>2) P(L̄) = 0.6.<br>3)
-                P(R∪L) = 0.5 + 0.4 − 0.2 = 0.7.<br>4) P(R∩L̄) = 0.5 − 0.2 = 0.3.<br>5) P(L∩R̄) = 0.4 − 0.2 = 0.2.<br>6)
-                P(R̄∩L̄) = 1 − 0.7 = 0.3.</p>
-        </details>
-        <details>
-            <summary>Ex 9. 630 patients: blood type O=284, A=258, B=63, AB=25. One patient is selected. Find P(A and
-                AB), P(A or AB), P(not O)</summary>
-            <p>E₁=O, E₂=A, E₃=B, E₄=AB: P(E₁)=284/630=0.4508, P(E₂)=258/630=0.4095, P(E₃)=63/630=0.1,
-                P(E₄)=25/630=0.0397.<br>1) A and AB are disjoint: P(E₂∩E₄) = 0.<br>2) P(E₂∪E₄) = 258/630 + 25/630 − 0 =
-                283/630.<br>3) P(not O) = 1 − 0.4508 = 0.5492.</p>
-        </details>
-        <details>
-            <summary>Ex 10. Venn diagram (A only 0.1, A∩B 0.3, B only 0.2, outside 0.4). Find P(A), P(B̄), P(A−B),
-                P(A∪B)</summary>
-            <p>1) P(A) = 0.1 + 0.3 = 0.4.<br>2) P(B) = 0.3 + 0.2 = 0.5 → P(B̄) = 0.5 (or 0.4 + 0.1).<br>3) P(A−B) =
-                0.1.<br>4) P(A∪B) = 0.4 + 0.5 − 0.3 = 0.6 (or 0.1 + 0.3 + 0.2).</p>
-        </details>
-        <details>
-            <summary>Ex 11. Three-event Venn diagram: A only 0.13, A∩B 0.07, B only 0.10, B∩C 0.15, C only 0.28, outside
-                0.27. Find P(A), P(B−C), P(A∪C), P(exactly one event)</summary>
-            <p>1) P(A) = 0.13 + 0.07 = 0.20.<br>2) P(B−C) = 0.10 + 0.07 = 0.17.<br>3) P(A∪C) = 0.20 + (0.15 + 0.28) =
-                0.20 + 0.43 = 0.63.<br>4) Exactly one = A only + B only + C only = 0.13 + 0.10 + 0.28 = <b>0.51</b> (the
-                printed solution shows 0.45, which is an arithmetic slip).</p>
-        </details>
-        <div class='w' id='tool' data-w='ev'></div>
-        <div class='tip'><b>★ Key insight</b><br>Draw a Venn diagram first. Union minus overlap, difference = A minus
-            overlap, and ‘neither’ = 1 − union. Correction found in your file: ‘exactly one’ = 0.51 (not 0.45), and 1 −
-            0.75 = 0.25 (a typo wrote 0.075).<div class='ar'>ارسم مخطط فن أولاً. تصحيح في ملفك: (حدث واحد بالضبط) = 0.51
-                وليس 0.45، و 1−0.75=0.25.</div>
-        </div>
-        <div class='tip'><b>🔗 Connection to the next chapter</b><br>P(A∩B) is the key quantity in every rule above.
-            Next: how knowing that B happened changes the probability of A, and when it does not (independence).<div
-                class='ar'>التقاطع P(A∩B) أساس كل القوانين. التالي: كيف يغيّر وقوع B احتمال A، ومتى لا يغيّره
-                (الاستقلال).</div>
-        </div>
-        <p><label><input type='checkbox' id='done' data-k='4' style='width:auto'> Mark this chapter as completed</label>
-        </p>
-        <div class='pn'><a class='btn' href='03_Probability_Concepts.html'>← Probability Concepts & Sample Space</a><a
-                class='btn y' href='05_Conditional_Probability_Independence.html'>Conditional Probability & Independence
-                →</a></div>
-    </main>
-    <script src='assets/app.js'></script>
-    <script src='assets/fx.js'></script>
-</body>
-
-</html>
+mountQuiz(window.__Q);
+if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false});
+})();</script></body></html>
